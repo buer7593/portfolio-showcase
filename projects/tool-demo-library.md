@@ -10,6 +10,4 @@
 
 [浏览脱敏规则或配置](../source/tool-demo-library/)
 
-[独立展示仓](https://github.com/buer7593/efficiency-tools-video-demo-assets-showcase)
-
 [返回项目目录](../README.md)

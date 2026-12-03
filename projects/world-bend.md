@@ -10,6 +10,4 @@
 
 [浏览脱敏源码与说明](../source/world-bend/)
 
-[独立展示仓](https://github.com/buer7593/unity-world-bend-bake-exporter-showcase)
-
 [返回项目目录](../README.md)

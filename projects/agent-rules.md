@@ -10,6 +10,4 @@
 
 [浏览脱敏规则或配置](../source/agent-rules/)
 
-[独立展示仓](https://github.com/buer7593/codex-global-rules-showcase)
-
 [返回项目目录](../README.md)

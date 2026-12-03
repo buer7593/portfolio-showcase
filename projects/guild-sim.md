@@ -10,6 +10,4 @@ Unity 俯视角据点经营原型。
 
 [浏览脱敏源码与说明](../source/guild-sim/)
 
-[独立展示仓](https://github.com/buer7593/guild-sim-showcase)
-
 [返回项目目录](../README.md)

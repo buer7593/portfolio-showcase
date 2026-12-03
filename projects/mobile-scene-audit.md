@@ -10,6 +10,4 @@
 
 [浏览脱敏源码与说明](../source/mobile-scene-audit/)
 
-[独立展示仓](https://github.com/buer7593/unity-mobile-scene-performance-auditor-showcase)
-
 [返回项目目录](../README.md)
