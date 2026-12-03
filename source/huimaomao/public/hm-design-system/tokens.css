@@ -1,0 +1,81 @@
+:root,
+[data-hm-theme="dark"] {
+  color-scheme: dark;
+
+  --hm-color-canvas: #0b1017;
+  --hm-color-surface: #151d28;
+  --hm-color-surface-raised: #1b2634;
+  --hm-color-control: #101923;
+  --hm-color-boundary: #2a3544;
+  --hm-color-boundary-strong: #405066;
+  --hm-color-text: #ecf2f8;
+  --hm-color-text-muted: #a5b2c1;
+  --hm-color-text-subtle: #7f8c9c;
+  --hm-color-brand: #58d7c5;
+  --hm-color-brand-ink: #071d1c;
+  --hm-color-agent: #8a7cff;
+  --hm-color-danger: #ff7f8d;
+  --hm-color-warning: #f2ca72;
+  --hm-color-success: #69d39d;
+  --hm-color-info: #86aef8;
+
+  --hm-canvas: var(--hm-color-canvas);
+  --hm-surface: var(--hm-color-surface);
+  --hm-surface-raised: var(--hm-color-surface-raised);
+  --hm-control: var(--hm-color-control);
+  --hm-text: var(--hm-color-text);
+  --hm-text-muted: var(--hm-color-text-muted);
+  --hm-rule: var(--hm-color-boundary);
+  --hm-mint: var(--hm-color-brand);
+  --hm-mint-ink: var(--hm-color-brand-ink);
+  --hm-coral: var(--hm-color-danger);
+  --hm-warning: var(--hm-color-warning);
+  --hm-info: var(--hm-color-info);
+  --hm-focus: var(--hm-color-brand);
+  --hm-canvas-soft: color-mix(in srgb, var(--hm-canvas) 88%, black);
+  --hm-surface-soft: color-mix(in srgb, var(--hm-surface) 82%, var(--hm-canvas));
+  --hm-surface-hover: color-mix(in srgb, var(--hm-surface-raised) 76%, var(--hm-mint));
+  --hm-rule-soft: color-mix(in srgb, var(--hm-rule) 58%, transparent);
+  --hm-mint-soft: color-mix(in srgb, var(--hm-mint) 12%, transparent);
+  --hm-coral-soft: color-mix(in srgb, var(--hm-coral) 12%, transparent);
+  --hm-warning-soft: color-mix(in srgb, var(--hm-warning) 12%, transparent);
+  --hm-info-soft: color-mix(in srgb, var(--hm-info) 12%, transparent);
+
+  --hm-font-sans: "Segoe UI Variable", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --hm-font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  --hm-font-size-caption: 12px;
+  --hm-font-size-body: 14px;
+  --hm-font-size-lead: 16px;
+  --hm-font-size-title: 22px;
+  --hm-line-height-body: 1.5;
+
+  --hm-space-1: 4px;
+  --hm-space-2: 8px;
+  --hm-space-3: 12px;
+  --hm-space-4: 16px;
+  --hm-space-5: 20px;
+  --hm-space-6: 24px;
+  --hm-space-8: 32px;
+  --hm-space-10: 40px;
+  --space-1: var(--hm-space-1);
+  --space-2: var(--hm-space-2);
+  --space-3: var(--hm-space-3);
+  --space-4: var(--hm-space-4);
+  --space-5: var(--hm-space-5);
+  --space-6: var(--hm-space-6);
+  --space-8: var(--hm-space-8);
+  --space-10: var(--hm-space-10);
+
+  --hm-radius-sm: 6px;
+  --hm-radius-md: 8px;
+  --hm-radius-lg: 12px;
+  --hm-radius-xl: 16px;
+  --hm-control-height: 40px;
+  --hm-touch-target: 44px;
+  --hm-focus-ring: 0 0 0 2px color-mix(in srgb, var(--hm-color-brand) 72%, transparent);
+  --hm-duration-fast: 120ms;
+  --hm-duration-normal: 180ms;
+  --hm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: var(--hm-duration-fast);
+  --ease-out: var(--hm-ease-out);
+}

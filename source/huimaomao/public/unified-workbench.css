@@ -1,0 +1,243 @@
+/* Hallmark · modern-minimal production workbench · compact hierarchy · responsive rails */
+:root {
+  --workbench-record-width: 264px;
+  --workbench-gap: 16px;
+  --workbench-radius: 18px;
+  --workbench-control-height: 40px;
+}
+
+#characterDesignView,
+#requirementsView,
+#assetLibraryView,
+#assetLibraryTrashView,
+#videoGenerationView {
+  min-width: 0;
+  overflow-x: clip;
+}
+
+:is(.character-design-hero, .requirements-hero, .asset-library-hero, .story-workflow-hero, .video-workflow-hero) h1 {
+  font-size: 28px !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.025em !important;
+}
+
+:is(.character-panel-heading, .requirements-panel-heading, .asset-library-tree-heading) h2,
+:is(.character-result-heading, .requirements-analysis-heading, .asset-library-collection-heading) h2 {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.tool-record-rail {
+  min-width: 0;
+  border: 1px solid var(--soft-line, rgba(117, 188, 220, 0.32));
+  border-radius: var(--workbench-radius);
+  background: color-mix(in srgb, var(--soft-panel, #343434) 96%, transparent);
+  box-shadow: var(--soft-shadow, 0 16px 36px rgba(22, 22, 22, 0.18));
+}
+
+.character-design-page,
+.requirements-page,
+.asset-library-page {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.character-design-page {
+  padding-top: 16px;
+}
+
+.character-design-workspace {
+  grid-template-columns: var(--workbench-record-width) minmax(300px, 360px) minmax(0, 1fr) !important;
+  align-items: start;
+  gap: var(--workbench-gap) !important;
+}
+
+.character-record-rail {
+  position: sticky;
+  top: 76px;
+  display: grid;
+  gap: 12px;
+  max-height: calc(100dvh - 96px);
+  padding: 16px;
+  overflow: auto;
+}
+
+.character-record-rail .workflow-task-list {
+  display: grid;
+  gap: 7px;
+  max-height: min(42dvh, 440px);
+  overflow: auto;
+}
+
+.character-record-rail .workflow-task-item {
+  min-height: 40px;
+  padding: 5px 6px 5px 9px;
+}
+
+.character-record-rail .workflow-task-open strong {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.character-record-rail .workflow-task-open small {
+  margin-top: 2px;
+  font-size: 10.5px;
+  line-height: 1.2;
+}
+
+.character-record-rail .workflow-task-delete {
+  width: 30px;
+  min-height: 30px;
+  font-size: 15px;
+}
+
+.character-record-select {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--soft-muted, #bfbfbf);
+  font-size: 12px;
+}
+
+.character-record-select[hidden] {
+  display: none !important;
+}
+
+.character-record-select select {
+  width: 100%;
+  min-width: 0;
+  height: var(--workbench-control-height);
+}
+
+.character-source-panel {
+  position: sticky;
+  top: 76px;
+}
+
+.character-source-image-heading {
+  display: grid;
+  align-items: stretch;
+  gap: 9px;
+}
+
+.character-source-image-heading .character-source-image-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.character-source-image-heading .character-source-image-actions .character-secondary-action {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 10px;
+  cursor: pointer;
+}
+
+.topbar > div:first-child {
+  min-width: 0;
+}
+
+.topbar #viewSubtitle {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.requirements-workspace {
+  grid-template-columns: var(--workbench-record-width) minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-items: start;
+  gap: var(--workbench-gap) !important;
+}
+
+.requirements-projects {
+  position: sticky;
+  top: 76px;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  max-height: calc(100dvh - 96px);
+  overflow: auto;
+}
+
+.requirements-content {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1;
+  grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--workbench-gap);
+  min-width: 0;
+}
+
+.requirements-source,
+.requirements-analysis {
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+
+.requirements-analysis {
+  min-height: 680px !important;
+}
+
+@media (max-width: 1280px) {
+  :root {
+    --workbench-record-width: 224px;
+  }
+
+  :is(.character-design-hero, .requirements-hero, .asset-library-hero, .story-workflow-hero, .video-workflow-hero) h1 {
+    font-size: 24px !important;
+  }
+
+  .character-design-workspace {
+    grid-template-columns: var(--workbench-record-width) minmax(0, 1fr) !important;
+  }
+
+  .character-result-panel {
+    grid-column: 2;
+  }
+
+  .requirements-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .character-design-workspace,
+  .requirements-workspace {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .character-record-rail,
+  .character-source-panel,
+  .requirements-projects {
+    position: static;
+    max-height: none;
+  }
+
+  .character-record-rail,
+  .character-source-panel,
+  .character-result-panel,
+  .requirements-projects,
+  .requirements-content {
+    grid-column: 1 !important;
+  }
+
+  .requirements-content {
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 440px) {
+  .character-source-image-heading .character-source-image-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  :is(.character-design-hero, .requirements-hero, .asset-library-hero, .story-workflow-hero, .video-workflow-hero) h1 {
+    font-size: 22px !important;
+  }
+}

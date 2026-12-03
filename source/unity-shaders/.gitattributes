@@ -1,0 +1,19 @@
+* text=auto
+*.cs text eol=crlf
+*.shader text eol=crlf
+*.hlsl text eol=crlf
+*.cginc text eol=crlf
+*.asmdef text eol=crlf
+*.md text eol=crlf
+*.txt text eol=crlf
+*.meta text eol=crlf
+*.mjs text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tga binary
+*.exr binary
+*.fbx binary
+*.unitypackage binary
+*.zip binary
+*.xlsx binary

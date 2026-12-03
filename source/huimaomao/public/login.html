@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>登录 - 绘猫猫 - 量子系统Beta</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/login.css?v=20260627-login-layout-center" />
+    <link rel="stylesheet" href="/login-soft-theme.css?v=20261106-login-responsive" />
+  </head>
+  <body>
+    <main class="login-page">
+      <div class="mesh-grid" aria-hidden="true"></div>
+      <svg class="wave-field" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-80 700 C 160 590, 270 760, 510 610 S 910 380, 1200 470 S 1540 350, 1600 230" />
+        <path d="M-120 575 C 120 500, 280 560, 475 455 S 835 270, 1130 350 S 1450 255, 1540 140" />
+        <path d="M-70 820 C 230 735, 355 870, 620 710 S 1010 520, 1270 610 S 1500 520, 1610 445" />
+      </svg>
+
+      <a class="corner-logo" href="/" aria-label="绘猫猫">
+        <span class="cat-mark" aria-hidden="true">
+          <img src="/logo.svg" alt="" />
+        </span>
+        <span class="logo-copy">
+          <strong>绘猫猫</strong>
+          <small>AI 创作工具中枢</small>
+        </span>
+      </a>
+
+      <section class="intro-panel" aria-labelledby="loginTitle">
+        <p class="eyebrow">HUIMAOMAO CREATIVE STUDIO</p>
+        <h1 id="loginTitle">绘猫猫</h1>
+        <p class="intro-lead">面向游戏资产与 AI 图像生成的创作工作台。</p>
+        <ul class="feature-list" aria-label="系统能力">
+          <li>
+            <span></span>
+            <strong>统一管理生成记录</strong>
+          </li>
+          <li>
+            <span></span>
+            <strong>稳定保存图片资产</strong>
+          </li>
+          <li>
+            <span></span>
+            <strong>邀请码注册，外部用户可控接入</strong>
+          </li>
+        </ul>
+
+        <div class="signal-card" aria-hidden="true">
+          <div class="signal-head">
+            <i></i>
+            <i></i>
+            <i></i>
+            <span>WORKFLOW.STATUS</span>
+          </div>
+          <div class="signal-body">
+            <div class="signal-row active">
+              <b></b>
+              <span>AI 生图任务</span>
+              <em>ready</em>
+            </div>
+            <div class="signal-row">
+              <b></b>
+              <span>资产归档</span>
+              <em>synced</em>
+            </div>
+            <div class="signal-row">
+              <b></b>
+              <span>外部接入</span>
+              <em>invite</em>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-card" aria-label="账号登录">
+        <div class="auth-tabs" role="tablist" aria-label="登录和注册">
+          <button id="loginTab" class="active" type="button" role="tab" aria-selected="true">登录</button>
+          <button id="registerTab" type="button" role="tab" aria-selected="false">注册</button>
+        </div>
+
+        <form id="loginForm" class="auth-form active" autocomplete="on">
+          <div class="card-heading">
+            <h2>欢迎回来</h2>
+            <p>登录您的账户以继续</p>
+          </div>
+          <label>
+            <span>用户名</span>
+            <input id="loginUsername" name="username" type="text" autocomplete="username" required />
+          </label>
+          <label>
+            <span>密码</span>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <p id="loginMessage" class="form-message" role="status" aria-live="polite"></p>
+          <button id="loginButton" class="primary-button" type="submit">登录</button>
+        </form>
+
+        <form id="registerForm" class="auth-form" autocomplete="off">
+          <div class="card-heading">
+            <h2>邀请码注册</h2>
+            <p>外部用户通过邀请码受控接入</p>
+          </div>
+          <label>
+            <span>用户名</span>
+            <input id="registerUsername" name="username" type="text" autocomplete="username" />
+          </label>
+          <label>
+            <span>密码</span>
+            <input id="registerPassword" name="password" type="password" autocomplete="new-password" />
+          </label>
+          <label>
+            <span>确认密码</span>
+            <input id="registerConfirm" name="confirmPassword" type="password" autocomplete="new-password" />
+          </label>
+          <label>
+            <span>邀请码</span>
+            <input id="inviteCode" name="inviteCode" type="text" inputmode="text" />
+          </label>
+          <p id="registerMessage" class="form-message" role="status" aria-live="polite"></p>
+          <button id="registerButton" class="secondary-button" type="submit">提交注册</button>
+        </form>
+      </section>
+
+      <footer class="login-icp" aria-label="备案信息">
+        <span>备案网站名称：量子系统Beta</span>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2026030258号</a>
+        <a class="police-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=51019002009828" target="_blank" rel="noopener noreferrer">
+          <img src="/beian-police.png" alt="" aria-hidden="true" />
+          <span>川公网安备51019002009828号</span>
+        </a>
+      </footer>
+    </main>
+
+    <script src="/login.js?v=20260627-auth" type="module"></script>
+  </body>
+</html>

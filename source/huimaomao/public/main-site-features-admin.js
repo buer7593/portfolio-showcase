@@ -1,0 +1,32 @@
+const labels={text_generation:'对话',image_generation:'生图',video_generation:'视频',speech_synthesis:'语音合成',speech_recognition:'语音识别'};
+function el(tag,text='',attributes={}){const n=document.createElement(tag);n.textContent=text;for(const [k,v] of Object.entries(attributes))n.setAttribute(k,v);return n;}
+export function summarizeFeaturePreview(preview){return {ready:preview.capabilities.length>0,models:preview.capabilities.map(c=>c.model),pending:preview.pending||[],fields:preview.capabilities.map(c=>({model:c.model,operation:c.operation,properties:c.parameters.properties,required:c.parameters.required}))};}
+export function mountMainSiteFeatureAdmin({host,request}){
+ if(!host)return;let snapshot={features:[],connections:[]};
+ const header=el('div','',{class:'msf-heading'}),title=el('div');title.append(el('h3','动态主站功能'),el('p','固定入口见上方功能目录。这里管理通过文档识别并启用的扩展功能。'));
+ const add=el('button','新增主站功能',{type:'button',class:'primary'}),refresh=el('button','刷新',{type:'button'}),status=el('p','',{role:'status'}),list=el('div','',{class:'msf-grid'});header.append(title,add,refresh);host.append(header,status,list);
+ async function reload(){try{snapshot=await request('/api/admin/main-site-features');list.replaceChildren();for(const f of snapshot.features){const card=el('article','',{class:'msf-card'});card.append(el('h4',f.name),el('p',`${f.enabled?'已启用':'已停用'} · ${f.capabilities.length} 个模型能力`));if(f.enabled){const disable=el('button','停用此功能',{type:'button'});disable.addEventListener('click',async()=>{disable.disabled=true;try{await request('/api/admin/main-site-features/'+encodeURIComponent(f.id)+'/disable',{method:'POST',body:JSON.stringify({revision:f.revision})});await reload();}catch(e){status.textContent=e.message;disable.disabled=false;}});card.append(disable);}list.append(card);}status.textContent=snapshot.features.length?'这些自定义功能与下方既有功能分别管理。':'尚无自定义主站功能，现有功能保持不变。';}catch(e){status.textContent='读取新增功能配置失败：'+e.message;}}
+  refresh.addEventListener('click',reload);
+ add.addEventListener('click',()=>{
+  const focus=document.activeElement,dialog=el('dialog','',{class:'msf-dialog','aria-label':'新增主站功能'}),form=el('form'),heading=el('div','',{class:'msf-heading'}),close=el('button','取消',{type:'button'}),name=el('input','',{required:'',maxlength:'80',placeholder:'例如：素材生成助手'}),connection=el('select','',{required:''}),type=el('select'),source=el('textarea','',{required:'',rows:'5',placeholder:'粘贴文档网址；也可切换为文档内容'}),message=el('p','',{role:'status'}),previewHost=el('section','',{class:'msf-preview'}),identify=el('button','识别并预览',{type:'submit',class:'primary'}),activate=el('button','确认并启用主站功能',{type:'button',class:'primary'});
+  activate.disabled=true;let preview=null,epoch=0,controller=null;
+  heading.append(el('h2','新增主站功能'),close);form.append(heading);
+  for(const [text,control] of [['功能名称',name],['接入点',connection],['文档来源',type],['中转站文档',source]]){const label=el('label',text);label.append(control);form.append(label);}
+  for(const c of snapshot.connections){const option=el('option',`${c.providerId} / ${c.name}`,{value:c.id});connection.append(option);}
+  type.append(el('option','文档网址',{value:'url'}),el('option','文档内容（Markdown / OpenAPI JSON）',{value:'markdown'}));
+  form.append(el('p','模型ID、协议和文档明示参数由系统识别。多个兼容模型将全部保留为主站可选项。'),message,previewHost,identify,activate);dialog.append(form);document.body.append(dialog);
+  const invalidate=()=>{preview=null;activate.disabled=true;identify.disabled=false;controller?.abort();epoch++;message.textContent='内容已变化，请重新识别预览。';};
+  for(const control of [name,connection,type,source])control.addEventListener('input',invalidate);type.addEventListener('change',()=>{invalidate();source.placeholder=type.value==='url'?'https://…':'粘贴中转站文档或OpenAPI JSON，勿填写密钥';});connection.addEventListener('change',invalidate);
+  form.addEventListener('submit',async event=>{
+   event.preventDefault();invalidate();const sequence=epoch;controller=new AbortController();identify.disabled=true;message.textContent='正在读取文档并核对适配信息…';previewHost.replaceChildren();
+   try{const document=type.value==='url'?{type:'url',url:source.value.trim()}:{type:'markdown',content:source.value};const r=await request('/api/admin/main-site-features/preview',{method:'POST',body:JSON.stringify({name:name.value,connectionId:connection.value,document}),signal:controller.signal,timeoutMs:45000});if(sequence!==epoch||!dialog.isConnected)return;preview=r.preview;const summary=summarizeFeaturePreview(preview);
+    for(const c of preview.capabilities){const block=el('article','',{class:'msf-card'});block.append(el('h3',c.model),el('p',`${labels[c.operation]||c.operation} · ${c.adapterId}`));const dl=el('dl');for(const [key,value] of Object.entries(c.parameters.properties)){dl.append(el('dt',key+(c.parameters.required.includes(key)?'（使用时必填）':'')),el('dd',JSON.stringify(value)));}block.append(dl,el('small','依据：'+(c.evidence.sourceUrl||'所提供文档')+' · '+c.evidence.sha256.slice(0,12)));previewHost.append(block);}
+    for(const p of preview.pending||[])previewHost.append(el('p',(p.model?p.model+'：':'待处理：')+p.reason));for(const w of preview.warnings||[])previewHost.append(el('p',w));
+    message.textContent=summary.ready?`已识别 ${summary.models.length} 个兼容模型能力。请预览后确认启用。`:'尚无可启用模型，请处理文档或适配缺口。';activate.disabled=!summary.ready;
+   }catch(e){if(sequence===epoch&&!controller.signal.aborted)message.textContent='识别失败：'+e.message;}finally{if(sequence===epoch)identify.disabled=false;}
+  });
+  activate.addEventListener('click',async()=>{if(!preview)return;activate.disabled=true;identify.disabled=true;for(const control of [name,connection,type,source])control.disabled=true;message.textContent='正在保存并启用…';try{await request('/api/admin/main-site-features/activate',{method:'POST',body:JSON.stringify({previewId:preview.id,sha256:preview.sha256,confirm:true})});dialog.close();await reload();status.textContent='功能已启用。打开或刷新主站后可见独立卡片，原有选项和绑定保持。';}catch(e){message.textContent='启用失败：'+e.message;activate.disabled=false;identify.disabled=false;for(const control of [name,connection,type,source])control.disabled=false;}});
+  close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}});dialog.addEventListener('close',()=>{invalidate();dialog.remove();focus?.focus();},{once:true});dialog.showModal();name.focus();
+ });
+ void reload();return {reload};
+}

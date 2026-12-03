@@ -1,0 +1,45 @@
+/magpie
+/magpie.exe
+/magpie.app/
+/dist/
+/magpie-dev
+/rsrc_windows_*.syso
+/magpie-dev-backend
+/magpie-dev.new
+/internal/update/launcher-*.com
+# 本地构建与发布产物
+/out/
+/magpie.exe
+/**/*.exe
+/**/*.zip
+/**/*.tgz
+/**/*.log
+/**/*.dmp
+/**/*.pdb
+/**/*.dll
+/**/*.so
+/**/*.dylib
+/**/*.a
+/**/*.wasm
+
+# 本地缓存、审计副本与临时工作区
+/_audit_净化前的r14_20261113/
+/**/.codex-tmp/
+/**/node_modules/
+/**/go-module-cache/
+/**/__pycache__/
+/**/.pytest_cache/
+/**/.mypy_cache/
+
+# 本地凭据与运行时配置
+**/.env
+**/.env.*
+**/runtime.env
+**/sync.json
+**/private/**
+**/runtime/**
+**/data/**
+**/*.pem
+**/*.key
+
+\n

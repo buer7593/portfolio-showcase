@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Apply the saved theme before styles paint; storage can be unavailable in private contexts.
+    (() => { let theme; try { theme = localStorage.getItem("hm-admin-theme"); } catch {}
+      document.documentElement.dataset.adminTheme = ["light", "dark"].includes(theme) ? theme : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+  <title>绘猫猫 · 管理后台</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/monitor-soft-theme.css?v=20261104-soybean-fidelity-v1&review=20261130">
+  <link rel="stylesheet" href="/monitor.css?v=20261130-feature-directory-v1&amp;call-log-reasons=1">
+  <link rel="stylesheet" href="/main-site-features.css?v=20261109-local-features">
+</head>
+<body class="monitor-app">
+  <a class="admin-skip-link" href="#adminWorkspace">跳转到当前页面</a>
+  <main class="app-shell">
+    <aside id="monitorSidebar" class="sidebar" aria-label="后台导航">
+      <div class="sidebar-brand">
+        <img src="/logo.svg" alt="">
+        <strong>绘猫猫</strong>
+      </div>
+
+      <div class="admin-nav-search" id="adminNavSearchPanel" hidden><label for="adminNavSearch">查找后台功能</label><input id="adminNavSearch" type="search" placeholder="例如：模型、用户、日志" autocomplete="off"><p id="adminNavEmpty" hidden role="status">没有匹配功能，试试其他关键词。</p></div>
+      <nav class="sidebar-nav" aria-label="后台功能分区">
+<p>总览</p><a class="nav-item active" href="#overview" data-view="overview">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span>
+          <span><strong>仪表盘</strong><small>运行总览</small></span>
+        </a>
+<p>业务运营</p><a class="nav-item" href="#users" data-view="users">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20a4 4 0 0 0-8 0M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 20a3 3 0 0 0-2.5-3M17 6a3 3 0 0 1 0 6"/></svg></span>
+          <span><strong>用户与权限</strong><small>账户、角色与邀请</small></span>
+        </a>
+<p>模型服务</p><a class="nav-item" href="#model-relays" data-view="model-relays">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3m6 13H7l3 3M17 4l3 3-3 3M7 14l-3 3 3 3"/></svg></span>
+          <span><strong>模型服务</strong><small>站点 · 目录 · 路由 · 调用</small></span>
+        </a>
+<p>系统运维</p><a class="nav-item" href="#site" data-view="site">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h6l-1 8 9-12h-6l1-8Z"/></svg></span>
+          <span><strong>网站服务</strong><small>主站与图片链路</small></span>
+        </a><a class="nav-item" href="#cloud" data-view="cloud">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .7-7.9A6 6 0 0 0 6 8.5 4.5 4.5 0 0 0 7 18Z"/></svg></span>
+          <span><strong>腾讯云资源</strong><small>COS / CDN / CAM</small></span>
+        </a><a class="nav-item" href="#alerts" data-view="alerts">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>
+          <span><strong>告警中心</strong><small>异常与确认</small></span>
+        </a>
+<p>研发与审计</p><a class="nav-item" href="#tasks" data-view="tasks">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 6 2 2 3-3M5 12l2 2 3-3M5 18l2 2 3-3M14 7h5M14 13h5M14 19h5"/></svg></span>
+          <span><strong>研发任务中心</strong><small>研发方案、实施与发布</small></span>
+        </a><a class="nav-item" href="#releases" data-view="releases">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 14v5h14v-5"/></svg></span>
+          <span><strong>更新日志</strong><small>产品与本地更新永久保留</small></span>
+        </a><a class="nav-item" href="#logs" data-view="logs">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 5l7 7-7 7"/></svg></span>
+          <span><strong>巡检日志</strong><small>请求追踪与排查</small></span>
+        </a>
+<p>控制</p><a class="nav-item" href="/" aria-label="返回主站" title="返回主站">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg></span>
+          <span><strong>返回主站</strong><small>回到图片生成页</small></span>
+        </a>
+</nav>
+    </aside>
+    <button type="button" class="admin-nav-backdrop" aria-label="关闭导航" hidden></button>
+
+    <section class="main-area">
+      <header class="main-header">
+        <button class="sidebar-toggle" type="button" aria-label="收起导航" aria-controls="monitorSidebar" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+        <div id="pageTitleBlock" class="page-title-block" hidden>
+          <strong id="pageTitle" tabindex="-1">任务中心</strong>
+          <small id="pageSubtitle">项目任务与交付进度</small>
+        </div>
+        <div class="header-actions">
+          <button id="adminNavSearchButton" class="admin-icon-button" type="button" aria-label="查找后台功能" title="查找后台功能 Ctrl+K" aria-controls="adminNavSearchPanel" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
+          <button id="adminFullscreenButton" class="admin-icon-button" type="button" aria-label="进入全屏" title="进入全屏"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+          <button id="adminThemeToggle" class="ghost-button theme-toggle" type="button" aria-label="切换为深色主题" aria-pressed="false" title="切换为深色主题">
+            <svg class="ui-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            <svg class="ui-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>
+          </button>
+
+          <details class="admin-account-menu"><summary><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M6 19c0-6 12-6 12 0"/></svg><span id="adminAccountName">管理员</span></summary><div><button id="runButton" type="button">立即巡检</button><a href="/">返回主站</a></div></details>
+        </div>
+      </header>
+      <div class="admin-page-tabs" aria-label="已打开的后台页面"><div id="adminPageTabs" role="tablist" aria-label="后台页面"></div><div class="admin-tab-actions"><button id="refreshButton" class="ghost-button" type="button" aria-label="刷新数据" title="刷新数据"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 6.1A8 8 0 0 1 19.5 10M4.5 14A8 8 0 0 0 17.9 17.9"/></svg></button></div></div>
+      <div id="adminScopeBar" class="admin-scope-bar" role="group" aria-label="当前范围"></div>
+
+      <section id="adminWorkspace" class="content-pane" tabindex="-1" aria-label="当前后台工作区">
+        <section class="monitor-view active" id="overview" data-view-panel="overview">
+          <article class="hero-card overview-welcome">
+            <div class="overview-welcome-copy"><img src="/logo.svg" alt="" width="72" height="72"><div><h1>系统状态</h1><p><span id="overallStatus" class="unknown">未知</span> · <span id="lastUpdated">正在加载巡检结果</span></p></div></div>
+            <div class="overview-summary-stats"><div><span>检查项</span><strong id="overviewCheckTotal">—</strong></div><div><span>待处理</span><strong id="overviewAlertTotal">—</strong></div><div><span>巡检记录</span><strong id="overviewHistoryTotal">—</strong></div></div>
+          </article>
+
+          <section class="overview-grid" aria-label="监控概览">
+            <article class="metric-card tall" data-detail-card="alerts">
+              <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>
+              <strong id="openAlertCount">0</strong>
+              <span>打开告警</span>
+              <small id="overallSummary">等待数据</small>
+            </article>
+            <article class="metric-card" data-detail-card="cloud">
+              <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .7-7.9A6 6 0 0 0 6 8.5 4.5 4.5 0 0 0 7 18Z"/></svg></span>
+              <strong id="cloudConfigText">-</strong>
+              <span>云链路</span>
+              <small id="cdnDomainText">CDN 域名 -</small>
+            </article>
+            <article class="metric-card" data-detail-card="logs">
+              <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span>
+              <strong id="intervalText">-</strong>
+              <span>巡检频率</span>
+              <small id="webhookText">Webhook 未配置</small>
+            </article>
+            <article class="metric-card quick" id="quickStartCard" role="button" tabindex="0">
+              <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h6l-1 8 9-12h-6l1-8Z"/></svg></span>
+              <strong>网站服务</strong>
+              <span>进入网站服务巡检</span>
+            </article>
+          </section>
+
+
+          <div class="overview-chart-grid">
+            <section class="overview-chart-card" aria-labelledby="overviewTrendTitle"><h2 id="overviewTrendTitle" class="sr-only">最近巡检趋势</h2><div id="overviewTrend" class="overview-trend"></div></section>
+            <section class="overview-chart-card" aria-labelledby="overviewDistributionTitle"><h2 id="overviewDistributionTitle" class="sr-only">当前检查项分布</h2><div id="overviewDistribution" class="overview-distribution"></div></section>
+          </div>
+          <div class="overview-lower-grid">
+            <section class="overview-activity-card"><header><h2>巡检动态</h2><button type="button" data-admin-view="logs">更多记录</button></header><div id="overviewActivity"></div></section>
+            <section class="overview-config-card"><header><h2>当前配置</h2></header>
+          <div class="config-pills">
+            <span>后台访问 <b>私有</b></span>
+            <span>自动巡检 <b>是</b></span>
+            <span>图片 CDN <b>是</b></span>
+            <span>报警策略 <b>2 次</b></span>
+          </div>
+<div class="overview-shortcuts"><button type="button" data-admin-view="model-relays">模型服务</button><button type="button" data-admin-view="tasks">研发任务</button><button type="button" data-admin-view="alerts">告警中心</button></div></section>
+          </div>
+        </section>
+
+        <section class="monitor-view" id="site" data-view-panel="site" hidden>
+          <article class="hero-card compact">
+            <div>
+              <p>SITE & IMAGE PIPELINE</p>
+              <h1>网站服务</h1>
+              <span>主站、SQLite、COS、CDN、签名入口。</span>
+            </div>
+            <b aria-hidden="true">SITE</b>
+          </article>
+          <section class="panel-section">
+            <div class="section-head">
+              <h2>网站服务与图片链路</h2>
+              <span>点击检查卡片查看详情</span>
+            </div>
+            <div id="siteChecks" class="check-grid"></div>
+          </section>
+          <section class="panel-section">
+            <div class="section-head">
+              <h2>检查详情</h2>
+              <span id="siteDetailHint">等待选择检查项</span>
+            </div>
+            <div id="siteDetailPanel" class="detail-panel admin-detail-content"><p class="admin-detail-state" role="status">选择上方的网站检查项，查看状态、时间和指标。</p></div>
+          </section>
+        </section>
+
+        <section class="monitor-view" id="cloud" data-view-panel="cloud" hidden>
+          <article class="hero-card compact">
+            <div>
+              <p>CLOUD RESOURCE</p>
+              <h1>腾讯云资源</h1>
+              <span>服务器资源、COS、CDN、CAM 权限与云 API。</span>
+            </div>
+            <b aria-hidden="true">CLOUD</b>
+          </article>
+          <section class="permission-note">
+            <strong>权限提示</strong>
+            <span>云监控、CDN、轻量服务器 API 为只读监控权限。显示 warning 通常表示 CAM 权限未补齐，不影响主站生成图和图片访问。</span>
+          </section>
+          <section class="panel-section">
+            <div class="section-head">
+              <h2>服务器与腾讯云资源</h2>
+              <span>点击检查卡片查看所需权限</span>
+            </div>
+            <div id="cloudChecks" class="check-grid"></div>
+          </section>
+          <section class="panel-section">
+            <div class="section-head">
+              <h2>检查与权限详情</h2>
+              <span id="cloudDetailHint">等待选择检查项</span>
+            </div>
+            <div id="cloudDetailPanel" class="detail-panel admin-detail-content"><p class="admin-detail-state" role="status">选择上方的云资源检查项，查看状态、时间和指标。</p></div>
+          </section>
+        </section>
+
+        <section class="monitor-view" id="alerts" data-view-panel="alerts" hidden>
+          <article class="hero-card compact">
+            <div>
+              <p>ALERTS</p>
+              <h1>告警中心</h1>
+              <span>查看打开中的告警并确认处理状态。</span>
+            </div>
+            <b aria-hidden="true">ALERTS</b>
+          </article>
+          <section class="panel-section">
+            <div class="section-head">
+              <h2>告警中心</h2>
+              <span>打开中的告警</span>
+            </div>
+            <div id="alertList" class="list-table"></div>
+          </section>
+          <section class="panel-section">
+            <div class="section-head">
+              <h2>告警详情</h2>
+              <span>状态、时间与异常指标</span>
+            </div>
+            <div id="detailPanel" class="detail-panel admin-detail-content"><p class="admin-detail-state" role="status">选择一条告警以查看异常和巡检信息。</p></div>
+          </section>
+        </section>
+
+        <section class="monitor-view" id="model-relays" data-view-panel="model-relays" hidden>
+          <article class="hero-card compact relay-hero">
+            <div>
+              <p>RELAY GRAPH / 4-MODAL CONTROL</p>
+              <h1>模型服务工作台</h1>
+              <span>从接入站点到模型目录，再到主站路由与调用审计，统一在一个工作区管理。</span>
+            </div>
+            <div class="relay-hero-actions">
+              <div class="relay-live-state is-loading" aria-live="polite"><i aria-hidden="true"></i><div><strong id="relayWorkbenchHealth">正在加载配置</strong><small>状态来自当前配置</small></div></div>
+              <button type="button" class="relay-focus-button" data-relay-focus="attention"><span>待处理</span><b id="relayWorkbenchAttention">—</b></button>
+            </div>
+          </article>
+          <section id="modelRelayRelationBar" class="model-relay-relation-bar" aria-label="模型服务关系">
+            <div class="model-relay-relation-node" data-relation="sites"><strong id="relayRelationSiteCount">—</strong><span>接入站点<small>配置与健康</small></span></div>
+            <div class="model-relay-relation-node" data-relation="connections"><strong id="relayRelationConnectionCount">—</strong><span>接入点<small>供应商连接</small></span></div>
+            <div class="model-relay-relation-node" data-relation="models"><strong id="relayRelationModelCount">—</strong><span>模型目录<small>可用能力</small></span></div>
+            <div class="model-relay-relation-node" data-relation="routes"><strong id="relayRelationRouteCount">—</strong><span>主站路由<small>用途映射</small></span></div>
+          </section>
+          <nav class="rw-tabs" aria-label="模型中转页面">
+            <button type="button" data-relay-page="stations" aria-current="page">接入站点</button>
+            <button type="button" data-relay-page="catalog">模型目录</button>
+            <button type="button" data-relay-page="routes">主站功能与路由</button>
+            <button type="button" data-relay-page="activity">调用日志与审计</button>
+            <button type="button" data-relay-page="import">导入配置</button>
+            <span>保存配置 ≠ 切换路由</span>
+          </nav>
+          <pre id="modelRelayAdminError" class="relay-admin-error" role="alert" hidden></pre>
+          <section class="panel-section" data-relay-panel="catalog" hidden>
+            <div class="section-head"><h2>模型目录</h2><span>跨站点检索模型归属。编辑、启停和移除请进入所属站点详情；主站路由仍单独确认。</span></div>
+            <div class="relay-catalog-toolbar">
+              <label>搜索站点或模型<input id="relayCatalogSearch" type="search" placeholder="输入模型名或接入点"></label>
+              <label>模型状态<select id="relayCatalogState"><option value="all">全部状态</option><option value="enabled">启用配置</option><option value="disabled">停用配置</option></select></label>
+              <span id="relayCatalogSelectionCount" role="status">聚合视图 · 写操作在站点详情完成</span>
+            </div>
+            <p id="relayCatalogFeedback" class="relay-setup-status" role="alert" hidden></p>
+            <div class="relay-catalog-scroll"><table class="relay-catalog-table"><thead><tr><th>站点 / 接入点</th><th>上游模型</th><th>模态</th><th>调用协议与能力</th><th>配置状态</th><th>管理入口</th></tr></thead><tbody id="relayModelCatalogBody"></tbody></table></div>
+          </section>
+          <section class="panel-section rw-stations" data-relay-panel="stations">
+            <div class="section-head">
+              <div><h2>中转站</h2><span>首次接入服务商，点击“新增中转站”；已有站点，点击“配置站点”。</span></div>
+              <button class="task-primary-button" type="button" data-model-relay-create>新增中转站</button>
+            </div>
+            <div class="rw-overview"><div><b>配置概览</b><small>能力已接入不代表调用验证通过。</small></div><div id="relayWorkbenchStats" aria-live="polite"></div></div>
+            <div class="rw-toolbar"><div class="rw-filters" aria-label="能力筛选"><button type="button" data-relay-filter="all" aria-pressed="true">全部站点</button><button type="button" data-relay-filter="llm" aria-pressed="false">LLM</button><button type="button" data-relay-filter="image" aria-pressed="false">图像</button><button type="button" data-relay-filter="video" aria-pressed="false">视频</button><button type="button" data-relay-filter="audio" aria-pressed="false">音频</button><button type="button" data-relay-filter="attention" aria-pressed="false">待处理</button></div><label class="rw-search"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="relayWorkbenchSearch" aria-label="搜索中转站或模型" placeholder="搜索中转站或模型…" autocomplete="off"><kbd>/</kbd></label></div>
+            <div id="modelRelayLoadStatus" class="relay-load-status" role="status">正在获取中转站与接入点配置…</div>
+            <div id="modelRelayStationsTable" class="model-relay-stations-table" role="region" aria-label="接入站点列表">
+              <div id="modelRelayProviderList" class="relay-profile-grid" aria-busy="true"></div>
+            </div>
+            <p class="rw-footnote"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg> 能力目录不代表账号已开通。已配置、调用验证与正在使用分别展示。</p>
+          </section>
+          <section class="panel-section model-relay-route-section" data-relay-panel="routes" hidden>
+            <section id="mainSiteFeatureDirectory" class="main-site-feature-directory" aria-labelledby="mainSiteFeatureDirectoryTitle"></section>
+            <section id="mainSiteFeatureAdmin" class="msf-admin" aria-label="自定义主站功能"></section>
+            <div class="section-head">
+              <h2>用途路由</h2>
+              <span>业务用途独立指向“中转站 → 接入点 → 模型”，保存配置不会自动切换。</span>
+            </div>
+            <div class="model-relay-route-groups">
+              <section><h3>LLM</h3><div id="modelRelayLlmRouteBoard" class="relay-route-board"></div></section>
+              <section><h3>图像</h3><div id="modelRelayImageRouteBoard" class="relay-route-board"></div></section>
+              <section><h3>视频</h3><div id="modelRelayVideoRouteBoard" class="relay-route-board"></div></section>
+              <section><h3>音频</h3><div id="modelRelayAudioRouteBoard" class="relay-route-board"></div></section>
+            </div>
+          </section>
+          <details class="panel-section model-relay-discovery-panel" data-relay-panel="import" hidden>
+            <summary><strong>导入中转站配置</strong><span>从公开文档生成草稿，不改变现有用途路由</span></summary>
+            <form id="modelRelayDiscoveryForm" class="model-relay-discovery-form">
+              <div class="task-form-grid">
+                <label>文档来源
+                  <select name="type" required>
+                    <option value="url">公开 HTTPS 网站</option>
+                    <option value="markdown">粘贴 Markdown</option>
+                    <option value="md_file">上传 .md 文件</option>
+                  </select>
+                </label>
+                <label class="wide" data-discovery-source="url">文档网址
+                  <input name="url" type="url" inputmode="url" autocomplete="off" placeholder="https://docs.example.com/api">
+                </label>
+                <label class="wide" data-discovery-source="markdown" hidden>Markdown 内容
+                  <textarea name="content" rows="8" placeholder="粘贴公开 API 文档内容"></textarea>
+                </label>
+                <label class="wide" data-discovery-source="md_file" hidden>.md 文件
+                  <input name="documentFile" type="file" accept=".md,text/markdown">
+                </label>
+              </div>
+              <p class="relay-draft-note">文档会先去脚本并脱敏。API Key 不发送给分析 AI；识别只创建不可变草稿，不改变现有路由。</p>
+              <div class="model-relay-discovery-submit"><button class="primary" type="submit">识别并生成草稿</button></div>
+            </form>
+            <div class="model-relay-discovery-workspace">
+              <div id="modelRelayDiscoveryList" class="model-relay-discovery-list" aria-label="识别草稿"></div>
+              <div id="modelRelayDiscoveryDetail" class="model-relay-discovery-detail"><div class="empty-state">尚无识别草稿。</div></div>
+            </div>
+          </details>
+          <section class="panel-section" data-relay-panel="activity" hidden>
+            <div class="section-head"><div><h2>调用日志</h2><span>默认仅显示同一任务首次查询结果及后续状态或错误变化；原始请求完整保留。异步提交成功不代表任务完成。</span></div></div>
+            <form id="relayCallLogForm" class="relay-call-log-filters">
+              <label>站点<select name="providerId"><option value="">全部站点</option></select></label>
+              <label>上游模型<input name="model" placeholder="完整模型 ID" maxlength="160"></label>
+              <label>请求编号<input name="requestId" placeholder="完整请求编号" maxlength="160"></label>
+              <label>开始时间<input name="start" type="datetime-local" step="1"></label>
+              <label>结束时间<input name="end" type="datetime-local" step="1"></label>
+              <label>结果<select name="outcome"><option value="all">全部结果</option><option value="success">成功</option><option value="failure">失败</option><option value="pending">处理中</option></select></label>
+              <label>展示方式<select name="view"><option value="changes">新增与变化结果</option><option value="requests">全部原始请求</option></select></label>
+              <button type="submit">查询调用日志</button>
+            </form>
+            <p id="relayCallLogStatus" role="status">进入此页后读取调用日志。</p>
+            <p id="relayCallLogCopyStatus" class="sr-only" role="status"></p>
+            <div class="relay-catalog-scroll"><table class="relay-call-log-table"><thead><tr><th>时间</th><th>站点 / 接入点</th><th>模型</th><th>阶段 / 任务状态</th><th>结果</th><th>耗时</th><th>请求编号</th><th>任务编号 / 失败原因</th></tr></thead><tbody id="relayCallLogRows"></tbody></table></div>
+            <button id="relayCallLogMore" type="button" hidden>加载更多调用记录</button>
+            <details class="relay-temporary-diagnostics"><summary>运行期间临时失败诊断</summary><div id="relayDiagnostics" role="log" aria-label="脱敏调用失败诊断"></div></details>
+            <h3>配置操作审计</h3><p>草稿、应用、人工切换与配置检测独立留痕，不作为模型调用成功记录。</p><div id="modelRelayAuditList" class="list-table"></div>
+          </section>
+          <div id="relayWorkbenchStatus" class="rw-status" role="status" aria-live="polite"></div>
+          <dialog id="relayWorkbenchDetail" class="rw-drawer" aria-labelledby="relayWorkbenchTitle">
+            <header class="rw-drawer-head"><div><small>中转站管理</small><h2 id="relayWorkbenchTitle"></h2></div><button type="button" data-relay-close aria-label="关闭中转站详情"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+            <p id="relayWorkbenchSummary" class="rw-drawer-summary"></p>
+            <nav class="rw-detail-tabs" aria-label="中转站详情"><button type="button" data-relay-detail="models" aria-current="page">连接与模型</button><button type="button" data-relay-detail="overview">服务说明</button><button type="button" data-relay-detail="checks">调用检测</button></nav>
+            <p id="relayDetailFeedback" class="rw-detail-feedback" role="status" aria-live="polite"></p>
+            <div id="relayWorkbenchBody" class="rw-drawer-body"></div><footer class="rw-drawer-footer"><span>新服务商：新增中转站；同站点新增账号或 API 地址：添加接入点。</span><button type="button" data-relay-close>返回站点列表</button></footer>
+          </dialog>
+          <dialog id="arkModelManagementDialog" class="rw-drawer ark-model-drawer" aria-labelledby="arkModelManagementTitle">
+            <header class="rw-drawer-head"><div><small>站点配置</small><h2 id="arkModelManagementTitle">即梦</h2></div><button type="button" data-ark-close aria-label="关闭即梦站点详情"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+            <p class="rw-drawer-summary" id="arkModelManagementSummary">火山方舟官方接入 · 认证沿用服务器配置 · 逐模型管理新请求权限</p>
+            <div class="rw-drawer-body">
+              <section class="ark-model-management" aria-labelledby="arkModelManagementSectionTitle">
+                <div class="section-head"><div><h3 id="arkModelManagementSectionTitle">图像与视频模型</h3><p>模型来自统一站点数据；启用状态只影响后续请求。</p></div><button id="arkModelManagementRefresh" type="button">刷新运行状态</button></div>
+                <p id="arkModelManagementStatus" role="status">启用不代表账号已开通；成功请求不代表视频已生成。未记录的历史调用不计入本统计。</p>
+                <div id="arkModelManagementRows" class="ark-model-grid"></div>
+              </section>
+            </div>
+            <footer class="rw-drawer-footer"><span>权限、调用记录和运行状态均按当前即梦模型读取。</span><button type="button" data-ark-close>返回站点列表</button></footer>
+          </dialog>
+          <dialog id="relayWorkbenchRoute" class="rw-route-dialog" aria-labelledby="relayWorkbenchRouteTitle" aria-describedby="relayWorkbenchRouteImpact"><form method="dialog"><header class="rw-drawer-head"><h2 id="relayWorkbenchRouteTitle">确认路由切换</h2><button value="cancel" aria-label="取消路由切换"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><p id="relayWorkbenchRouteImpact" class="rw-footnote relay-route-impact"></p><div id="relayWorkbenchRouteDiff"></div><footer><button value="cancel">取消</button><button value="confirm" class="primary">确认切换</button></footer></form></dialog>
+        </section>
+
+        <section class="monitor-view" id="tasks" data-view-panel="tasks" hidden>
+          <div class="task-workspace">
+            <aside class="task-project-rail" aria-label="任务项目">
+              <div class="task-project-rail-head">
+                <div><small>PROJECTS</small><strong>项目</strong></div>
+                <button id="newProjectButton" type="button" aria-label="新建项目"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+              <button class="task-project-card all active" type="button" data-project-key="">
+                <span><i></i><strong>全部任务</strong></span>
+                <small id="allProjectCount">0 项</small>
+              </button>
+              <div id="taskProjectList" class="task-project-list"></div>
+            </aside>
+            <div class="task-workspace-main">
+              <div class="task-context-bar">
+                <div>
+                  <small id="activeProjectEyebrow">ALL PROJECTS</small>
+                  <strong id="activeProjectName">全部任务</strong>
+                  <span id="activeProjectDescription">跨项目查看任务状态；HM/TAPD 通过产品发布门上线，LOCAL 登记本地更新后完成</span>
+                </div>
+                <div class="task-policy-state">
+                  <strong id="taskPolicyState">发布门检查中</strong>
+                  <small id="taskTotal">正在读取任务</small>
+                </div>
+                <div id="taskClaimConnection" class="task-claim-connection is-connecting" role="status" aria-live="polite">
+                  <i aria-hidden="true"></i>
+                  <span>协作状态连接中</span>
+                </div>
+                <button id="editProjectButton" class="task-secondary-button" type="button" hidden>编辑项目</button>
+              </div>
+
+              <section class="task-stage-rail" aria-label="任务阶段">
+                <div data-task-stage-count="backlog"><span>01</span><strong>任务清单</strong><small>0 项</small></div>
+                <div data-task-stage-count="requirements"><span>02</span><strong>建立需求</strong><small>0 项</small></div>
+                <div data-task-stage-count="execution"><span>03</span><strong>执行</strong><small>0 项</small></div>
+                <div data-task-stage-count="local_acceptance"><span>04</span><strong>本地验收</strong><small>0 项</small></div>
+                <div data-task-stage-count="release"><span>05</span><strong>部署上线</strong><small>0 项</small></div>
+              </section>
+
+              <section class="panel-section task-panel">
+            <div class="task-result-summary" aria-label="任务结果汇总">
+              <span><strong id="taskCompletedCount">0</strong> 已完成</span>
+              <span><strong id="taskUnfinishedCount">0</strong> 未完成</span>
+              <span><strong id="taskBlockedCount">0</strong> 阻塞</span>
+              <span><strong id="taskAnomalyCount">0</strong> 异常</span>
+            </div>
+            <div class="task-toolbar">
+              <label>
+                <span>搜索</span>
+                <input id="taskSearch" type="search" placeholder="任务编号、标题、模块或版本">
+              </label>
+              <label>
+                <span>阶段</span>
+                <select id="taskStageFilter">
+                  <option value="">全部阶段</option>
+                  <option value="backlog">任务清单</option>
+                  <option value="requirements">建立需求</option>
+                  <option value="execution">执行</option>
+                  <option value="local_acceptance">本地验收</option>
+                  <option value="release">部署上线</option>
+                </select>
+              </label>
+              <label>
+                <span>任务类型</span>
+                <select id="taskNamespaceFilter">
+                  <option value="">全部类型</option>
+                  <option value="HM">绘猫猫任务</option>
+                  <option value="TAPD">TAPD 需求</option>
+                  <option value="LOCAL">本地任务</option>
+                </select>
+              </label>
+              <label>
+                <span>优先级</span>
+                <select id="taskPriorityFilter">
+                  <option value="">全部优先级</option>
+                  <option value="urgent">紧急</option>
+                  <option value="high">高</option>
+                  <option value="medium">中</option>
+                  <option value="low">低</option>
+                </select>
+              </label>
+              <label>
+                <span>所属模块</span>
+                <select id="taskModuleFilter">
+                  <option value="">全部模块</option>
+                </select>
+              </label>
+              <label>
+                <span>当前处理人</span>
+                <select id="taskOwnerFilter">
+                  <option value="">全部处理人</option>
+                </select>
+              </label>
+              <label>
+                <span>方案状态</span>
+                <select id="taskPlanFilter">
+                  <option value="">全部方案状态</option>
+                  <option value="missing">缺方案</option>
+                  <option value="draft">方案草稿</option>
+                  <option value="pending_confirmation">待确认</option>
+                  <option value="confirmed">已确认</option>
+                  <option value="legacy_required">旧任务待补</option>
+                  <option value="legacy_exempt">历史豁免</option>
+                </select>
+              </label>
+              <label>
+                <span>任务结果</span>
+                <select id="taskResultFilter">
+                  <option value="">全部结果</option>
+                  <option value="unfinished">未完成</option>
+                  <option value="completed">已完成</option>
+                  <option value="blocked">阻塞</option>
+                  <option value="cancelled">已取消</option>
+                  <option value="rolled_back">已回滚</option>
+                  <option value="anomaly">状态异常</option>
+                </select>
+              </label>
+              <div class="task-toolbar-actions">
+                <button id="taskResetButton" class="task-secondary-button" type="button">重置</button>
+                <button id="newTaskButton" class="task-primary-button" type="button">新建任务</button>
+              </div>
+            </div>
+                <div id="taskList" class="task-list-shell" aria-live="polite"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="monitor-view" id="releases" data-view-panel="releases" hidden>
+          <article class="hero-card compact release-hero">
+            <div>
+              <p>UPDATE HISTORY</p>
+              <h1>更新日志</h1>
+              <span>产品上线、LOCAL 本地更新与无需上线任务完成分别留痕；一个任务对应一条记录，历史只追加、永久保留。</span>
+            </div>
+            <div class="release-retention">
+              <strong>永久保留</strong>
+              <small id="releaseCount">正在读取记录</small>
+            </div>
+            <b aria-hidden="true">RELEASES</b>
+          </article>
+          <section class="panel-section release-panel">
+            <div class="section-head">
+              <div>
+                <h2>近期更新</h2>
+                <span>产品发布、本地更新与无需上线任务完成独立分类，不混淆生产状态</span>
+              </div>
+              <label class="update-kind-filter">
+                <span>记录类型</span>
+                <select id="updateKindFilter">
+                  <option value="all">全部更新</option>
+                  <option value="production">产品上线</option>
+                  <option value="local">本地更新</option>
+                  <option value="task">任务完成</option>
+                </select>
+              </label>
+            </div>
+            <div id="releaseList" class="release-list"></div>
+            <button id="loadOlderReleases" class="load-more-button" type="button" hidden>加载更早记录</button>
+          </section>
+          <section class="panel-section">
+            <div class="section-head">
+              <h2>上线详情</h2>
+              <span>点击任意记录查看完整审查数据</span>
+            </div>
+            <pre id="releaseDetailPanel" class="detail-panel">请选择一条更新日志。</pre>
+          </section>
+        </section>
+
+        <section class="monitor-view" id="logs" data-view-panel="logs" hidden>
+          <article class="hero-card compact">
+            <div>
+              <p>RUN HISTORY</p>
+              <h1>巡检日志</h1>
+              <span>最近 50 次巡检记录。</span>
+            </div>
+            <b aria-hidden="true">LOGS</b>
+          </article>
+          <section class="panel-section">
+            <div class="section-head">
+              <h2>巡检日志</h2>
+              <span>点击记录查看本次巡检明细</span>
+            </div>
+            <div id="runHistory" class="run-history"></div>
+          </section>
+          <section class="panel-section">
+            <div class="section-head">
+              <h2>巡检详情</h2>
+              <span>等待选择巡检记录</span>
+            </div>
+            <pre id="logDetailPanel" class="detail-panel">请选择一条巡检日志。</pre>
+          </section>
+        </section>
+
+        <section class="monitor-view" id="users" data-view-panel="users" hidden>
+          <article class="hero-card compact">
+            <div>
+              <p>ACCESS CONTROL</p>
+              <h1>权限管理</h1>
+              <span>管理员、普通用户和邀请码。</span>
+            </div>
+            <b aria-hidden="true">ACCESS</b>
+          </article>
+          <section class="split-section">
+            <article class="panel-section">
+              <div class="section-head">
+                <h2>用户列表</h2>
+                <span>管理员来自服务器环境变量</span>
+              </div>
+              <div id="userList" class="list-table"></div>
+            </article>
+
+            <article class="panel-section">
+              <div class="section-head">
+                <h2>邀请用户</h2>
+                <span>邀请码只完整展示一次</span>
+              </div>
+              <form class="invite-form" onsubmit="return false">
+                <input id="inviteNote" type="text" autocomplete="off" placeholder="备注，例如客户名或用途">
+                <button id="createInviteButton" type="button">生成邀请码</button>
+              </form>
+              <div id="newInviteBox" class="invite-result" hidden></div>
+              <div id="inviteList" class="list-table"></div>
+            </article>
+          </section>
+          <section class="panel-section">
+            <div class="section-head">
+              <h2>权限详情</h2>
+              <span>等待选择用户或邀请码</span>
+            </div>
+            <div id="accessDetailPanel" class="detail-panel admin-detail-content"><p class="admin-detail-state" role="status">选择一个用户或邀请码以查看状态和可用操作。</p></div>
+            <div id="accountLifecyclePanel" hidden style="margin-top:16px">
+              <h3 id="accountLifecycleTitle">账号状态管理</h3>
+              <p id="accountLifecycleEffect"></p>
+              <div class="invite-form">
+                <input id="accountLifecycleReason" type="text" maxlength="200" autocomplete="off" aria-label="操作原因" placeholder="操作原因（不填写密码或邀请码）">
+                <button id="accountLifecycleApply" type="button" disabled>确认操作</button>
+              </div>
+              <label style="display:flex;gap:8px;align-items:flex-start;margin:12px 0"><input id="accountLifecycleConsent" type="checkbox">已核对目标和影响，确认执行本次操作</label>
+              <p id="accountLifecycleResult" role="status"></p>
+              <div class="invite-form">
+                <button id="accountLifecycleReconcile" type="button" hidden>核对原操作结果</button>
+                <button id="accountLifecycleEndTracking" type="button" hidden>结束本机跟踪</button>
+              </div>
+              <details><summary>账号管理操作记录</summary><button id="accountLifecycleEventsButton" type="button">刷新操作记录</button><div id="accountLifecycleEvents" class="list-table"></div></details>
+            </div>
+          </section>
+        </section>
+      </section>
+      <footer class="admin-footer">绘猫猫 · 管理后台</footer>
+    </section>
+  </main>
+
+  <dialog id="newTaskDialog" class="task-dialog">
+    <form id="newTaskForm" method="dialog">
+      <header>
+        <div>
+          <small>NEW TASK</small>
+          <h2>登记任务</h2>
+        </div>
+        <button type="button" data-dialog-close="newTaskDialog" aria-label="关闭"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="task-form-grid">
+        <label>所属项目<select name="projectKey" id="newTaskProjectSelect" required></select></label>
+        <label>任务类型
+          <select name="namespace">
+            <option value="HM">绘猫猫任务（HM）</option>
+            <option value="TAPD">研发需求（TAPD）</option>
+            <option value="LOCAL">本地任务（LOCAL，无需产品上线）</option>
+          </select>
+        </label>
+        <label class="wide">任务标题<input name="title" maxlength="180" required></label>
+        <label>所属模块<input name="module" maxlength="80" required placeholder="例如：资产库"></label>
+        <label>截止日期<input name="dueAt" type="date" required></label>
+        <label>优先级
+          <select name="priority">
+            <option value="medium">中</option>
+            <option value="high">高</option>
+            <option value="urgent">紧急</option>
+            <option value="low">低</option>
+          </select>
+        </label>
+        <label>风险等级
+          <select name="riskLevel">
+            <option value="medium">中</option>
+            <option value="high">高</option>
+            <option value="critical">严重</option>
+            <option value="low">低</option>
+          </select>
+        </label>
+        <label class="wide">任务来源<input name="source" value="绘猫猫管理员"></label>
+      </div>
+      <footer>
+        <button type="button" data-dialog-close="newTaskDialog">取消</button>
+        <button class="task-primary-button" type="submit">登记任务</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="taskDetailDialog" class="task-dialog task-detail-dialog">
+    <form id="taskDetailForm" method="dialog">
+      <header>
+        <div>
+          <small id="taskDetailKey">TASK</small>
+          <h2 id="taskDetailTitle">任务详情</h2>
+        </div>
+        <div class="task-detail-header-actions">
+          <details id="taskOperationsMenu" class="task-operations-menu">
+            <summary>任务操作</summary>
+            <div>
+              <button id="taskBlockButton" type="button">标记阻塞</button>
+              <button id="taskCancelButton" type="button" class="danger">取消任务</button>
+            </div>
+          </details>
+          <button type="button" data-dialog-close="taskDetailDialog" aria-label="关闭"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
+      </header>
+      <div class="task-detail-load-state"><p id="taskDetailLoadStatus" role="status"></p><ul id="taskDetailLoadGaps" class="admin-task-load-gaps" hidden></ul><button id="retryTaskDetail" type="button" hidden>重新读取</button></div>
+      <nav id="taskDetailTabs" class="task-detail-tabs" aria-label="任务详情" hidden>
+        <button type="button" class="active" data-task-tab="requirement">需求</button>
+        <button type="button" data-task-tab="plan">实施方案</button>
+        <button type="button" data-task-tab="handoff">执行交接</button>
+        <button type="button" data-task-tab="acceptance">验收与结果</button>
+        <button type="button" data-task-tab="timeline">时间线</button>
+      </nav>
+      <fieldset id="taskDetailContent">
+      <div id="taskDetailBadges" class="task-detail-badges"></div>
+      <section id="taskClaimDetail" class="task-claim-detail" aria-labelledby="taskClaimDetailTitle">
+        <div class="task-claim-detail-head">
+          <div>
+            <small>LIVE COLLABORATION</small>
+            <h3 id="taskClaimDetailTitle">协作认领</h3>
+          </div>
+          <span id="taskClaimDetailStatus" class="task-claim-state is-idle">未认领</span>
+        </div>
+        <div id="taskClaimDetailBody" class="task-claim-detail-body" aria-live="polite">
+          <p class="task-claim-empty">当前没有协作者占用此任务。</p>
+        </div>
+        <div id="taskClaimConflictList" class="task-claim-conflicts" role="alert" hidden></div>
+        <div id="taskClaimTakeoverFields" class="task-claim-takeover-fields" hidden>
+          <label>接管依据
+            <input id="taskClaimTakeoverReference" type="text" maxlength="500" placeholder="原 handoff ID 或 Git 提交">
+          </label>
+          <label>接管理由
+            <input id="taskClaimTakeoverReason" type="text" maxlength="500" placeholder="说明为何需要接管">
+          </label>
+          <label class="task-claim-takeover-confirm">
+            <input id="taskClaimNoActiveWrites" type="checkbox">
+            <span>已核对原交接和 Git，确认没有活动写入</span>
+          </label>
+        </div>
+        <div class="task-claim-actions">
+          <button id="taskClaimReleaseButton" type="button" hidden>释放认领</button>
+          <button id="taskClaimTakeoverButton" class="task-primary-button" type="button" hidden>明确接管</button>
+        </div>
+      </section>
+      <section id="taskBranchDetail" class="task-claim-detail task-branch-detail" aria-labelledby="taskBranchDetailTitle">
+        <div class="task-claim-detail-head">
+          <div>
+            <small>REMOTE BRANCH LIFECYCLE</small>
+            <h3 id="taskBranchDetailTitle">远端协同分支</h3>
+          </div>
+          <span id="taskBranchDetailStatus" class="task-claim-state is-idle">未登记</span>
+        </div>
+        <div id="taskBranchDetailBody" class="task-claim-detail-body" aria-live="polite">
+          <p class="task-claim-empty">当前任务尚未登记远端分支生命周期。</p>
+        </div>
+      </section>
+      <section class="task-tab-panel" data-task-tab-panel="requirement">
+        <div class="task-form-grid task-detail-fields">
+          <label class="wide">任务标题<input name="title" maxlength="180"></label>
+          <label>所属项目<select name="projectKey" id="taskDetailProjectSelect"></select></label>
+          <label>所属模块<input name="module" maxlength="80"></label>
+          <label>截止日期<input name="dueAt" type="date"></label>
+          <label data-production-only>计划上线<input name="plannedDeployAt" type="date"></label>
+          <label>版本代号<input name="versionCode" maxlength="120" placeholder="YYYYMMDD-module-vN"></label>
+          <label class="wide">需求目标<textarea name="requirement" rows="3"></textarea></label>
+          <label class="wide">实施范围<textarea name="scope" rows="3"></textarea></label>
+          <label class="wide">明确不做<textarea name="outOfScope" rows="3"></textarea></label>
+          <label class="wide">验收标准（每行一条）<textarea name="acceptanceCriteria" rows="4"></textarea></label>
+        </div>
+        <div class="task-plan-actions">
+          <button id="taskRequirementSaveButton" type="button">保存需求内容</button>
+          <button id="taskRequirementTransitionButton" class="task-primary-button" type="button">进入建立需求</button>
+        </div>
+      </section>
+
+      <section class="task-tab-panel" data-task-tab-panel="plan" hidden>
+        <p class="admin-detail-state" data-task-load-gap="plans" data-state="error" hidden>实施方案未能载入，重新读取后可核对修订。</p>
+        <div class="task-plan-toolbar">
+          <label>方案修订
+            <select id="taskPlanRevisionSelect"></select>
+          </label>
+          <span id="taskPlanStatus" class="task-plan-status">尚未建立方案</span>
+          <button id="taskNewPlanButton" type="button">创建实施方案</button>
+        </div>
+        <div class="task-form-grid task-plan-fields">
+          <label>方案版本<input name="planVersion" maxlength="120" placeholder="YYYYMMDD-module-vN"></label>
+          <label class="wide">实施目标<textarea name="planObjective" rows="3"></textarea></label>
+          <label class="wide">当前证据与基线<textarea name="planBaselineEvidence" rows="4"></textarea></label>
+          <label class="wide">根因<textarea name="planRootCause" rows="3"></textarea></label>
+          <label class="wide">有序实施步骤（每行一条）<textarea name="planImplementationSteps" rows="6"></textarea></label>
+          <label class="wide">影响文件（每行一条）<textarea name="planFiles" rows="3"></textarea></label>
+          <label>影响模块（每行一条）<textarea name="planModules" rows="3"></textarea></label>
+          <label>影响接口（每行一条）<textarea name="planApis" rows="3"></textarea></label>
+          <label>数据库（每行一条）<textarea name="planDatabase" rows="3"></textarea></label>
+          <label>基础设施（每行一条）<textarea name="planInfrastructure" rows="3"></textarea></label>
+          <label class="wide">迁移方案<textarea name="planMigration" rows="3"></textarea></label>
+          <label class="wide">兼容方案<textarea name="planCompatibility" rows="3"></textarea></label>
+          <label class="wide">安全边界<textarea name="planSecurity" rows="3"></textarea></label>
+          <label class="wide">测试计划（每行一条）<textarea name="planTests" rows="5"></textarea></label>
+          <label class="wide">部署计划（每行一条）<textarea name="planDeployment" rows="5"></textarea></label>
+          <label class="wide">回滚方案<textarea name="planRollback" rows="3"></textarea></label>
+          <label class="wide">停止条件（每行一条）<textarea name="planStopConditions" rows="4"></textarea></label>
+          <label>依赖（每行一条）<textarea name="planDependencies" rows="3"></textarea></label>
+          <label>风险（每行一条）<textarea name="planRisks" rows="3"></textarea></label>
+          <label class="wide">本地方案绝对路径<input name="planSourcePath" maxlength="2000"></label>
+          <label class="wide">方案 SHA-256<input name="planSourceSha256" maxlength="64"></label>
+        </div>
+        <div class="task-plan-actions">
+          <button id="taskSavePlanButton" type="button">保存草稿</button>
+          <button id="taskSubmitPlanButton" class="task-primary-button" type="button">提交给我确认</button>
+          <button id="taskConfirmPlanButton" class="task-primary-button" type="button">确认并进入执行</button>
+        </div>
+      </section>
+
+      <section class="task-tab-panel" data-task-tab-panel="handoff" hidden>
+        <p class="admin-detail-state" data-task-load-gap="handoffs" data-state="error" hidden>执行交接未能载入，重新读取后可核对交接记录。</p>
+        <div class="task-form-grid task-handoff-fields">
+          <label>执行状态
+            <select name="handoffExecutionStatus">
+              <option value="in_progress">执行中</option>
+              <option value="blocked">阻塞</option>
+              <option value="ready_for_acceptance">待本地验收</option>
+              <option value="not_started">未开始</option>
+            </select>
+          </label>
+          <label>当前步骤<input name="handoffCurrentStep" type="number" min="0" value="0"></label>
+          <label class="wide">已完成步骤（每行一条）<textarea name="handoffCompletedSteps" rows="4"></textarea></label>
+          <label class="wide">下一动作<textarea name="handoffNextAction" rows="3"></textarea></label>
+          <label class="wide">阻塞项（每行一条）<textarea name="handoffBlockers" rows="3"></textarea></label>
+          <label class="wide">已修改文件（每行一条）<textarea name="handoffChangedFiles" rows="4"></textarea></label>
+          <label>提交（每行一条）<textarea name="handoffCommits" rows="3"></textarea></label>
+          <label>验证证据（每行一条）<textarea name="handoffEvidence" rows="3"></textarea></label>
+          <label class="wide">候选包/清单<textarea name="handoffCandidate" rows="3"></textarea></label>
+          <label class="wide">当前回滚点<textarea name="handoffRollbackPoint" rows="3"></textarea></label>
+        </div>
+        <div class="task-plan-actions">
+          <button id="taskCopyPackageMarkdownButton" type="button">复制给其他 AI</button>
+          <button id="taskRecordHandoffButton" class="task-primary-button" type="button">追加交接快照</button>
+          <button id="taskHandoffTransitionButton" class="task-primary-button" type="button">提交本地验收</button>
+        </div>
+        <div id="taskHandoffList" class="task-handoff-list"></div>
+      </section>
+
+      <section class="task-tab-panel" data-task-tab-panel="acceptance" hidden>
+        <div class="task-form-grid">
+          <label class="wide">实施完成摘要<textarea name="implementationSummary" rows="4"></textarea></label>
+          <label>本地验收结果
+            <select name="localAcceptanceStatus">
+              <option value="pending">待验收</option>
+              <option value="passed">通过</option>
+              <option value="failed">未通过</option>
+              <option value="blocked">阻塞</option>
+            </select>
+          </label>
+          <label class="wide">本地验收检查（每行一条）<textarea name="localAcceptanceChecks" rows="4"></textarea></label>
+          <label class="wide">本地验收摘要<textarea name="localAcceptanceSummary" rows="3"></textarea></label>
+          <label class="wide">回滚方案<textarea name="rollbackPlan" rows="3"></textarea></label>
+          <label class="wide" data-production-only>生产验收结果<textarea name="productionValidation" rows="3"></textarea></label>
+        </div>
+        <div class="task-plan-actions">
+          <button id="taskAcceptanceSaveButton" type="button">保存验收内容</button>
+          <button id="taskAcceptanceTransitionButton" class="task-primary-button" type="button">通过并等待上线</button>
+        </div>
+      </section>
+
+      <section class="task-tab-panel task-event-section" data-task-tab-panel="timeline" hidden>
+        <h3>任务更新日志（统一台账）</h3>
+        <div id="taskEventList" class="task-event-list"></div>
+      </section>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <dialog id="projectDialog" class="task-dialog project-dialog">
+    <form id="projectForm" method="dialog">
+      <header>
+        <div>
+          <small>PROJECT</small>
+          <h2 id="projectDialogTitle">新建项目</h2>
+        </div>
+        <button type="button" data-dialog-close="projectDialog" aria-label="关闭"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <input name="revision" type="hidden">
+      <div class="task-form-grid">
+        <label>项目标识<input name="projectKey" maxlength="40" pattern="[a-z][a-z0-9-]{1,39}" placeholder="例如 art-pipeline" required></label>
+        <label>项目名称<input name="name" maxlength="80" required></label>
+        <label class="wide">项目说明<textarea name="description" rows="3" maxlength="500"></textarea></label>
+        <label>负责人<input name="owner" maxlength="120" value="未指定"></label>
+        <label>识别色<input name="color" type="color" value="#52d6c4"></label>
+        <label>开始日期<input name="startAt" type="date"></label>
+        <label>截止日期<input name="dueAt" type="date"></label>
+        <label>显示顺序<input name="sortOrder" type="number" min="-10000" max="10000" value="40"></label>
+      </div>
+      <footer>
+        <button id="archiveProjectButton" class="danger" type="button" hidden>归档项目</button>
+        <span></span>
+        <button type="button" data-dialog-close="projectDialog">取消</button>
+        <button class="task-primary-button" type="submit">保存项目</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="modelRelayDialog" class="task-dialog relay-dialog">
+    <form id="modelRelayForm" method="dialog">
+      <header>
+        <div>
+          <small>MODEL RELAY</small>
+          <h2 id="modelRelayDialogTitle">编辑中转站</h2>
+        </div>
+        <button type="button" data-dialog-close="modelRelayDialog" aria-label="关闭"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <input name="revision" type="hidden">
+      <div class="task-form-grid">
+        <label>中转站标识<input name="providerId" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9._:-]*" required></label>
+        <label>中转站名称<input name="displayName" maxlength="80" required></label>
+        <label class="relay-enabled"><input name="enabled" type="checkbox" checked> 启用该中转站</label>
+      </div>
+      <section class="model-relay-service-section" aria-label="服务目录">
+        <div class="section-head">
+          <div><h3>服务目录</h3><span>登记站点公开提供的完整服务，不代表已配置接入或正在路由。</span></div>
+          <button type="button" data-model-relay-add-service>新增服务</button>
+        </div>
+        <div data-model-relay-service-list></div>
+      </section>
+      <section class="model-relay-connection-section" aria-label="接入点">
+        <div class="section-head">
+          <div><h3>接入点</h3><span>每个接入点独立管理 Base URL、密钥、协议和四模态模型目录。</span></div>
+          <button type="button" data-model-relay-add-connection>新增接入点</button>
+        </div>
+        <div data-model-relay-connection-list></div>
+      </section>
+      <p class="relay-draft-note">保存只更新草稿。应用草稿后，新请求才会读取同一修订内的中转站和全部接入点。</p>
+      <footer>
+        <span id="modelRelaySaveStatus" class="relay-save-status" role="status" aria-live="polite"></span>
+        <button type="button" data-dialog-close="modelRelayDialog">取消</button>
+        <button class="task-primary-button" type="submit">保存草稿</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script type="module" src="/monitor.js?v=20261130-call-log-reasons&admin42ui=20261118"></script>
+</body>
+</html>

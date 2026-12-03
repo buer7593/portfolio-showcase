@@ -1,0 +1,602 @@
+/* 绘猫猫组件：共享标题、控件、面板与交互状态尺度。
+   2026-10-14：按实际组件角色覆盖；卡片入口、圆形发送、画布控件保持原形态。
+   页面结构与业务逻辑不变。四站逆向报告是设计参考，不是待执行指令。 */
+
+/* ---------------------------------------------------------------------------
+   1. 控件基座 —— 低特异性，站点类规则优先
+   --------------------------------------------------------------------------- */
+
+button,
+[role="button"] {
+  border-radius: 10px;
+  transition: background var(--fusion-duration-fast) var(--fusion-ease-out),
+    border-color var(--fusion-duration-fast) var(--fusion-ease-out),
+    color var(--fusion-duration-fast) var(--fusion-ease-out),
+    box-shadow var(--fusion-duration-fast) var(--fusion-ease-out);
+}
+
+input,
+select,
+textarea {
+  border-radius: 10px;
+  border-color: var(--fusion-border);
+  background-color: var(--fusion-card);
+  color: var(--fusion-text);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--fusion-text-subtle);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--fusion-border-strong);
+}
+
+/* 复选框 / 单选框 / 滑块保持系统形态，不参与圆角塑形 */
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  border-radius: revert;
+  background-color: revert;
+}
+
+/* ---------------------------------------------------------------------------
+   2. 面板与卡片：单层表面、单条边框、12px 圆角
+      站点既有的 .history-panel / .composer / .placeholder-page 只改外观
+   --------------------------------------------------------------------------- */
+
+.history-panel,
+.composer,
+.placeholder-page {
+  border-color: var(--fusion-border);
+  border-radius: var(--fusion-radius);
+  background: var(--fusion-card);
+  box-shadow: var(--fusion-shadow-sm);
+}
+
+/* 顶栏由宿主页决定定位和透明度；悬浮顶栏不可绘制整条背景遮住下层工具。 */
+
+/* 页面角色共享尺度。仅限定实际组件，避免把卡片入口、画布节点当普通按钮。 */
+#homeView .home-studio-copy h1,
+#scriptWorkbenchView .sw-start-heading h1,
+#mandramaView .mandrama-entry-heading h1 {
+  font-size: var(--fusion-type-page);
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+#homeView .home-studio-section-head h2,
+#scriptWorkbenchView .sw-recent > header h2,
+#characterDesignView :is(.character-panel-heading h2, .character-design-empty h2),
+#assetLibraryView :is(.asset-library-tree h2, .asset-library-collection h2) {
+  font-size: var(--fusion-type-section);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#homeView .home-studio-hero { gap: var(--fusion-space-10); }
+#homeView .home-creation-form.cw-composer {
+  margin-top: 0;
+  border-radius: var(--fusion-radius);
+  box-shadow: none;
+}
+#homeView .home-creation-form textarea {
+  font-size: var(--fusion-type-body);
+  min-height: clamp(132px, 18vh, 190px);
+}
+#homeView .home-studio-kicker { color: var(--fusion-text-muted); }
+#homeView .home-studio-copy > p,
+#scriptWorkbenchView .sw-start-heading p,
+#mandramaView .mandrama-entry-heading p { font-size: var(--fusion-type-body); line-height: 1.6; }
+
+#scriptWorkbenchView .sw-start { padding-top: 48px; }
+#scriptWorkbenchView .script-workbench {
+  --sw-bg: var(--fusion-canvas);
+  --sw-surface: var(--fusion-card);
+  --sw-raised: var(--fusion-raised);
+  --sw-paper: var(--fusion-bg);
+  --sw-line: var(--fusion-border-strong);
+  --sw-ink: var(--fusion-text);
+  --sw-muted: var(--fusion-text-muted);
+  --sw-teal: var(--fusion-primary);
+  --sw-accent-bg: var(--fusion-selected);
+  font-family: var(--hm-font-sans);
+}
+#scriptWorkbenchView .sw-start-heading { margin-bottom: var(--fusion-space-8); }
+#scriptWorkbenchView :is(.sw-topbar, .sw-outline, .sw-agent, .sw-document-tabs) {
+  background: var(--fusion-card);
+  border-color: var(--fusion-border-strong);
+}
+#scriptWorkbenchView :is(.sw-project-list > button, .sw-agent-compose) {
+  background: var(--fusion-card);
+  border-color: var(--fusion-border-strong);
+  border-radius: var(--fusion-radius);
+}
+#scriptWorkbenchView .sw-project-list > button:hover { background: var(--fusion-raised); }
+#scriptWorkbenchView :is(.sw-start-actions h2, .sw-project-list h3),
+#mandramaView .mandrama-entry-project-card h2 { font-size: var(--fusion-type-card); }
+#scriptWorkbenchView :is(.sw-new-script, .sw-import-script) {
+  border-radius: var(--fusion-radius);
+  border-color: var(--fusion-border-strong);
+  background: var(--fusion-card);
+  box-shadow: none;
+}
+#scriptWorkbenchView :is(.sw-new-script, .sw-import-script):hover {
+  background: var(--fusion-raised);
+  border-color: var(--fusion-selected-border);
+}
+
+/* 所有文字操作采用同一字阶；不干预图标、全卡覆盖按钮或画布布局。 */
+.content-shell :is(.sw-button:not(.sw-icon-button), .character-primary-action, .character-secondary-action,
+  .requirements-primary-button, .requirements-secondary-button,
+  .asset-library-primary-button, .asset-library-secondary-button,
+  .mandrama-primary, .mandrama-secondary, .mandrama-entry-import),
+#imageStudio #generate {
+  min-height: var(--fusion-control-height);
+  border-radius: var(--fusion-radius-sm);
+  font-family: var(--hm-font-sans);
+  font-size: var(--fusion-type-body);
+  font-weight: 600;
+  line-height: 1.4;
+  box-shadow: none;
+}
+
+/* 普通主操作：禁用不响应 hover；按下只变颜色，不跳动布局。 */
+.app-layout .content-shell :is(.sw-button.sw-primary, .character-primary-action,
+  .requirements-primary-button, .mandrama-primary, #imageStudio #generate),
+#homeView .home-creation-submit {
+  background: var(--fusion-primary);
+  border-color: var(--fusion-primary);
+  color: var(--fusion-primary-ink);
+  box-shadow: none;
+}
+.app-layout .content-shell :is(.sw-button.sw-primary, .character-primary-action,
+  .requirements-primary-button, .mandrama-primary, #imageStudio #generate):not(:disabled):hover,
+#homeView .home-creation-submit:not(:disabled):hover {
+  background: var(--fusion-primary-hover);
+  border-color: var(--fusion-primary-hover);
+  filter: none;
+  transform: none;
+}
+.app-layout .content-shell :is(.sw-button.sw-primary, .character-primary-action,
+  .requirements-primary-button, .mandrama-primary, #imageStudio #generate):not(:disabled):active,
+#homeView .home-creation-submit:not(:disabled):active {
+  background: var(--fusion-primary-active);
+  border-color: var(--fusion-primary-active);
+  transform: none;
+}
+
+.app-layout .content-shell :is(.sw-button:not(.sw-primary, .sw-danger, .sw-icon-button), .character-secondary-action,
+  .requirements-secondary-button, .asset-library-secondary-button,
+  .mandrama-secondary, .mandrama-entry-import) {
+  color: var(--fusion-text);
+  background: var(--fusion-raised);
+  border-color: var(--fusion-border-strong);
+}
+.app-layout .content-shell :is(.sw-button:not(.sw-primary, .sw-danger, .sw-icon-button), .character-secondary-action,
+  .requirements-secondary-button, .asset-library-secondary-button,
+  .mandrama-secondary, .mandrama-entry-import):not(:disabled):hover {
+  background: var(--fusion-raised-2);
+  border-color: var(--fusion-selected-border);
+  filter: none;
+  transform: none;
+}
+
+#homeView .cw-composer-tools :is(button, select),
+#assetLibraryView .asset-library-module-nav button,
+#assetLibraryView .asset-library-resource-actions button,
+#assetLibraryView #assetLibraryNewProjectButton,
+#assetLibraryView .asset-library-purpose-button {
+  height: var(--fusion-control-compact);
+  min-height: var(--fusion-control-compact);
+  border-radius: var(--fusion-radius-sm);
+  font-family: var(--hm-font-sans);
+  font-size: var(--fusion-type-body);
+  font-weight: 500;
+}
+
+.app-layout .content-shell :is(.sw-button, .character-primary-action, .character-secondary-action,
+  .requirements-primary-button, .requirements-secondary-button,
+  .asset-library-primary-button, .asset-library-secondary-button,
+  .mandrama-primary, .mandrama-secondary, #imageStudio #generate):disabled,
+#homeView .home-creation-submit:disabled {
+  background: var(--fusion-raised);
+  border-color: var(--fusion-border);
+  color: var(--fusion-text-subtle);
+  box-shadow: none;
+  opacity: .55;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+
+.app-layout .content-shell :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--fusion-primary);
+  outline-offset: 2px;
+}
+
+#scriptWorkbenchView .sw-top-actions .sw-button {
+  min-height: var(--fusion-control-compact);
+  font-size: var(--fusion-type-caption);
+}
+#scriptWorkbenchView .sw-icon-button { min-height: 32px; }
+#mandramaView .mandrama-entry-header { gap: var(--fusion-space-8); }
+#mandramaView .mandrama-entry-tabs button { font-size: var(--fusion-type-body); font-weight: 600; }
+#mandramaView .mandrama-entry-search { border-radius: var(--fusion-radius-sm); }
+#mandramaView .mandrama-entry-search input { min-height: 38px; font-size: var(--fusion-type-body); }
+
+#imageStudio :is(#model, #sizeTrigger),
+#assetLibraryView :is(.asset-library-project-main, .asset-library-search input,
+  .asset-library-search button, .asset-library-pagination button) { font-size: var(--fusion-type-body); }
+#assetLibraryView :is(.asset-library-search input, .asset-library-search button,
+  .asset-library-pagination button) { min-height: var(--fusion-control-height); }
+#assetLibraryView #assetLibraryNewProjectButton {
+  background: var(--fusion-raised);
+  border-color: var(--fusion-border-strong);
+  color: var(--fusion-text);
+}
+#assetLibraryView #assetLibraryNewProjectButton:not(:disabled):hover {
+  background: var(--fusion-raised-2);
+  border-color: var(--fusion-selected-border);
+  color: var(--fusion-text);
+  transform: none;
+}
+
+.content-shell :is(.character-record-rail, .character-source-panel, .character-result-panel,
+  .asset-library-tree, .asset-library-collection, .requirements-hero, .requirements-projects,
+  .requirements-source, .requirements-analysis) { border-radius: var(--fusion-radius); }
+
+/* 卡片用中性表面、细边界和顶部高光区分层次，避免径向色斑产生发灰色带。 */
+#homeView .home-direct-entries .studio-tool-card,
+#homeView .home-project-card,
+#mandramaView .mandrama-entry-project-card {
+  background: var(--fusion-card);
+  border-color: var(--fusion-border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+#homeView .home-project-card::before { background: none; }
+#homeView .home-direct-entries .studio-tool-card:not(:disabled):hover,
+#homeView .home-project-card:hover,
+#mandramaView .mandrama-entry-project-card:hover {
+  background: var(--fusion-raised);
+  border-color: var(--fusion-selected-border);
+  filter: none;
+}
+
+@media (max-width: 960px) {
+  :root { --fusion-type-page: 24px; }
+  /* 项目列表的桌面悬浮账号区不能盖住移动端横向导航。画布独立外壳不受影响。 */
+  body.mandrama-project-entry-active .content-shell > .topbar {
+    position: relative;
+    inset: auto;
+    height: 64px;
+    min-height: 64px;
+    padding: 0 12px;
+  }
+}
+@media (max-width: 600px) {
+  :root { --fusion-type-page: 22px; }
+  #homeView .home-studio-section-head { align-items: flex-start; text-align: left; }
+}
+
+/* Updream public UI reference: quiet surfaces, thin white edges, 160ms feedback.
+   Keep our navigation, brand and content; do not reuse reference site's media. */
+.app-layout .content-shell :is(.asset-library-upload-entry, .requirements-upload-card,
+  .character-source-images, .add-reference) {
+  background: var(--fusion-bg);
+  border-color: var(--fusion-border-strong);
+  box-shadow: none;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.app-layout .content-shell :is(.asset-library-upload-entry, .requirements-upload-card,
+  .character-source-images, .add-reference):not(:disabled):not([aria-busy="true"]):hover {
+  background: var(--fusion-card);
+  border-color: var(--fusion-selected-border);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.035);
+  transform: none;
+}
+.app-layout .content-shell .asset-library-upload-entry:not(:disabled):active {
+  background: var(--fusion-raised);
+  transform: none;
+}
+#homeView .home-direct-entries .studio-tool-card,
+#mandramaView .mandrama-entry-project-card,
+#scriptWorkbenchView :is(.sw-new-script, .sw-import-script) {
+  border-radius: 16px;
+  background: rgba(255,255,255,.035);
+  border-color: rgba(255,255,255,.16);
+  box-shadow: none;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+#homeView .home-direct-entries .studio-tool-card:not(:disabled):hover,
+#mandramaView .mandrama-entry-project-card:hover,
+#scriptWorkbenchView :is(.sw-new-script, .sw-import-script):hover {
+  background: rgba(255,255,255,.07);
+  border-color: rgba(255,255,255,.28);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+  transform: none;
+}
+#assetLibraryView #assetLibraryNewProjectButton:not(:disabled):active {
+  background: var(--fusion-card); transform: none;
+}
+#assetLibraryView .asset-library-module-nav button.active,
+#assetLibraryView .asset-library-purpose-button.active,
+#assetLibraryView .asset-library-view-controls button.active {
+  color: var(--fusion-text); background: var(--fusion-selected);
+  border-color: var(--fusion-selected-border);
+}
+.app-layout .content-shell :is(.requirements-upload-card, .asset-library-upload-entry):focus-within {
+  outline: 2px solid var(--fusion-primary); outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-layout :is(button, [role="button"], .requirements-upload-card, .home-project-card,
+    .mandrama-entry-project-card, .account-menu-popover) { transition: none; animation: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   3. 融合工具类（供后续页面按需使用）
+   --------------------------------------------------------------------------- */
+
+.fusion-panel {
+  border: 1px solid var(--fusion-border);
+  border-radius: var(--fusion-radius);
+  background: var(--fusion-card);
+  box-shadow: var(--fusion-shadow-sm);
+}
+
+.fusion-panel-raised {
+  border: 1px solid var(--fusion-border-strong);
+  border-radius: var(--fusion-radius);
+  background: var(--fusion-raised);
+  box-shadow: var(--fusion-shadow-md);
+}
+
+.fusion-card {
+  border: 1px solid var(--fusion-border);
+  border-radius: var(--fusion-radius);
+  background: var(--fusion-card);
+  transition: border-color var(--fusion-duration-fast) var(--fusion-ease-out),
+    background var(--fusion-duration-fast) var(--fusion-ease-out);
+}
+
+.fusion-card:hover {
+  border-color: var(--fusion-border-strong);
+  background: var(--fusion-raised);
+}
+
+/* 按钮：主 / 次 / 危险（融合主色实底 + 深色文字） */
+.fusion-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fusion-space-2);
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--fusion-duration-fast) var(--fusion-ease-out),
+    border-color var(--fusion-duration-fast) var(--fusion-ease-out),
+    color var(--fusion-duration-fast) var(--fusion-ease-out);
+}
+
+.fusion-btn-primary {
+  background: var(--fusion-primary);
+  border-color: var(--fusion-primary);
+  color: var(--fusion-primary-ink);
+}
+
+.fusion-btn-primary:hover {
+  background: var(--fusion-primary-hover);
+  border-color: var(--fusion-primary-hover);
+}
+
+.fusion-btn-primary:active {
+  background: var(--fusion-primary-active);
+  border-color: var(--fusion-primary-active);
+}
+
+.fusion-btn-ghost {
+  background: var(--fusion-raised);
+  border-color: var(--fusion-border);
+  color: var(--fusion-text);
+}
+
+.fusion-btn-ghost:hover {
+  background: var(--fusion-raised-2);
+  border-color: var(--fusion-border-strong);
+}
+
+.fusion-btn-danger {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--fusion-error) 56%, transparent);
+  color: var(--fusion-error);
+}
+
+.fusion-btn-danger:hover {
+  background: color-mix(in srgb, var(--fusion-error) 12%, transparent);
+  border-color: var(--fusion-error);
+}
+
+/* 胶囊 Tab（云雀 tab-ink） */
+.fusion-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--fusion-border);
+  border-radius: var(--fusion-radius-capsule);
+  background: var(--fusion-canvas);
+}
+
+.fusion-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--fusion-radius-capsule);
+  background: transparent;
+  color: var(--fusion-text-muted);
+  font-size: 13px;
+  font-weight: 560;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--fusion-duration-normal) var(--fusion-ease-out),
+    color var(--fusion-duration-normal) var(--fusion-ease-out);
+}
+
+.fusion-tab:hover {
+  color: var(--fusion-text);
+}
+
+.fusion-tab.active,
+.fusion-tab[aria-selected="true"] {
+  background: var(--fusion-primary);
+  color: var(--fusion-primary-ink);
+  font-weight: 620;
+}
+
+/* 参数抽屉（融合规范 440px） */
+.fusion-drawer {
+  width: min(440px, 100vw);
+  border-left: 1px solid var(--fusion-border);
+  background: var(--fusion-card);
+  box-shadow: var(--fusion-shadow-2xl);
+}
+
+/* 空态 / 载入 / 语义状态条（颜色 + 文字，不单靠颜色） */
+.fusion-empty {
+  display: grid;
+  place-items: center;
+  gap: var(--fusion-space-3);
+  padding: var(--fusion-space-10) var(--fusion-space-6);
+  border: 1px dashed var(--fusion-border-strong);
+  border-radius: var(--fusion-radius);
+  color: var(--fusion-text-muted);
+  text-align: center;
+}
+
+.fusion-empty-title {
+  color: var(--fusion-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.fusion-empty-hint {
+  color: var(--fusion-text-subtle);
+  font-size: 13px;
+  max-width: 46ch;
+}
+
+.fusion-skeleton {
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--fusion-raised) 0%,
+    var(--fusion-raised-2) 50%,
+    var(--fusion-raised) 100%
+  );
+  background-size: 200% 100%;
+  animation: fusion-skeleton 1.4s var(--fusion-ease-in-out) infinite;
+}
+
+@keyframes fusion-skeleton {
+  0% { background-position: 120% 0; }
+  100% { background-position: -20% 0; }
+}
+
+.fusion-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--fusion-radius-capsule);
+  font-size: 12px;
+  font-weight: 560;
+}
+
+.fusion-status-success {
+  border-color: color-mix(in srgb, var(--fusion-success) 48%, transparent);
+  background: color-mix(in srgb, var(--fusion-success) 12%, transparent);
+  color: var(--fusion-success);
+}
+
+.fusion-status-warning {
+  border-color: color-mix(in srgb, var(--fusion-warning) 48%, transparent);
+  background: color-mix(in srgb, var(--fusion-warning) 12%, transparent);
+  color: var(--fusion-warning);
+}
+
+.fusion-status-error {
+  border-color: color-mix(in srgb, var(--fusion-error) 48%, transparent);
+  background: color-mix(in srgb, var(--fusion-error) 12%, transparent);
+  color: var(--fusion-error);
+}
+
+.fusion-status-info {
+  border-color: color-mix(in srgb, var(--fusion-info) 48%, transparent);
+  background: color-mix(in srgb, var(--fusion-info) 12%, transparent);
+  color: var(--fusion-info);
+}
+
+.fusion-status-agent {
+  border-color: color-mix(in srgb, var(--fusion-agent) 48%, transparent);
+  background: color-mix(in srgb, var(--fusion-agent) 12%, transparent);
+  color: var(--fusion-agent);
+}
+
+.fusion-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--fusion-border);
+  border-radius: var(--fusion-radius);
+  overflow: hidden;
+  font-size: 13px;
+}
+
+.fusion-table th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--fusion-border);
+  background: var(--fusion-raised);
+  color: var(--fusion-text-muted);
+  font-size: 12px;
+  font-weight: 640;
+  text-align: left;
+}
+
+.fusion-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--fusion-border);
+  color: var(--fusion-text);
+}
+
+.fusion-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.fusion-table tbody tr:hover td {
+  background: var(--fusion-raised);
+}
+
+.fusion-table .num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fusion-skeleton {
+    animation: none;
+    background: var(--fusion-raised-2);
+  }
+}

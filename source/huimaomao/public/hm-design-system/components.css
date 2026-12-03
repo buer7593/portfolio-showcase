@@ -1,0 +1,1371 @@
+.hm-panel {
+  color: var(--hm-color-text);
+  background: var(--hm-color-surface);
+  border: 1px solid var(--hm-color-boundary);
+  border-radius: var(--hm-radius-lg);
+}
+
+.hm-button,
+.hm-field {
+  min-height: var(--hm-control-height);
+  border: 1px solid var(--hm-color-boundary);
+  border-radius: var(--hm-radius-md);
+  font: 500 var(--hm-font-size-body) / 1 var(--hm-font-sans);
+  transition:
+    background-color var(--hm-duration-fast) var(--hm-ease-out),
+    border-color var(--hm-duration-fast) var(--hm-ease-out),
+    color var(--hm-duration-fast) var(--hm-ease-out);
+}
+
+.hm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hm-space-2);
+  padding: 0 var(--hm-space-4);
+  color: var(--hm-color-text);
+  background: var(--hm-color-surface-raised);
+  cursor: pointer;
+}
+
+.hm-button:hover {
+  border-color: var(--hm-color-boundary-strong);
+  background: color-mix(in srgb, var(--hm-color-surface-raised) 88%, var(--hm-color-brand));
+}
+
+.hm-button:focus-visible,
+.hm-field:focus-visible {
+  outline: 0;
+  border-color: var(--hm-color-brand);
+  box-shadow: var(--hm-focus-ring);
+}
+
+.hm-button[data-variant="primary"],
+.hm-button[aria-pressed="true"],
+.hm-button[aria-selected="true"] {
+  color: var(--hm-color-brand-ink);
+  background: var(--hm-color-brand);
+  border-color: var(--hm-color-brand);
+}
+
+.hm-button:disabled,
+.hm-button[aria-disabled="true"] {
+  color: var(--hm-color-text-subtle);
+  background: var(--hm-color-control);
+  border-color: var(--hm-color-boundary);
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.hm-field {
+  width: 100%;
+  padding: 0 var(--hm-space-3);
+  color: var(--hm-color-text);
+  background: var(--hm-color-control);
+}
+
+.hm-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 var(--hm-space-2);
+  color: var(--hm-color-text-muted);
+  background: var(--hm-color-control);
+  border: 1px solid var(--hm-color-boundary);
+  border-radius: var(--hm-radius-sm);
+  font: 500 var(--hm-font-size-caption) / 1 var(--hm-font-sans);
+}
+
+[data-ui-state="loading"] {
+  cursor: progress;
+}
+
+[data-ui-state="loading"] .hm-state-label::after {
+  content: "…";
+}
+
+[data-ui-state="empty"] {
+  color: var(--hm-color-text-muted);
+}
+
+[data-ui-state="error"] {
+  border-color: color-mix(in srgb, var(--hm-color-danger) 68%, var(--hm-color-boundary));
+}
+
+[data-ui-state="blocked"] {
+  border-color: color-mix(in srgb, var(--hm-color-warning) 64%, var(--hm-color-boundary));
+}
+
+[data-agent-context="active"] {
+  border-color: color-mix(in srgb, var(--hm-color-agent) 70%, var(--hm-color-boundary));
+}
+
+@media (pointer: coarse) {
+  .hm-button,
+  .hm-field {
+    min-height: var(--hm-touch-target);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-button,
+  .hm-field,
+  [data-ui-state] {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
+/* Shared product shell: visual unification without changing page geometry. */
+html,
+body,
+.app-layout,
+.content-shell,
+.tool-view {
+  color: var(--hm-color-text);
+  background-color: var(--hm-color-canvas);
+  font-family: var(--hm-font-sans);
+}
+
+.sidebar {
+  background: color-mix(in srgb, var(--hm-color-canvas) 92%, black);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.sidebar-brand,
+.topbar {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--hm-color-canvas) 90%, transparent);
+  box-shadow: none;
+}
+
+.sidebar-nav .nav-title,
+.topbar span,
+.sidebar-icp-link {
+  color: var(--hm-color-text-subtle);
+}
+
+.topbar {
+  overflow: visible;
+  justify-content: flex-end;
+}
+
+.topbar > div:first-child {
+  display: none !important;
+}
+
+.topbar-auth {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+}
+
+.account-menu {
+  position: relative;
+  color: var(--hm-color-text);
+}
+
+.account-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.account-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 168px;
+  min-height: 42px;
+  padding: 5px 9px 5px 6px;
+  border: 1px solid color-mix(in srgb, var(--hm-color-boundary) 38%, transparent);
+  border-radius: 999px;
+  color: var(--hm-color-text);
+  background: color-mix(in srgb, var(--hm-color-surface) 88%, transparent);
+  cursor: pointer;
+  list-style: none;
+  transition: background var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+
+.account-menu-trigger:hover,
+.account-menu-trigger:focus-visible,
+.account-menu[open] .account-menu-trigger {
+  border-color: color-mix(in srgb, var(--hm-color-boundary-strong) 68%, transparent);
+  background: var(--hm-color-surface-raised);
+}
+
+.account-menu-trigger:focus-visible {
+  outline: 2px solid var(--hm-color-brand);
+  outline-offset: 2px;
+}
+
+.account-avatar {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #8b68ff, #6046e8);
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.account-summary-copy,
+.account-profile-copy {
+  display: grid !important;
+  min-width: 0;
+  gap: 1px !important;
+  text-align: left;
+}
+
+.account-summary-copy strong,
+.account-profile-copy strong {
+  overflow: hidden;
+  color: var(--hm-color-text);
+  font-size: 13px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-summary-copy small,
+.account-profile-copy small {
+  color: var(--hm-color-text-subtle);
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.account-chevron {
+  margin-left: auto;
+  color: var(--hm-color-text-subtle);
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.account-menu[open] .account-chevron {
+  transform: rotate(180deg);
+}
+
+.account-menu-popover {
+  position: absolute;
+  z-index: 90;
+  top: calc(100% + 10px);
+  right: 0;
+  display: grid;
+  gap: 12px;
+  width: min(330px, calc(100vw - 32px));
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--hm-color-boundary) 42%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--hm-color-surface) 98%, black);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+
+.account-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 2px 10px;
+}
+
+.account-avatar-large {
+  width: 46px;
+  height: 46px;
+  font-size: 16px;
+}
+
+.account-profile-copy {
+  flex: 1;
+}
+
+.account-profile-copy strong {
+  font-size: 16px;
+}
+
+.account-status {
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--hm-color-boundary) 45%, transparent);
+  border-radius: 999px;
+  color: var(--hm-color-text-muted);
+  font-size: 11px;
+}
+
+.account-fact-list {
+  display: grid !important;
+  gap: 0 !important;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--hm-color-surface-raised);
+}
+
+.account-fact-list > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 42px;
+  padding: 0 13px;
+}
+
+.account-fact-list > span + span {
+  border-top: 1px solid color-mix(in srgb, var(--hm-color-boundary) 28%, transparent);
+}
+
+.account-fact-list small {
+  color: var(--hm-color-text-subtle);
+}
+
+.account-fact-list strong {
+  color: var(--hm-color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.topbar-auth .account-logout {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--hm-color-text-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.topbar-auth .account-logout:hover {
+  color: var(--hm-color-text);
+  background: var(--hm-color-surface-raised);
+  transform: none;
+}
+
+#imageStudio {
+  --flat-canvas: var(--hm-color-canvas);
+  --flat-surface: var(--hm-color-surface);
+  --flat-surface-hover: var(--hm-color-surface-raised);
+  --flat-field: var(--hm-color-control);
+  --flat-line: color-mix(in srgb, var(--hm-color-boundary) 72%, transparent);
+  --flat-line-strong: var(--hm-color-boundary-strong);
+  --flat-text: var(--hm-color-text);
+  --flat-muted: var(--hm-color-text-muted);
+  --flat-quiet: var(--hm-color-text-subtle);
+}
+
+#imageStudio .composer {
+  background: color-mix(in srgb, var(--hm-color-surface) 96%, transparent);
+  border-color: var(--hm-color-boundary-strong);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.24);
+}
+
+#chatView .chat-page {
+  color: var(--hm-color-text);
+  background: var(--hm-color-canvas);
+}
+
+#chatView .chat-zoom-control input { accent-color: var(--hm-color-brand); }
+
+#chatView :is(.chat-zoom-control, .chat-messages, .chat-image-preview) {
+  color: var(--hm-color-text);
+  background: var(--hm-color-surface);
+  border-color: var(--hm-color-boundary);
+}
+
+#chatView :is(.chat-header button, .chat-form button, .chat-image a, .chat-image-preview button) {
+  color: var(--hm-color-text);
+  background: var(--hm-color-surface-raised);
+  border-color: var(--hm-color-boundary);
+}
+
+#chatView .chat-form input {
+  color: var(--hm-color-text);
+  background: var(--hm-color-control);
+  border-color: var(--hm-color-boundary);
+}
+
+.tool-view.active { animation-name: hm-product-fade; }
+
+@keyframes hm-product-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Mature creative workbench: one surface ladder across every product view. */
+:root {
+  --hm-workbench-canvas: #090e14;
+  --hm-workbench-surface-1: #111821;
+  --hm-workbench-surface-2: #17212c;
+  --hm-workbench-surface-3: #1c2834;
+  --hm-workbench-control: #0d141c;
+  --hm-workbench-hairline: rgba(166, 184, 204, 0.14);
+  --hm-workbench-hairline-strong: rgba(166, 184, 204, 0.28);
+  --hm-workbench-text: #f2f5f8;
+  --hm-workbench-muted: #aab4c0;
+  --hm-workbench-subtle: #75818e;
+  --hm-workbench-focus: 0 0 0 3px color-mix(in srgb, var(--hm-color-brand) 20%, transparent);
+  --hm-workbench-control-height: 44px;
+  --hm-font-sans: "Segoe UI Variable Text", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --hm-color-canvas: var(--hm-workbench-canvas);
+  --hm-color-surface: var(--hm-workbench-surface-1);
+  --hm-color-surface-raised: var(--hm-workbench-surface-2);
+  --hm-color-control: var(--hm-workbench-control);
+  --hm-color-boundary: var(--hm-workbench-hairline);
+  --hm-color-boundary-strong: var(--hm-workbench-hairline-strong);
+  --hm-color-text: var(--hm-workbench-text);
+  --hm-color-text-muted: var(--hm-workbench-muted);
+  --hm-color-text-subtle: var(--hm-workbench-subtle);
+}
+
+html,
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body,
+.app-layout,
+.content-shell,
+.tool-view {
+  background: var(--hm-workbench-canvas);
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #080b0f 0%, #05070a 100%);
+  box-shadow: inset -1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.topbar {
+  background: color-mix(in srgb, var(--hm-workbench-canvas) 96%, black);
+}
+
+.sidebar-nav .nav-item {
+  color: var(--hm-color-text-muted);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.sidebar-nav .nav-title {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.sidebar-nav .nav-item[data-view="homeView"] { --hm-nav-icon: url("/ui-icons/home.svg"); --hm-nav-icon-tile: rgba(245, 207, 121, 0.85); }
+.sidebar-nav .nav-item[data-view="mandramaView"] { --hm-nav-icon: url("/ui-icons/story.svg"); --hm-nav-icon-tile: rgba(255, 140, 123, 0.86); }
+.sidebar-nav .nav-item[data-view="chatView"] { --hm-nav-icon: url("/ui-icons/message.svg"); --hm-nav-icon-tile: rgba(136, 170, 250, 0.9); }
+.sidebar-nav .nav-item[data-view="characterDesignView"] { --hm-nav-icon: url("/ui-icons/character.svg"); --hm-nav-icon-tile: rgba(255, 148, 156, 0.9); }
+.sidebar-nav .nav-item[data-view="imageStudio"] { --hm-nav-icon: url("/ui-icons/ai-image.svg"); --hm-nav-icon-tile: rgba(111, 228, 202, 0.9); }
+.sidebar-nav .nav-item[data-view="assetLibraryView"] { --hm-nav-icon: url("/ui-icons/assets.svg"); --hm-nav-icon-tile: rgba(111, 228, 202, 0.86); }
+.sidebar-nav .nav-item[data-nav-icon="story"] { --hm-nav-icon: url("/ui-icons/story.svg"); --hm-nav-icon-tile: rgba(255, 140, 123, 0.86); }
+.sidebar-nav .nav-item[data-view="requirementsView"] { --hm-nav-icon: url("/ui-icons/requirements.svg"); --hm-nav-icon-tile: rgba(245, 207, 121, 0.84); }
+.sidebar-nav .nav-item[data-view="tripoView"] { --hm-nav-icon: url("/ui-icons/tripo.svg"); --hm-nav-icon-tile: rgba(245, 207, 121, 0.9); }
+.sidebar-nav .nav-item[data-nav-icon="meshy"] { --hm-nav-icon: url("/ui-icons/meshy.svg"); --hm-nav-icon-tile: rgba(185, 167, 231, 0.76); }
+.sidebar-nav .nav-item[data-nav-icon="hunyuan"] { --hm-nav-icon: url("/ui-icons/hunyuan.svg"); --hm-nav-icon-tile: rgba(158, 210, 219, 0.82); }
+
+.sidebar-nav .nav-item:not(.active) {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  font-weight: 560;
+}
+
+.sidebar-nav .nav-item:not(.active)::before {
+  border-radius: 9px;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.09), transparent 35%),
+    linear-gradient(145deg, #20242b 0%, #101318 55%, #07090c 100%);
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: none;
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.13),
+    inset 0 1px rgba(255, 255, 255, 0.08),
+    0 6px 15px rgba(0, 0, 0, 0.32);
+  transition: background 160ms var(--hm-ease-out), box-shadow 160ms var(--hm-ease-out);
+}
+
+.sidebar-nav .nav-item:not(.active)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  width: 21px;
+  height: 21px;
+  background-image: var(--hm-nav-icon);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 21px;
+  filter: grayscale(1) saturate(0) contrast(0.78) brightness(1.78);
+  opacity: 0.96;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: filter 160ms var(--hm-ease-out), opacity 160ms var(--hm-ease-out);
+}
+
+.sidebar-nav .nav-item:not(.active):hover::before {
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.13), transparent 38%),
+    linear-gradient(145deg, #282d35 0%, #12161c 58%, #080a0d 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    inset 0 1px rgba(255, 255, 255, 0.1),
+    0 8px 18px rgba(0, 0, 0, 0.36);
+}
+
+.sidebar-nav .nav-item:not(.active):hover::after {
+  filter: grayscale(1) saturate(0) contrast(0.82) brightness(2.02);
+  opacity: 1;
+}
+
+.sidebar-nav .nav-item:hover {
+  color: var(--hm-color-text);
+  background: rgba(255, 255, 255, 0.025);
+  border-color: transparent;
+}
+
+.sidebar-nav .nav-item.active {
+  color: var(--hm-color-text);
+  font-size: 15px;
+  font-weight: 650;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--hm-color-surface-raised) 88%, #05080b),
+    color-mix(in srgb, var(--hm-color-brand) 11%, #080c10)
+  );
+  border-color: color-mix(in srgb, var(--hm-color-boundary) 74%, var(--hm-color-brand));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.045);
+}
+
+.sidebar-nav .nav-item.active::before {
+  border-radius: 10px;
+  background-color: var(--hm-nav-icon-tile);
+  background-image: var(--hm-nav-icon);
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: none;
+  opacity: 1;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.16), 0 5px 14px rgba(0, 0, 0, 0.22);
+}
+
+.sidebar-nav .nav-item.active::after {
+  content: none;
+}
+
+#homeView {
+  --studio-panel: var(--hm-workbench-surface-1);
+  --studio-panel-soft: var(--hm-workbench-surface-2);
+  --studio-mint: var(--hm-color-brand);
+  color: var(--hm-workbench-text);
+  background: var(--hm-workbench-canvas);
+}
+
+:is(#characterDesignView, #requirementsView) {
+  --soft-bg: var(--hm-workbench-canvas);
+  --soft-panel: var(--hm-workbench-surface-1);
+  --soft-panel-2: var(--hm-workbench-surface-2);
+  --soft-text: var(--hm-workbench-text);
+  --soft-muted: var(--hm-workbench-muted);
+  --soft-line: var(--hm-workbench-hairline);
+  --soft-mint: var(--hm-color-brand);
+  --soft-gold: var(--hm-color-brand);
+  --soft-coral: var(--hm-color-danger);
+  --soft-blue: var(--hm-color-info);
+  --soft-shadow: none;
+  color: var(--hm-workbench-text);
+  background: var(--hm-workbench-canvas);
+}
+
+#imageStudio {
+  --flat-canvas: var(--hm-workbench-canvas);
+  --flat-surface: var(--hm-workbench-surface-1);
+  --flat-surface-hover: var(--hm-workbench-surface-2);
+  --flat-field: var(--hm-workbench-control);
+  --flat-line: var(--hm-workbench-hairline);
+  --flat-line-strong: var(--hm-workbench-hairline-strong);
+  --flat-text: var(--hm-workbench-text);
+  --flat-muted: var(--hm-workbench-muted);
+  --flat-quiet: var(--hm-workbench-subtle);
+  background: var(--hm-workbench-canvas);
+}
+
+.asset-library-tool-view {
+  --asset-bg: var(--hm-workbench-canvas);
+  --asset-panel: var(--hm-workbench-surface-1);
+  --asset-panel-raised: var(--hm-workbench-surface-2);
+  --asset-panel-soft: var(--hm-workbench-control);
+  --asset-line: var(--hm-workbench-hairline);
+  --asset-line-strong: var(--hm-workbench-hairline-strong);
+  --asset-text: var(--hm-workbench-text);
+  --asset-muted: var(--hm-workbench-muted);
+  --asset-faint: var(--hm-workbench-subtle);
+  --asset-accent: var(--hm-color-brand);
+  --asset-accent-ink: var(--hm-color-brand-ink);
+  --asset-accent-strong: var(--hm-color-brand);
+  --asset-shadow: none;
+  --asset-focus: var(--hm-workbench-focus);
+  --asset-radius-sm: 8px;
+  --asset-radius-md: 12px;
+  --asset-radius-lg: 16px;
+  background: var(--hm-workbench-canvas);
+}
+
+#mandramaView,
+#tripoView,
+#threeDSoon {
+  color: var(--hm-workbench-text);
+  background: var(--hm-workbench-canvas);
+}
+
+.home-studio-hero {
+  border-bottom-color: var(--hm-workbench-hairline);
+}
+
+.home-studio-copy h1,
+:is(.character-design-page, .requirements-page, .asset-library-page, .mandrama-page, .placeholder-page) :is(h1, h2),
+.inspiration-copy h3 {
+  color: var(--hm-workbench-text);
+  font-family: var(--hm-font-sans);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.home-studio-kicker,
+.home-studio-online,
+.asset-library-kicker,
+.requirements-kicker,
+.mandrama-kicker,
+.inspiration-kicker {
+  color: var(--hm-color-brand);
+}
+
+.studio-tool-card {
+  border-color: var(--hm-workbench-hairline);
+  border-radius: 12px;
+  background: var(--hm-workbench-surface-1);
+  box-shadow: none;
+}
+
+.studio-tool-card:not(:disabled):hover {
+  border-color: var(--hm-workbench-hairline-strong);
+  background: var(--hm-workbench-surface-2);
+  box-shadow: none;
+}
+
+:is(
+  .character-record-rail,
+  .character-source-panel,
+  .character-result-panel,
+  .asset-library-hero,
+  .asset-library-tree,
+  .asset-library-collection,
+  .mandrama-hero,
+  .mandrama-project-rail,
+  .mandrama-main,
+  .mandrama-stage-panel,
+  .requirements-hero,
+  .requirements-projects,
+  .requirements-source,
+  .requirements-analysis,
+  .placeholder-page
+) {
+  border-color: var(--hm-workbench-hairline);
+  background: var(--hm-workbench-surface-1);
+  box-shadow: none;
+}
+
+:is(
+  .character-record-rail,
+  .character-source-panel,
+  .character-result-panel,
+  .asset-library-hero,
+  .asset-library-tree,
+  .asset-library-collection,
+  .mandrama-hero,
+  .mandrama-project-rail,
+  .mandrama-main,
+  .requirements-hero,
+  .requirements-projects,
+  .requirements-source,
+  .requirements-analysis,
+  .placeholder-page
+) {
+  border-radius: 16px;
+}
+
+:is(
+  .character-design-empty,
+  .asset-library-empty,
+  .mandrama-empty,
+  .requirements-analysis-empty
+) {
+  color: var(--hm-workbench-muted);
+  background: transparent;
+}
+
+.character-design-empty-mark,
+.requirements-analysis-empty::before,
+.mandrama-empty-mark {
+  border-color: var(--hm-workbench-hairline-strong);
+  background: var(--hm-workbench-surface-2);
+  color: var(--hm-color-brand);
+  box-shadow: none;
+}
+
+.mandrama-stage,
+.mandrama-project-item,
+.requirements-upload-card,
+.asset-library-category-item,
+.asset-library-card {
+  border-color: var(--hm-workbench-hairline);
+  border-radius: 12px;
+  background: var(--hm-workbench-control);
+  box-shadow: none;
+}
+
+.mandrama-stage:hover,
+.mandrama-project-item:hover,
+.requirements-upload-card:hover,
+.asset-library-category-item:hover,
+.asset-library-card:hover {
+  border-color: var(--hm-workbench-hairline-strong);
+  background: var(--hm-workbench-surface-2);
+}
+
+:is(#characterDesignView, #requirementsView, #assetLibraryView, #assetLibraryTrashView, #mandramaView, #imageStudio)
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]), select) {
+  min-height: var(--hm-workbench-control-height);
+  border-color: var(--hm-workbench-hairline);
+  border-radius: 8px;
+  color: var(--hm-workbench-text);
+  background: var(--hm-workbench-control);
+  box-shadow: none;
+}
+
+:is(#characterDesignView, #requirementsView, #assetLibraryView, #assetLibraryTrashView, #mandramaView, #imageStudio) textarea {
+  border-color: var(--hm-workbench-hairline);
+  border-radius: 8px;
+  color: var(--hm-workbench-text);
+  background: var(--hm-workbench-control);
+  box-shadow: none;
+}
+
+:is(#characterDesignView, #requirementsView, #assetLibraryView, #assetLibraryTrashView, #mandramaView, #imageStudio)
+  :is(input, select, textarea):focus-visible,
+:is(#homeView, #characterDesignView, #requirementsView, #assetLibraryView, #assetLibraryTrashView, #mandramaView, #imageStudio, #tripoView, #threeDSoon)
+  button:focus-visible {
+  outline: 0;
+  border-color: var(--hm-color-brand);
+  box-shadow: var(--hm-workbench-focus);
+}
+
+:is(
+  .character-primary-action,
+  .requirements-primary-button,
+  .asset-library-primary-button,
+  .mandrama-primary,
+  #imageStudio #generate
+) {
+  min-height: var(--hm-workbench-control-height);
+  border: 1px solid var(--hm-color-brand);
+  border-radius: 8px;
+  color: var(--hm-color-brand-ink);
+  background: var(--hm-color-brand);
+  box-shadow: none;
+  font-weight: 650;
+}
+
+:is(
+  .character-secondary-action,
+  .requirements-secondary-button,
+  .asset-library-secondary-button,
+  .mandrama-secondary,
+  .asset-library-search button,
+  .asset-library-pagination button
+) {
+  min-height: var(--hm-workbench-control-height);
+  border-color: var(--hm-workbench-hairline);
+  border-radius: 8px;
+  color: var(--hm-workbench-text);
+  background: var(--hm-workbench-surface-2);
+  box-shadow: none;
+}
+
+:is(
+  .character-primary-action,
+  .requirements-primary-button,
+  .asset-library-primary-button,
+  .mandrama-primary,
+  #imageStudio #generate,
+  .character-secondary-action,
+  .requirements-secondary-button,
+  .asset-library-secondary-button,
+  .mandrama-secondary
+):not(:disabled) {
+  transition:
+    transform 160ms var(--hm-ease-out),
+    background-color 160ms var(--hm-ease-out),
+    border-color 160ms var(--hm-ease-out);
+}
+
+:is(
+  .character-primary-action,
+  .requirements-primary-button,
+  .asset-library-primary-button,
+  .mandrama-primary,
+  #imageStudio #generate,
+  .character-secondary-action,
+  .requirements-secondary-button,
+  .asset-library-secondary-button,
+  .mandrama-secondary
+):not(:disabled):hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+:is(
+  .character-primary-action,
+  .requirements-primary-button,
+  .asset-library-primary-button,
+  .mandrama-primary,
+  #imageStudio #generate,
+  .character-secondary-action,
+  .requirements-secondary-button,
+  .asset-library-secondary-button,
+  .mandrama-secondary
+):not(:disabled):active {
+  transform: scale(0.98);
+}
+
+#imageStudio :is(.history-rail-grid, .composer, .history-card) {
+  border-color: var(--hm-workbench-hairline);
+  background: var(--hm-workbench-surface-1);
+  box-shadow: none;
+}
+
+#imageStudio .history-rail {
+  border: 1px solid var(--hm-workbench-hairline);
+  border-radius: 16px;
+  background: var(--hm-workbench-surface-1);
+  box-shadow: none;
+}
+
+#imageStudio .history-rail-grid {
+  background: var(--hm-workbench-control);
+}
+
+#imageStudio .composer textarea {
+  background: var(--hm-workbench-control);
+}
+
+/* Retire page-local mastheads now that the shared toolbar owns view identity. */
+#imageStudio .history-head .brand {
+  display: none;
+}
+
+#imageStudio .history-head {
+  min-height: 0;
+  padding-top: 0;
+}
+
+#chatView .chat-header h2,
+:is(#tripoView, #threeDSoon) .placeholder-page > h2 {
+  display: none;
+}
+
+#chatView .chat-header > div:first-child {
+  display: flex;
+  align-items: center;
+  min-height: var(--hm-workbench-control-height);
+}
+
+#chatView .chat-header > div:first-child p {
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--hm-workbench-hairline);
+  border-radius: 999px;
+  color: var(--hm-workbench-muted);
+  background: var(--hm-workbench-control);
+  font-size: 12px;
+  line-height: 1;
+}
+
+#chatView .chat-form input,
+#imageStudio .history-search input {
+  min-height: var(--hm-workbench-control-height);
+  border-radius: 8px;
+}
+
+:is(#homeView, #agentWorkspaceView, #chatView, #characterDesignView, #imageStudio, #assetLibraryView, #mandramaView, #requirementsView, #tripoView, #threeDSoon)
+  :is(button, input, select, textarea):disabled {
+  cursor: not-allowed;
+  filter: saturate(0.45);
+  opacity: 0.46;
+}
+
+:is(#homeView, #agentWorkspaceView, #chatView, #characterDesignView, #imageStudio, #assetLibraryView, #mandramaView, #requirementsView, #tripoView, #threeDSoon)
+  :is(input, textarea)::placeholder {
+  color: var(--hm-workbench-subtle);
+  opacity: 1;
+}
+
+/* Product tools do not repeat marketing-style page titles. */
+.asset-library-hero {
+  min-height: 0;
+}
+
+.mandrama-hero {
+  min-height: 0;
+}
+
+.requirements-hero {
+  min-height: 0;
+}
+
+:is(.asset-library-hero, .mandrama-hero, .requirements-hero) {
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+:is(.asset-library-hero, .mandrama-hero, .requirements-hero) > div:first-child {
+  display: none;
+}
+
+.mandrama-hero-summary {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--hm-workbench-secondary-control-height, 34px);
+  gap: 0;
+  padding: 0 10px;
+  border: 1px solid var(--hm-workbench-hairline);
+  border-radius: 10px;
+  color: var(--hm-workbench-text);
+  background: var(--hm-workbench-control);
+  box-shadow: none;
+}
+
+.mandrama-hero-summary strong {
+  color: var(--hm-workbench-text);
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mandrama-hero-summary span {
+  display: none;
+}
+
+.requirements-hero::after {
+  content: none;
+  display: none;
+}
+
+.requirements-hero-seal {
+  min-height: var(--hm-workbench-secondary-control-height, 34px);
+  padding: 0 10px;
+  border: 1px solid var(--hm-workbench-hairline);
+  border-radius: 8px;
+  color: var(--hm-workbench-muted);
+  background: var(--hm-workbench-control);
+  box-shadow: none;
+  font-size: 11px;
+}
+
+.requirements-hero-seal i {
+  background: var(--hm-workbench-hairline-strong);
+}
+
+.requirements-hero-seal strong {
+  color: var(--hm-workbench-text);
+}
+
+.requirements-hero-seal {
+  letter-spacing: 0;
+}
+
+.requirements-hero-seal :is(span, strong) {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+:is(
+  .mandrama-hero-summary,
+  .requirements-hero-seal,
+  .asset-library-resource-bar .asset-library-module-nav button,
+  .asset-library-resource-actions .asset-library-primary-button
+) {
+  height: var(--hm-workbench-secondary-control-height, 34px);
+  min-height: var(--hm-workbench-secondary-control-height, 34px);
+  padding: 0 10px;
+  border: 1px solid var(--hm-workbench-hairline);
+  border-radius: 10px;
+  color: var(--hm-workbench-text);
+  background: var(--hm-workbench-control);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.asset-library-resource-bar .asset-library-module-nav button.active {
+  border-color: var(--hm-workbench-hairline-strong);
+  color: var(--hm-color-brand);
+  background: color-mix(in srgb, var(--hm-color-brand) 10%, var(--hm-workbench-control));
+}
+
+.asset-library-resource-actions .asset-library-primary-button:hover,
+.asset-library-resource-actions .asset-library-primary-button:focus-visible {
+  border-color: var(--hm-workbench-hairline-strong);
+  color: var(--hm-workbench-text);
+  background: var(--hm-workbench-surface-2);
+}
+
+#assetLibraryView #assetLibraryNewProjectButton {
+  height: var(--hm-workbench-secondary-control-height, 34px);
+  min-height: var(--hm-workbench-secondary-control-height, 34px);
+  padding: 0 10px;
+  border-color: var(--hm-workbench-hairline);
+  border-radius: 10px;
+  color: var(--hm-workbench-text);
+  background: var(--hm-workbench-control);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: none;
+}
+
+#assetLibraryView #assetLibraryNewProjectButton:not(:disabled):hover {
+  border-color: var(--hm-workbench-hairline-strong);
+  background: var(--hm-workbench-surface-2);
+}
+
+#assetLibraryView #assetLibraryNewProjectButton:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+#assetLibraryView #assetLibraryNewProjectButton:focus-visible {
+  border-color: var(--hm-color-brand);
+  box-shadow: var(--hm-workbench-focus);
+}
+
+#requirementsView .requirements-hero-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  min-width: 0;
+  gap: 8px;
+}
+
+#requirementsView .requirements-hero-seal > :is(span, strong) {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+}
+
+#requirementsView .requirements-hero-seal > i {
+  width: 18px;
+  height: 1px;
+  flex: 0 0 18px;
+  margin: 0;
+}
+
+.character-result-panel {
+  background: var(--hm-workbench-surface-1);
+  background-image: none;
+}
+
+.character-design-empty-mark {
+  background: var(--hm-workbench-surface-2);
+  background-image: none;
+}
+
+/* Map the shared asset picker onto the same neutral surface ladder. */
+.asset-library-picker,
+.asset-library-picker-viewer {
+  --picker-bg: var(--hm-workbench-canvas);
+  --picker-panel: var(--hm-workbench-surface-1);
+  --picker-raised: var(--hm-workbench-surface-2);
+  --picker-soft: var(--hm-workbench-control);
+  --picker-line: var(--hm-workbench-hairline);
+  --picker-line-strong: var(--hm-workbench-hairline-strong);
+  --picker-text: var(--hm-workbench-text);
+  --picker-muted: var(--hm-workbench-muted);
+  --picker-faint: var(--hm-workbench-subtle);
+  --picker-accent: var(--hm-color-brand);
+  --picker-accent-ink: var(--hm-color-brand-ink);
+  --picker-accent-soft: color-mix(in srgb, var(--hm-color-brand) 10%, transparent);
+  --picker-danger: var(--hm-color-danger);
+  --picker-shadow: 0 24px 72px rgba(0, 0, 0, 0.34);
+  --picker-focus: var(--hm-workbench-focus);
+  border-radius: 16px;
+  color: var(--hm-workbench-text);
+  font-family: var(--hm-font-sans);
+}
+
+.asset-library-picker::backdrop,
+.asset-library-picker-viewer::backdrop {
+  background: rgba(3, 7, 12, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.asset-library-picker-card,
+.asset-library-picker-viewer > section {
+  border-color: var(--hm-workbench-hairline-strong);
+  border-radius: 16px;
+  background: var(--hm-workbench-surface-1);
+  box-shadow: var(--picker-shadow);
+}
+
+.asset-library-picker-card > header,
+.asset-library-picker-card > footer,
+.asset-library-picker-toolbar {
+  border-color: var(--hm-workbench-hairline);
+}
+
+.asset-library-picker-card > header span,
+.asset-library-picker-viewer header span {
+  color: var(--hm-workbench-subtle);
+  font-weight: 650;
+}
+
+.asset-library-picker-card h2,
+.asset-library-picker-viewer h2 {
+  color: var(--hm-workbench-text);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.asset-library-picker :is(input, select) {
+  min-height: var(--hm-workbench-control-height);
+  border-color: var(--hm-workbench-hairline);
+  border-radius: 8px;
+  color: var(--hm-workbench-text);
+  background: var(--hm-workbench-control);
+  box-shadow: none;
+}
+
+.asset-library-picker button,
+.asset-library-picker-viewer button {
+  min-height: var(--hm-workbench-control-height);
+  border-color: var(--hm-workbench-hairline);
+  border-radius: 8px;
+  color: var(--hm-workbench-text);
+  background: var(--hm-workbench-surface-2);
+  box-shadow: none;
+}
+
+.asset-library-picker button:hover,
+.asset-library-picker-viewer button:hover {
+  border-color: var(--hm-workbench-hairline-strong);
+  background: var(--hm-workbench-surface-3);
+}
+
+.asset-library-picker :is(button, input, select):focus-visible,
+.asset-library-picker-viewer button:focus-visible {
+  outline: 0;
+  border-color: var(--hm-color-brand);
+  box-shadow: var(--hm-workbench-focus);
+}
+
+.asset-library-picker-layout > aside,
+.asset-library-picker-selection li {
+  border-color: var(--hm-workbench-hairline);
+  background: var(--hm-workbench-control);
+}
+
+.asset-library-picker button.primary {
+  border-color: var(--hm-color-brand);
+  color: var(--hm-color-brand-ink);
+  background: var(--hm-color-brand);
+}
+
+/* Desktop option A: a quiet breathing row belongs to the canvas instead of
+   becoming a separate header. All workbench rails remain in normal page flow. */
+@media (min-width: 961px) {
+  .content-shell {
+    --hm-workbench-top-space: 30px;
+    --hm-workbench-toolbar-height: 52px;
+    --hm-workbench-toolbar-gap: 12px;
+    --hm-workbench-secondary-control-height: 34px;
+    --hm-workbench-secondary-row-gap: 8px;
+    --hm-workbench-secondary-viewport-top: calc(var(--hm-top-controls-top) + var(--hm-control-height) + var(--hm-workbench-secondary-row-gap));
+    --hm-workbench-secondary-inner-gap: 12px;
+    position: relative;
+  }
+
+  .topbar {
+    position: absolute;
+    z-index: 120;
+    top: var(--hm-workbench-top-space);
+    right: 20px;
+    left: 22px;
+    width: auto;
+    height: var(--hm-workbench-toolbar-height);
+    min-height: var(--hm-workbench-toolbar-height);
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    pointer-events: none;
+  }
+
+  .topbar > div:first-child {
+    display: flex !important;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    pointer-events: none;
+  }
+
+  #viewTitle {
+    color: rgba(244, 247, 250, 0.94);
+    font-family: var(--hm-font-sans);
+    font-size: 17px;
+    font-weight: 640;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  #viewSubtitle {
+    display: none;
+  }
+
+  .topbar-auth {
+    pointer-events: auto;
+  }
+
+  .topbar .account-menu-trigger {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .topbar .account-menu-trigger:hover {
+    background: rgba(255, 255, 255, 0.055);
+  }
+
+  :is(.character-design-page, .asset-library-page) {
+    padding-top: var(--hm-workbench-top-space);
+  }
+
+  :is(#mandramaView, #requirementsView) {
+    padding-top: var(--hm-workbench-top-space);
+  }
+
+  :is(#tripoView, #threeDSoon) {
+    padding-top: var(--hm-workbench-top-space);
+  }
+
+  :is(.asset-library-page, .mandrama-page, .requirements-page) {
+    position: relative;
+  }
+
+  .asset-library-page {
+    --hm-asset-collection-content-left: calc(clamp(12px, 1.2vw, 20px) + 286px + 14px + 19px);
+    --hm-workbench-content-right-inset: clamp(12px, 1.2vw, 20px);
+  }
+
+  #mandramaView {
+    --hm-workbench-content-right-inset: 14px;
+  }
+
+  #requirementsView {
+    --hm-workbench-content-right-inset: clamp(16px, 2vw, 32px);
+  }
+
+  .requirements-page {
+    display: flow-root;
+  }
+
+  .character-design-workspace {
+    margin-top: calc(var(--hm-workbench-toolbar-height) + var(--hm-workbench-toolbar-gap));
+  }
+
+  :is(.asset-library-workspace, .mandrama-workspace, .requirements-workspace) {
+    margin-top: calc(
+      var(--hm-workbench-secondary-viewport-top) +
+      var(--hm-workbench-secondary-control-height) +
+      var(--hm-workbench-secondary-row-gap) -
+      var(--hm-workbench-top-space)
+    );
+  }
+
+  :is(#tripoView, #threeDSoon) .placeholder-page {
+    margin-top: calc(var(--hm-workbench-toolbar-height) + var(--hm-workbench-toolbar-gap));
+  }
+
+  #imageStudio .history-panel {
+    padding-top: calc(var(--hm-workbench-toolbar-height) + var(--hm-workbench-toolbar-gap) - 4px);
+  }
+
+  :is(.asset-library-hero, .mandrama-hero, .requirements-hero) {
+    position: absolute;
+    z-index: 70;
+    top: var(--hm-workbench-secondary-viewport-top);
+    right: var(--hm-workbench-secondary-inner-gap);
+    width: auto;
+    height: var(--hm-workbench-secondary-control-height);
+    min-height: var(--hm-workbench-secondary-control-height);
+    align-items: center;
+  }
+
+  .asset-library-page > .asset-library-resource-bar {
+    top: var(--hm-workbench-secondary-viewport-top);
+    right: calc(var(--hm-workbench-content-right-inset) + var(--hm-workbench-secondary-inner-gap));
+    left: var(--hm-asset-collection-content-left);
+  }
+
+  .asset-library-resource-actions,
+  #mandramaView .mandrama-hero,
+  #requirementsView .requirements-hero {
+    position: fixed;
+    z-index: 70;
+    top: var(--hm-workbench-secondary-viewport-top);
+    right: calc(var(--hm-workbench-content-right-inset) + var(--hm-workbench-secondary-inner-gap));
+  }
+
+  #requirementsView .requirements-hero {
+    width: max-content;
+    margin: 0;
+  }
+
+  :is(.character-result-panel, .asset-library-collection-heading, .mandrama-main, .requirements-source, .requirements-analysis) {
+    padding-top: 22px;
+  }
+
+  :is(.character-record-rail, .character-source-panel, .asset-library-tree, .mandrama-project-rail, .requirements-projects) {
+    position: static;
+    top: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .asset-library-workspace,
+  .mandrama-workspace {
+    min-height: calc(100dvh - var(--hm-workbench-top-space) - var(--hm-workbench-toolbar-height) - var(--hm-workbench-toolbar-gap) - 18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#homeView, #characterDesignView, #requirementsView, #assetLibraryView, #assetLibraryTrashView, #mandramaView, #imageStudio, #tripoView, #threeDSoon) * {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Xx.WorldBendBakeExporter.Winding.Editor",
+  "rootNamespace": "XxTools.WorldBendBakeExporter",
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

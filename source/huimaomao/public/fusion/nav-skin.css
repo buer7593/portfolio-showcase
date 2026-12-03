@@ -1,0 +1,195 @@
+/* 绘猫猫外壳：统一导航状态和分组密度，保留原站分类图标及导航结构。
+   2026-10-14：顶栏由宿主页控制；禁止给悬浮顶栏绘制整条不透明背景。 */
+
+/* ---------------------------------------------------------------------------
+   1. 侧栏与顶栏底色
+   --------------------------------------------------------------------------- */
+
+.sidebar {
+  --fusion-selected: color-mix(in srgb, var(--fusion-primary) 12%, var(--fusion-card));
+  --fusion-selected-hover: color-mix(in srgb, var(--fusion-primary) 18%, var(--fusion-card));
+  --fusion-selected-border: color-mix(in srgb, var(--fusion-primary) 38%, var(--fusion-border));
+  background: var(--fusion-sidebar);
+  box-shadow: inset -1px 0 var(--fusion-border);
+}
+
+.sidebar-brand {
+  background: var(--fusion-card);
+  border-color: var(--fusion-border);
+  box-shadow: inset 0 -1px var(--fusion-border);
+}
+
+.sidebar-icp {
+  color: var(--fusion-text-subtle);
+}
+
+.sidebar-icp-link:hover {
+  color: var(--fusion-text-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   2. 导航项
+   --------------------------------------------------------------------------- */
+
+.sidebar-nav .nav-item {
+  color: var(--fusion-text-muted);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.sidebar-nav .nav-title {
+  color: var(--fusion-text-subtle);
+}
+
+.sidebar-nav .nav-item:not(.active) {
+  color: var(--fusion-text-muted);
+}
+
+/* 未选中：图标底板换成融合中性表面 */
+.sidebar-nav .nav-item:not(.active)::before {
+  background: var(--fusion-raised);
+  box-shadow: inset 0 0 0 1px var(--fusion-border);
+  opacity: 1;
+}
+
+.sidebar-nav .nav-item:not(.active)::after {
+  filter: grayscale(1) saturate(0) contrast(0.9) brightness(1.55);
+  opacity: 0.9;
+}
+
+.sidebar-nav .nav-item:not(.active):hover::before {
+  background: var(--fusion-raised-2);
+  box-shadow: inset 0 0 0 1px var(--fusion-border-strong);
+}
+
+.sidebar-nav .nav-item:not(.active):hover::after {
+  filter: grayscale(1) saturate(0) contrast(0.82) brightness(2.02);
+  opacity: 1;
+}
+
+.sidebar-nav .nav-item:hover {
+  color: var(--fusion-text);
+  background: var(--fusion-raised);
+}
+
+/* 选中：融合主色实底图标 + 青蓝边框与左侧状态条 */
+.sidebar-nav .nav-item.active {
+  color: var(--fusion-text);
+  background: color-mix(in srgb, var(--fusion-primary) 14%, var(--fusion-card));
+  border-color: color-mix(in srgb, var(--fusion-primary) 56%, transparent);
+  box-shadow: inset 3px 0 0 var(--fusion-primary);
+}
+
+.sidebar-nav .nav-item.active::before {
+  background-color: var(--hm-nav-icon-tile);
+  border-radius: 9px;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.sidebar-nav .nav-item.active::after {
+  filter: none;
+  opacity: 1;
+}
+
+.sidebar-nav .nav-item.active:hover {
+  background: color-mix(in srgb, var(--fusion-primary) 20%, var(--fusion-card));
+}
+
+.sidebar-nav .nav-item.muted {
+  color: var(--fusion-text-subtle);
+}
+
+/* 智能体活动徽标 */
+.agent-nav-badge {
+  background: var(--fusion-primary);
+  color: var(--fusion-primary-ink);
+}
+
+/* ---------------------------------------------------------------------------
+   3. 顶栏文字
+   --------------------------------------------------------------------------- */
+
+.topbar-auth span {
+  color: var(--fusion-text-muted);
+}
+
+.topbar-auth button {
+  border-color: var(--fusion-border-strong);
+  background: var(--fusion-raised);
+  color: var(--fusion-text);
+}
+
+.topbar-auth button:hover {
+  border-color: var(--fusion-primary);
+  color: var(--fusion-text);
+}
+
+/* 2026-10-14：统一导航密度与状态，不改变入口、侧栏宽度或移动端导航方式。 */
+.app-layout .sidebar .sidebar-nav .nav-item {
+  font-family: var(--hm-font-sans);
+  font-size: var(--fusion-type-body);
+  font-weight: 560;
+  border-radius: var(--fusion-radius-sm);
+  box-shadow: none;
+}
+
+.app-layout .sidebar .sidebar-nav .nav-item:not(.active):hover {
+  color: var(--fusion-text);
+  background: var(--fusion-raised);
+  border-color: var(--fusion-border);
+}
+
+.app-layout .sidebar .sidebar-nav .nav-item.active {
+  color: var(--fusion-text);
+  background: var(--fusion-selected);
+  border-color: var(--fusion-selected-border);
+}
+
+.app-layout .sidebar .sidebar-nav .nav-item.active:hover {
+  background: var(--fusion-selected-hover);
+}
+
+.app-layout .sidebar .sidebar-nav .nav-item:focus-visible {
+  outline: 2px solid var(--fusion-primary);
+  outline-offset: 2px;
+}
+
+@media (min-width: 961px) {
+  .app-layout .sidebar-nav { gap: 7px; }
+  .app-layout .sidebar-nav .nav-group { gap: var(--fusion-space-1); margin-top: 8px; }
+  .app-layout .sidebar-nav .nav-title {
+    width: auto;
+    height: auto;
+    min-height: 20px;
+    margin: 18px 22px 7px;
+    padding: 11px 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+}
+
+/* 普通页面共用账号区坐标，避免文档滚动条和编剧页静态定位造成跳动。 */
+html:has(body:not(.mandrama-workbench-active)) { scrollbar-gutter: stable; }
+@media (min-width: 961px) {
+  body:not(.mandrama-workbench-active) .content-shell > .topbar > .topbar-auth {
+    position: fixed;
+    top: 16px;
+    right: 24px;
+  }
+}
+@media (max-width: 960px) {
+  body:not(.mandrama-workbench-active) .content-shell > .topbar {
+    position: relative;
+    z-index: 120;
+    height: 64px;
+    min-height: 64px;
+    box-sizing: border-box;
+  }
+  body:not(.mandrama-workbench-active) .content-shell > .topbar > .topbar-auth {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+  }
+}

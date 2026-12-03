@@ -6,8 +6,10 @@
 
 ## 源码与资料
 
-本页关联按原仓目录整理的独立脱敏展示仓。
+脱敏项目文件按原仓目录收录在总目录中。
 
-[浏览脱敏源码与说明](https://github.com/buer7593/xiaoyue-art-studio-showcase)
+[浏览脱敏源码与说明](../source/huimaomao/)
+
+[独立展示仓](https://github.com/buer7593/xiaoyue-art-studio-showcase)
 
 [返回项目目录](../README.md)

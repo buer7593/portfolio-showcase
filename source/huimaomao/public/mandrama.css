@@ -1,0 +1,1161 @@
+@import url("/mandrama-canvas/workbench.css?v=20261105-workflow-results-v1");
+
+#mandramaView {
+  --mandrama-agent-width: 400px;
+  padding: 0;
+}
+
+.mandrama-page {
+  display: grid;
+  gap: 16px;
+  color: var(--text, #e8f2ff);
+}
+
+.mandrama-page.is-canvas {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.mandrama-canvas-host {
+  min-width: 0;
+}
+
+@media (min-width: 961px) {
+  #mandramaView .mandrama-page.is-canvas { margin-top: 0; }
+
+  #mandramaView .mandrama-workbench {
+    min-height: max(
+      620px,
+      calc(
+        100dvh
+      )
+    );
+  }
+}
+
+.mandrama-hero,
+.mandrama-project-rail,
+.mandrama-main,
+.mandrama-stage-panel {
+  border: 1px solid rgba(118, 166, 210, 0.24);
+  background: linear-gradient(145deg, rgba(54, 54, 54, 0.96), rgba(45, 45, 45, 0.96));
+  box-shadow: 0 18px 48px rgba(17, 17, 17, 0.18);
+}
+
+.mandrama-hero {
+  min-height: 150px;
+  border-radius: 24px;
+  padding: 26px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.mandrama-kicker,
+.mandrama-stage-heading > span {
+  color: #ff8794;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.mandrama-hero h1 {
+  margin: 8px 0 5px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.mandrama-hero p,
+.mandrama-stage-heading p,
+.mandrama-rail-note,
+.mandrama-empty-copy {
+  margin: 0;
+  color: #b4b4b4;
+  line-height: 1.65;
+}
+
+.mandrama-hero-summary {
+  min-width: 230px;
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: rgba(90, 186, 229, 0.09);
+  border: 1px solid rgba(90, 186, 229, 0.32);
+  display: grid;
+  gap: 5px;
+}
+
+.mandrama-canvas-return {
+  min-height: 34px;
+  margin-top: 8px;
+  justify-self: start;
+}
+
+.mandrama-hero-summary span {
+  color: #a8a8a8;
+  font-size: 13px;
+}
+
+.mandrama-workspace {
+  display: grid;
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.mandrama-project-rail,
+.mandrama-main {
+  border-radius: 22px;
+}
+
+.mandrama-project-rail {
+  padding: 16px;
+  position: static;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.mandrama-rail-head,
+.mandrama-form-actions,
+.mandrama-episode-card > header,
+.mandrama-candidate,
+.mandrama-shot-card > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mandrama-rail-head > div {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.mandrama-project-list {
+  margin: 14px 0;
+  display: grid;
+  gap: 8px;
+  overflow: auto;
+}
+
+.mandrama-project-item {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(118, 166, 210, 0.18);
+  border-radius: 14px;
+  background: rgba(30, 30, 30, 0.48);
+  color: inherit;
+  text-align: left;
+  display: grid;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.mandrama-project-item span {
+  color: #a6a6a6;
+  font-size: 12px;
+}
+
+.mandrama-project-item.active {
+  border-color: #64b9df;
+  background: rgba(82, 179, 222, 0.11);
+}
+
+.mandrama-rail-note {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(118, 166, 210, 0.16);
+  font-size: 12px;
+}
+
+.mandrama-main {
+  min-width: 0;
+  padding: 16px;
+}
+
+.mandrama-stage-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(160px, 1fr));
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.mandrama-stage {
+  min-height: 84px;
+  padding: 10px;
+  border: 1px solid rgba(118, 166, 210, 0.2);
+  border-radius: 14px;
+  background: rgba(34, 34, 34, 0.62);
+  color: inherit;
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mandrama-stage > span {
+  color: #ff8794;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.mandrama-stage small {
+  color: #9c9c9c;
+}
+
+.mandrama-stage.locked {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+
+.mandrama-stage.completed {
+  border-color: rgba(90, 186, 229, 0.36);
+}
+
+.mandrama-stage.active {
+  border-color: #64b9df;
+  background: rgba(90, 186, 229, 0.11);
+}
+
+.mandrama-stage-panel {
+  margin-top: 14px;
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.mandrama-stage-heading {
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(118, 166, 210, 0.18);
+}
+
+.mandrama-stage-heading h2 {
+  margin: 5px 0;
+  font-size: 20px;
+}
+
+.mandrama-form,
+.mandrama-stage-body,
+.mandrama-episode-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.mandrama-grid-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mandrama-grid-form .mandrama-field-wide,
+.mandrama-grid-form > .mandrama-primary {
+  grid-column: 1 / -1;
+}
+
+.mandrama-field {
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.mandrama-field > span,
+.mandrama-episode-picker > span {
+  color: #c9c9c9;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mandrama-field input,
+.mandrama-field select,
+.mandrama-field textarea,
+.mandrama-episode-picker select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(118, 166, 210, 0.28);
+  border-radius: 12px;
+  background: rgba(25, 25, 25, 0.72);
+  color: #edf7ff;
+  padding: 11px 12px;
+}
+
+.mandrama-field textarea {
+  min-height: 116px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.mandrama-field small {
+  color: #9a9a9a;
+  line-height: 1.5;
+}
+
+.mandrama-primary,
+.mandrama-secondary,
+.mandrama-small-button {
+  border-radius: 999px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mandrama-primary {
+  min-height: 42px;
+  padding: 10px 20px;
+  border: 0;
+  background: #65badf;
+  color: #082734;
+}
+
+.mandrama-secondary,
+.mandrama-small-button {
+  border: 1px solid rgba(118, 166, 210, 0.36);
+  background: rgba(54, 54, 54, 0.86);
+  color: #d9e9f6;
+}
+
+.mandrama-secondary {
+  min-height: 40px;
+  padding: 9px 18px;
+}
+
+.mandrama-small-button {
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.mandrama-episode-card,
+.mandrama-shot-card,
+.mandrama-artifact-card,
+.mandrama-cost-notice {
+  border: 1px solid rgba(118, 166, 210, 0.2);
+  border-radius: 16px;
+  background: rgba(30, 30, 30, 0.48);
+  padding: 16px;
+}
+
+.mandrama-episode-card {
+  display: grid;
+  gap: 12px;
+}
+
+.mandrama-episode-card header span.approved,
+.mandrama-success {
+  color: #66bbe0;
+}
+
+.mandrama-episode-card header span.pending,
+.mandrama-status.error {
+  color: #ff8794;
+}
+
+.mandrama-episode-picker {
+  display: grid;
+  grid-template-columns: auto minmax(180px, 320px);
+  align-items: center;
+  gap: 10px;
+}
+
+.mandrama-artifact-card {
+  display: grid;
+  gap: 10px;
+}
+
+.mandrama-artifact-card video {
+  width: min(100%, 780px);
+  max-height: 520px;
+  border-radius: 12px;
+  background: #1a1a1a;
+}
+
+.mandrama-inline-form {
+  display: grid;
+  grid-template-columns: minmax(160px, 320px) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.mandrama-shot-card {
+  display: grid;
+  gap: 10px;
+}
+
+.mandrama-candidate {
+  padding-top: 10px;
+  border-top: 1px solid rgba(118, 166, 210, 0.14);
+}
+
+.mandrama-cost-notice {
+  border-color: rgba(255, 195, 91, 0.34);
+  background: rgba(255, 195, 91, 0.07);
+}
+
+.mandrama-cost-notice strong {
+  color: #ffd078;
+}
+
+.mandrama-cost-notice p {
+  margin: 5px 0 0;
+  color: #c9c9c9;
+}
+
+.mandrama-empty {
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.mandrama-empty-mark {
+  width: 56px;
+  height: 56px;
+  border: 1px dashed #64b9df;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #64b9df;
+}
+
+.mandrama-status {
+  min-height: 20px;
+  margin: 12px 4px 0;
+  color: #64b9df;
+}
+
+.mandrama-dialog-backdrop,
+.mandrama-stage-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(8, 8, 8, 0.7);
+  backdrop-filter: blur(14px);
+}
+
+.mandrama-dialog {
+  width: min(100%, 520px);
+  overflow: hidden;
+  border: 1px solid rgba(156, 190, 218, 0.2);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 88% 0%, rgba(101, 186, 223, 0.12), transparent 34%),
+    linear-gradient(148deg, rgba(35, 35, 35, 0.98), rgba(20, 20, 20, 0.99));
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.52);
+}
+
+.mandrama-dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 28px 20px;
+}
+
+.mandrama-dialog-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.mandrama-dialog-kicker {
+  color: #71c1e5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.mandrama-dialog-copy h2,
+.mandrama-dialog-copy p {
+  margin: 0;
+}
+
+.mandrama-dialog-copy h2 {
+  color: #f3f8fc;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.mandrama-dialog-copy p {
+  max-width: 390px;
+  color: #b0b0b0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.mandrama-dialog-close {
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border: 1px solid rgba(156, 190, 218, 0.18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  color: transparent;
+  cursor: pointer;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.mandrama-dialog-close::before,
+.mandrama-dialog-close::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 16px;
+  width: 14px;
+  height: 1px;
+  background: #d4d4d4;
+}
+
+.mandrama-dialog-close::before { transform: rotate(45deg); }
+.mandrama-dialog-close::after { transform: rotate(-45deg); }
+
+.mandrama-dialog-form {
+  display: grid;
+  gap: 24px;
+  padding: 4px 28px 28px;
+}
+
+.mandrama-dialog-field {
+  display: grid;
+  gap: 9px;
+  color: #e6e6e6;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mandrama-dialog-field input {
+  width: 100%;
+  min-height: 52px;
+  box-sizing: border-box;
+  border: 1px solid rgba(156, 190, 218, 0.22);
+  border-radius: 14px;
+  padding: 0 16px;
+  background: rgba(11, 11, 11, 0.58);
+  color: #f8f8f8;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.mandrama-dialog-field input:focus {
+  border-color: rgba(101, 186, 223, 0.68);
+  background: rgba(14, 14, 14, 0.82);
+  box-shadow: 0 0 0 4px rgba(101, 186, 223, 0.1);
+}
+
+.mandrama-dialog-field small {
+  color: #949494;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.mandrama-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.mandrama-dialog-field select,
+.mandrama-dialog-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(156, 190, 218, 0.22);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(11, 11, 11, 0.58);
+  color: #f8f8f8;
+  font: inherit;
+  outline: none;
+}
+
+.mandrama-dialog-field textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.mandrama-dialog-field input[type="file"] {
+  height: auto;
+  min-height: 46px;
+  padding: 10px;
+}
+
+.mandrama-stage-dialog {
+  width: min(100%, 980px);
+  max-height: min(900px, calc(100dvh - 48px));
+  overflow: auto;
+  border: 1px solid rgba(101, 186, 223, 0.24);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 88% 0%, rgba(101, 186, 223, 0.1), transparent 34%),
+    linear-gradient(148deg, rgba(35, 35, 35, 0.99), rgba(20, 20, 20, 0.995));
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.56);
+}
+
+.mandrama-stage-dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px 18px;
+  border-bottom: 1px solid rgba(156, 190, 218, 0.12);
+}
+
+.mandrama-stage-dialog-copy h2 {
+  margin: 0;
+  color: #f8f8f8;
+  font-size: 22px;
+}
+
+.mandrama-stage-dialog-copy p {
+  margin: 7px 0 0;
+  color: #a5a5a5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mandrama-stage-dialog > .mandrama-stage-panel {
+  padding: 24px 28px 28px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mandrama-stage-dialog > .mandrama-status {
+  margin: -16px 28px 24px;
+}
+
+.mandrama-stage-sheet {
+  width: 100%;
+  max-width: none;
+  max-height: 720px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 92;
+  overflow: auto;
+  border: 1px solid rgba(101, 186, 223, .25);
+  border-radius: 18px;
+  color: var(--hm-text, #f5f5f5);
+  background: color-mix(in srgb, var(--hm-surface, #1a1a1a) 94%, transparent);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, .48);
+  backdrop-filter: blur(18px);
+}
+
+.mw-stage-editor-host > .mandrama-stage-sheet {
+  width: 100%;
+  max-width: none;
+  position: relative;
+  inset: auto;
+  border-radius: 12px;
+  background: var(--mw-surface, #181818);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.mandrama-stage-sheet-heading {
+  min-height: 68px;
+  padding: 14px 18px;
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid rgba(156, 190, 218, .12);
+  background: color-mix(in srgb, var(--hm-surface, #1a1a1a) 96%, transparent);
+}
+
+.mandrama-stage-sheet-copy h2 {
+  margin: 0;
+  color: var(--hm-text, #f5f5f5);
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.mandrama-stage-sheet-copy p {
+  margin: 6px 0 0;
+  color: var(--hm-text-muted, #a5a5a5);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.mandrama-stage-sheet > .mandrama-stage-panel {
+  padding: 20px 22px 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mandrama-stage-sheet > .mandrama-status {
+  margin: -12px 22px 20px;
+}
+
+.mandrama-entry {
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(68px, 7vh, 88px) clamp(28px, 4.6vw, 88px) 64px;
+  display: grid;
+  align-content: start;
+  gap: 30px;
+  background:
+    radial-gradient(circle at 68% 6%, rgba(101, 186, 223, 0.035), transparent 25%),
+    #0d0d0d;
+}
+
+.mandrama-entry-header,
+.mandrama-entry-library,
+.mandrama-entry > .mandrama-status {
+  width: min(1660px, 100%);
+  margin-inline: auto;
+}
+
+.mandrama-entry-header {
+  display: grid;
+  gap: clamp(26px, 5vh, 52px);
+}
+
+.mandrama-entry-heading h1 {
+  margin: 0;
+  color: #f8f8f8;
+  font-size: clamp(25px, 2vw, 31px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.mandrama-entry-heading p {
+  margin: 10px 0 0;
+  color: #7d7d7d;
+  font-size: 13px;
+}
+
+.mandrama-entry-project-card > p,
+.mandrama-entry-empty p,
+.mandrama-canvas-gate p,
+.mandrama-episode-adapt p {
+  margin: 0;
+  color: #a6a6a6;
+  line-height: 1.65;
+}
+
+.mandrama-entry-toolbar,
+.mandrama-entry-controls,
+.mandrama-entry-tabs,
+.mandrama-entry-library-meta {
+  display: flex;
+  align-items: center;
+}
+
+.mandrama-entry-toolbar {
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.mandrama-entry-tabs { gap: 27px; }
+.mandrama-entry-tabs button {
+  position: relative;
+  padding: 0 0 9px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #7c7c7c;
+  font-size: 15px;
+  font-weight: 700;
+}
+.mandrama-entry-tabs button::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  transform: scaleX(0);
+  background: #65badf;
+  transition: transform 150ms ease;
+}
+.mandrama-entry-tabs button:hover { color: #d1d1d1; }
+.mandrama-entry-tabs button.is-active {
+  color: #f4f4f4;
+}
+.mandrama-entry-tabs button.is-active::after { transform: scaleX(1); }
+
+.mandrama-entry-controls { gap: 10px; }
+.mandrama-entry-import,
+.mandrama-entry-search {
+  min-height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
+}
+.mandrama-entry-import {
+  padding: 0 15px;
+  color: #d0d0d0;
+  font-size: 12px;
+}
+.mandrama-entry-import:hover {
+  border-color: rgba(101, 186, 223, 0.38);
+  color: #65badf;
+  background: rgba(101, 186, 223, 0.05);
+}
+.mandrama-entry-search {
+  width: clamp(190px, 16vw, 260px);
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #868686;
+}
+.mandrama-entry-search > span { font-size: 18px; line-height: 1; }
+.mandrama-entry-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f0f0f0;
+  font: inherit;
+}
+.mandrama-entry-search input::placeholder { color: #707070; }
+
+.mandrama-entry-library { display: grid; gap: 13px; }
+.mandrama-entry-library-meta {
+  justify-content: space-between;
+  color: #f2f2f2;
+  font-size: 13px;
+}
+.mandrama-entry-library-meta > span { color: #717171; font-size: 12px; }
+.mandrama-entry-projects {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 14px;
+  scroll-snap-type: x proximity;
+  scrollbar-color: rgba(101, 186, 223, 0.28) transparent;
+}
+.mandrama-entry-create-card,
+.mandrama-entry-project-card,
+.mandrama-entry-empty {
+  flex: 0 0 clamp(248px, 19vw, 302px);
+  min-width: 0;
+  min-height: 168px;
+  scroll-snap-align: start;
+  border-radius: 14px;
+}
+
+.mandrama-entry-create-card {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 5px;
+  border: 1px dashed rgba(255, 255, 255, 0.26);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.018));
+  color: #f6f6f6;
+}
+.mandrama-entry-create-card:hover {
+  border-color: rgba(101, 186, 223, 0.62);
+  background: rgba(101, 186, 223, 0.055);
+}
+.mandrama-entry-create-icon {
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+}
+.mandrama-entry-create-card strong { font-size: 15px; }
+.mandrama-entry-create-card small { color: #727272; font-size: 11px; }
+
+.mandrama-entry-project-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 18px;
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  background:
+    radial-gradient(circle at 78% 2%, rgba(101, 186, 223, 0.24), transparent 38%),
+    linear-gradient(148deg, #232323 0%, #151515 64%, #0e0e0e 100%);
+  color: inherit;
+  text-align: left;
+  transition: transform 150ms ease, border-color 150ms ease, filter 150ms ease;
+}
+.mandrama-entry-project-card:nth-child(3n) {
+  background:
+    radial-gradient(circle at 78% 2%, rgba(124, 215, 255, 0.23), transparent 40%),
+    linear-gradient(148deg, #272727 0%, #161616 64%, #0e0e0e 100%);
+}
+.mandrama-entry-project-card:nth-child(4n) {
+  background:
+    radial-gradient(circle at 78% 2%, rgba(238, 166, 101, 0.18), transparent 40%),
+    linear-gradient(148deg, #2a211a 0%, #17120f 64%, #0e0e0e 100%);
+}
+.mandrama-entry-project-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(101, 186, 223, 0.38);
+  filter: brightness(1.08);
+}
+.mandrama-entry-card-heading {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  right: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.mandrama-entry-card-heading > span {
+  color: #65badf;
+  font-size: 11px;
+  font-weight: 800;
+}
+.mandrama-entry-card-heading small { color: #8e8e8e; font-size: 11px; }
+.mandrama-entry-project-card h2 { margin: 0; color: #f4f4f4; font-size: 18px; }
+.mandrama-entry-project-card > p {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  font-size: 11px;
+}
+.mandrama-entry-progress {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.mandrama-entry-progress i { display: block; height: 100%; border-radius: inherit; background: #65badf; }
+.mandrama-entry-progress-copy { color: #888888; font-size: 10px; }
+.mandrama-entry-card-action { color: #c0c0c0; font-size: 11px; }
+.mandrama-entry-empty {
+  padding: 20px;
+  display: grid;
+  place-content: center;
+  gap: 7px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.018);
+  text-align: center;
+}
+
+.mandrama-canvas-gate,
+.mandrama-episode-adapt {
+  margin-top: 14px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 18px;
+  align-items: center;
+  border: 1px solid rgba(101, 186, 223, 0.26);
+  border-radius: 16px;
+  background: rgba(101, 186, 223, 0.07);
+}
+.mandrama-canvas-gate > div,
+.mandrama-episode-adapt > div { color: #e8f2f6; font-weight: 800; }
+.mandrama-canvas-gate p,
+.mandrama-episode-adapt p { grid-column: 1; font-size: 12px; }
+.mandrama-canvas-gate button,
+.mandrama-episode-adapt button { grid-column: 2; grid-row: 1 / span 2; }
+
+body.project-conversation-open #mandramaView #projectProductionHost {
+  margin-left: calc(var(--mandrama-agent-width) + 26px);
+  transition: margin-left 180ms ease;
+}
+
+body.project-conversation-open #mandramaView .mandrama-entry-intro {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+body.project-conversation-open #mandramaView .mandrama-entry-copy h1 {
+  max-width: 100%;
+  font-size: clamp(27px, 3vw, 36px);
+}
+
+#mandramaView .project-conversation-dock {
+  top: 12px;
+  right: auto;
+  bottom: 12px;
+  left: 12px;
+  width: var(--mandrama-agent-width);
+  border-radius: 0;
+}
+
+#mandramaView .project-conversation-launcher {
+  right: auto;
+  left: 24px;
+}
+
+#mandramaView #projectConversationHost .is-project-embedded .agent-workspace-body {
+  grid-template-columns: minmax(150px, 0.72fr) minmax(210px, 1fr);
+}
+
+#mandramaView #projectConversationHost .is-project-embedded .agent-conversation-rail {
+  min-width: 0;
+}
+
+@media (max-width: 1280px) {
+  .mandrama-workspace {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .mandrama-stage-nav {
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+  }
+
+  #mandramaView { --mandrama-agent-width: 400px; }
+}
+
+@media (max-width: 900px) {
+  #mandramaView {
+    padding: 10px;
+  }
+
+  .mandrama-hero h1 {
+    font-size: 24px;
+  }
+
+  .mandrama-hero {
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .mandrama-hero-summary {
+    display: none;
+  }
+
+  .mandrama-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .mandrama-project-rail {
+    position: static;
+    max-height: none;
+  }
+
+  .mandrama-project-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 210px;
+  }
+
+  .mandrama-entry { padding-inline: 24px; }
+  .mandrama-entry-toolbar { align-items: flex-start; flex-direction: column; }
+  .mandrama-entry-controls { width: 100%; }
+  .mandrama-entry-search { flex: 1; width: auto; }
+
+  body.project-conversation-open #mandramaView #projectProductionHost { margin-left: 0; }
+  #mandramaView .project-conversation-dock {
+    inset: 76px 10px 10px;
+    width: auto;
+  }
+
+  .mw-stage-editor-host > .mandrama-stage-sheet {
+    width: 100% !important;
+    max-height: 720px;
+    position: relative;
+    inset: auto !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .mandrama-hero h1 {
+    font-size: 22px;
+  }
+
+  .mandrama-main,
+  .mandrama-stage-panel,
+  .mandrama-project-rail {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .mandrama-grid-form,
+  .mandrama-inline-form,
+  .mandrama-project-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mandrama-stage-nav {
+    grid-template-columns: repeat(3, 150px);
+  }
+
+  .mandrama-entry { padding: 30px 16px 40px; gap: 24px; }
+  .mandrama-entry-header { gap: 24px; }
+  .mandrama-entry-tabs {
+    width: 100%;
+    gap: 22px;
+    overflow-x: auto;
+  }
+  .mandrama-entry-controls { align-items: stretch; flex-direction: column-reverse; }
+  .mandrama-entry-search { flex: none; width: 100%; }
+  .mandrama-entry-create-card,
+  .mandrama-entry-project-card,
+  .mandrama-entry-empty { flex-basis: min(82vw, 286px); }
+  .mandrama-canvas-gate,
+  .mandrama-episode-adapt { grid-template-columns: 1fr; }
+  .mandrama-canvas-gate button,
+  .mandrama-episode-adapt button { grid-column: 1; grid-row: auto; }
+
+  .mandrama-episode-picker {
+    grid-template-columns: 1fr;
+  }
+
+  .mandrama-form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .mandrama-dialog-backdrop,
+  .mandrama-stage-dialog-backdrop {
+    padding: 12px;
+  }
+
+  .mandrama-dialog-heading,
+  .mandrama-dialog-form {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .mandrama-dialog-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .mandrama-stage-dialog { max-height: calc(100dvh - 24px); border-radius: 16px; }
+  .mandrama-stage-dialog-heading,
+  .mandrama-stage-dialog > .mandrama-stage-panel { padding-left: 18px; padding-right: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mandrama-page *,
+  .mandrama-page *::before,
+  .mandrama-page *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Authenticated workflow community; shared visual scale with project dialogs. */
+.mandrama-community-dialog{box-sizing:border-box;width:min(1240px,calc(100vw - 40px));max-width:calc(100vw - 24px);max-height:90dvh;margin:auto;padding:24px;border:1px solid #363636;border-radius:18px;background:#181818;color:#ececec;overflow:auto;font:14px/1.6 system-ui,sans-serif}
+.mandrama-community-dialog::backdrop{background:#000a}.mandrama-community-dialog *{box-sizing:border-box}.mandrama-community-dialog header,.community-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mandrama-community-dialog header{justify-content:space-between}.mandrama-community-dialog h2{font-size:22px;margin:0 0 12px}.mandrama-community-dialog h3{font-size:17px;margin:12px 0}.mandrama-community-dialog p{color:#aaa}.mandrama-community-dialog button,.mandrama-community-dialog input,.mandrama-community-dialog textarea,.mandrama-community-dialog select{min-width:0;max-width:100%;min-height:38px;padding:9px 12px;border:1px solid #3a3a3a;border-radius:9px;background:#242424;color:inherit;font:inherit}.mandrama-community-dialog button{cursor:pointer}.mandrama-community-dialog button:hover{background:#303538;border-color:#66828c}.mandrama-community-dialog :disabled{opacity:.45;cursor:default}.mandrama-community-dialog :focus-visible{outline:2px solid #78c8df;outline-offset:2px}.community-toolbar{margin:20px 0}.community-toolbar input{flex:1;min-width:160px}.community-status{min-height:24px;color:#91c9d8!important}.community-grid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px}.community-list,.community-detail{min-width:0}.community-list{display:grid;align-content:start;gap:12px}.community-card{width:100%;text-align:left;display:grid;gap:8px;padding:16px!important}.community-card span,.community-card small{color:#aaa;overflow-wrap:anywhere}.community-card.is-selected{border-color:#578d9b;background:#203037}.community-detail{display:grid;align-content:start;gap:14px}.community-field{display:grid;gap:8px}.community-field input,.community-field textarea{width:100%}.community-consent{display:flex;align-items:flex-start;gap:10px;line-height:1.7}.community-consent input[type=checkbox]{width:18px;height:18px;min-height:18px;flex:none;margin-top:4px;accent-color:#66bdd1}.community-section{padding:16px;margin:12px 0;border:1px solid #343434;border-radius:12px;background:#1e1e1e;min-width:0}.community-section summary{cursor:pointer;font-weight:600}.community-section pre,.community-detail pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:12px 0;color:#c6c6c6}.community-section button{margin:8px 8px 0 0}.community-note{padding:12px;border-left:2px solid #7babb9;background:#202527}.community-detail fieldset{display:grid;gap:10px}.community-detail legend{padding:0 8px;color:#ccc}
+@media(max-width:760px){.mandrama-community-dialog{padding:16px;width:calc(100vw - 24px)}.community-grid{grid-template-columns:minmax(0,1fr);gap:20px}.community-toolbar>*{flex:1 1 140px}.community-list{grid-template-columns:minmax(0,1fr)}.community-card{gap:5px}.community-detail h2{font-size:20px}}
+
+/* Developer access uses the shared dialog scale and never stores a secret in page state. */
+.developer-console .community-section{min-width:0;margin-block:18px;padding:20px;border:1px solid var(--hm-border-default,#333);border-radius:12px}.developer-console pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.8}.developer-console fieldset{min-width:0;border:1px solid var(--hm-border-default,#333);border-radius:10px;margin-block:14px;padding:14px}.developer-console .developer-choice{display:flex;align-items:flex-start;gap:10px;margin-block:10px;overflow-wrap:anywhere}.developer-console .developer-choice input{flex:none;width:16px;margin-top:4px}.developer-console button{margin:4px}.developer-console .community-field textarea{width:100%;box-sizing:border-box;resize:vertical}.developer-console .community-field input,.developer-console .community-field select{max-width:100%}
+
+.account-locale{display:flex;flex-direction:column;gap:8px;padding:12px 4px;color:inherit;font-size:13px}.account-locale select{width:100%;min-width:0;box-sizing:border-box;background:var(--hm-color-surface,#222);color:inherit;border:1px solid var(--hm-border-default,#444);border-radius:8px;padding:8px}.account-locale small{white-space:normal;overflow-wrap:anywhere;min-height:1em}.account-locale select:focus-visible{outline:2px solid var(--hm-color-primary,#77b6cb);outline-offset:2px}
+
+.mandrama-workbench .mw-project-float>button{white-space:nowrap;width:auto;min-width:32px;flex-shrink:0}
+
+.community-compliance p{overflow-wrap:anywhere}

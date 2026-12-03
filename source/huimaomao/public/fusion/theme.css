@@ -1,0 +1,258 @@
+/* 绘猫猫融合主题。2026-10-14：四站参考用于语义色与组件尺度；
+   当前授权包含字号、局部间距及遮挡修复，保持页面结构、导航与业务流程。
+   本层在原站样式之后加载；字体沿用主站系统字体。 */
+
+/* Hallmark · genre: modern-minimal · macrostructure: workbench · design-system: fusion §6.5 · designed-as-app */
+
+:root,
+[data-hm-theme="dark"] {
+  color-scheme: dark;
+
+  /* ---------------------------------------------------------------------
+     1. 融合原始令牌 --fusion-*
+     --------------------------------------------------------------------- */
+
+  /* 1.1 主色：单一 --primary，默认青蓝（TapNow，深色底长时间看不疲劳）
+         oklch 定义 + hex 兜底：不支持 oklch 的浏览器自动丢弃第二行声明 */
+  --fusion-primary: #1fa2dc;
+  --fusion-primary: oklch(0.673 0.135 234.5);
+  --fusion-primary-hover: #35b0e6;
+  --fusion-primary-hover: oklch(0.714 0.130 232.2);
+  --fusion-primary-active: #198dbc;
+  --fusion-primary-active: oklch(0.606 0.118 232.2);
+  --fusion-primary-ink: #04141d;            /* 主色实底上的文字 */
+
+  /* 1.2 语义色：TapNow 命名结构 + 云雀饱和度 */
+  --fusion-success: #4ec98a;
+  --fusion-success: oklch(0.751 0.143 157.6);
+  --fusion-warning: #e8b04b;
+  --fusion-warning: oklch(0.791 0.133 79.3);
+  --fusion-error: #e8635a;
+  --fusion-error: oklch(0.664 0.167 26.5);
+  --fusion-info: #5aa9e6;
+  --fusion-info: oklch(0.710 0.119 243.9);
+  --fusion-agent: #8a7cff;                  /* 智能体语义（由原 Iris 保留） */
+  --fusion-agent: oklch(0.662 0.188 284.9);
+
+  /* 1.3 图表色：主色相 5 级梯度 */
+  --fusion-chart-1: #c6edfa;
+  --fusion-chart-1: oklch(0.922 0.044 220.0);
+  --fusion-chart-2: #9adcf2;
+  --fusion-chart-2: oklch(0.858 0.073 220.7);
+  --fusion-chart-3: #6cc9e9;
+  --fusion-chart-3: oklch(0.791 0.099 222.8);
+  --fusion-chart-4: #3fb1dd;
+  --fusion-chart-4: oklch(0.715 0.119 227.9);
+  --fusion-chart-5: #198dbc;
+  --fusion-chart-5: oklch(0.606 0.118 232.2);
+
+  /* 1.4 暗色底：四层深度（TapNow） */
+  --fusion-canvas: #0a0a0a;
+  --fusion-canvas: oklch(0.145 0.000 89.9);
+  --fusion-bg: #0f0f0f;
+  --fusion-bg: oklch(0.168 0.000 89.9);
+  --fusion-sidebar: #1c1c1c;
+  --fusion-sidebar: oklch(0.226 0.000 89.9);
+  --fusion-card: #1f1f1f;
+  --fusion-card: oklch(0.239 0.000 89.9);
+  --fusion-raised: #262626;
+  --fusion-raised: oklch(0.269 0.000 89.9);
+  --fusion-raised-2: #2e2e2e;
+  --fusion-raised-2: oklch(0.301 0.000 89.9);
+
+  /* 1.5 亮色底（保留双主题能力，TapNow 亮/暗双主题均完整） */
+  --fusion-bg-light: #faf8f4;
+  --fusion-bg-light: oklch(0.980 0.006 84.6);
+  --fusion-card-light: #ffffff;
+
+  /* 1.6 文本 */
+  --fusion-text: #f2f2f2;
+  --fusion-text: oklch(0.961 0.000 89.9);
+  --fusion-text-muted: #a3a3a3;
+  --fusion-text-muted: oklch(0.715 0.000 89.9);
+  --fusion-text-subtle: #757575;
+  --fusion-text-subtle: oklch(0.562 0.000 89.9);
+
+  /* 1.7 描边（TapNow 二元体系） */
+  --fusion-border: rgba(255, 255, 255, 0.08);
+  --fusion-border-strong: rgba(255, 255, 255, 0.14);
+
+  /* 1.8 圆角：--radius 0.75rem，胶囊态 36px（TapNow + 云雀 tab-ink） */
+  --fusion-radius: 0.75rem;
+  --fusion-radius-xs: 0.375rem;
+  --fusion-radius-sm: 0.5rem;
+  --fusion-radius-lg: 1rem;
+  --fusion-radius-capsule: 36px;
+
+  /* 1.9 阴影：七级 2xs→2xl（TapNow） */
+  --fusion-shadow-2xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --fusion-shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --fusion-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.26);
+  --fusion-shadow-md: 0 6px 16px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.28);
+  --fusion-shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.42), 0 4px 10px rgba(0, 0, 0, 0.30);
+  --fusion-shadow-xl: 0 20px 44px rgba(0, 0, 0, 0.46), 0 8px 18px rgba(0, 0, 0, 0.32);
+  --fusion-shadow-2xl: 0 32px 72px rgba(0, 0, 0, 0.52), 0 12px 28px rgba(0, 0, 0, 0.36);
+
+  /* 1.10 动效（云雀 tab-ink / enter-exit） */
+  --fusion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fusion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --fusion-duration-fast: 160ms;
+  --fusion-duration-normal: 180ms;
+  --fusion-duration-slow: 260ms;
+
+  /* 1.11 间距基元（仅新增令牌，不复写站点既有 --space-* / --hm-space-*） */
+  --fusion-space-1: 4px;
+  --fusion-space-2: 8px;
+  --fusion-space-3: 12px;
+  --fusion-space-4: 16px;
+  --fusion-space-5: 20px;
+  --fusion-space-6: 24px;
+  --fusion-space-8: 32px;
+  --fusion-space-10: 40px;
+
+  /* 2026-10-14：页面颗粒度合同；导航/面板结构保持原样。 */
+  --fusion-type-page: 28px;
+  --fusion-type-section: 20px;
+  --fusion-type-card: 16px;
+  --fusion-type-body: 14px;
+  --fusion-type-caption: 12px;
+  --fusion-control-height: 40px;
+  --fusion-control-compact: 34px;
+  --hm-workbench-control-height: var(--fusion-control-height);
+  --fusion-selected: rgba(255, 255, 255, .08);
+  --fusion-selected-hover: rgba(255, 255, 255, .12);
+  --fusion-selected-border: rgba(255, 255, 255, .24);
+
+  /* ---------------------------------------------------------------------
+     2. 既有变量重映射 —— 全站换肤的实际着力点
+        仅重映射「颜色 / 圆角 / 字体 / 动效」，不重映射任何尺寸类令牌
+     --------------------------------------------------------------------- */
+
+  /* 2.1 styles.css 组（--line 144 处 / --muted 111 处 / --ink 62 处 / --accent 46 处） */
+  --bg: var(--fusion-bg);
+  --panel: var(--fusion-card);
+  --ink: var(--fusion-text);
+  --muted: var(--fusion-text-muted);
+  --line: var(--fusion-border-strong);
+  --soft: var(--fusion-raised);
+  --chip: var(--fusion-raised-2);
+  --accent: var(--fusion-primary);
+  --accent-blue: var(--fusion-info);
+  --danger: var(--fusion-error);
+  --radius: 12px;
+
+  /* 2.2 soft-workspace-theme 组（全站引用最多） */
+  --soft-bg: var(--fusion-bg);
+  --soft-sidebar: var(--fusion-sidebar);
+  --soft-panel: var(--fusion-card);
+  --soft-panel-2: var(--fusion-raised);
+  --soft-line: var(--fusion-border);
+  --soft-line-strong: var(--fusion-border-strong);
+  --soft-text: var(--fusion-text);
+  --soft-muted: var(--fusion-text-muted);
+  --soft-quiet: var(--fusion-text-subtle);
+  --soft-mint: var(--fusion-primary);       /* 站点原青绿强调色 → 融合青蓝 */
+  --soft-coral: var(--fusion-error);
+  --soft-blue: var(--fusion-info);
+  --soft-gold: var(--fusion-warning);
+  --soft-violet: var(--fusion-agent);
+  --soft-cyan: #57c7e3;
+  --soft-pink: #e07ab0;
+  --soft-shadow: var(--fusion-shadow-xl);
+
+  /* 2.3 hm-design-system / agent-workspace 组 */
+  --hm-color-canvas: var(--fusion-canvas);
+  --hm-color-surface: var(--fusion-card);
+  --hm-color-surface-raised: var(--fusion-raised);
+  --hm-color-control: #141414;
+  --hm-color-boundary: var(--fusion-border-strong);
+  --hm-color-boundary-strong: rgba(255, 255, 255, 0.22);
+  --hm-color-text: var(--fusion-text);
+  --hm-color-text-muted: var(--fusion-text-muted);
+  --hm-color-text-subtle: var(--fusion-text-subtle);
+  --hm-color-brand: var(--fusion-primary);
+  --hm-color-brand-ink: var(--fusion-primary-ink);
+  --hm-color-agent: var(--fusion-agent);
+  --hm-color-danger: var(--fusion-error);
+  --hm-color-warning: var(--fusion-warning);
+  --hm-color-success: var(--fusion-success);
+  --hm-color-info: var(--fusion-info);
+
+  --hm-canvas: var(--hm-color-canvas);
+  --hm-surface: var(--hm-color-surface);
+  --hm-surface-raised: var(--hm-color-surface-raised);
+  --hm-control: var(--hm-color-control);
+  --hm-text: var(--hm-color-text);
+  --hm-text-muted: var(--hm-color-text-muted);
+  --hm-rule: var(--hm-color-boundary);
+  --hm-mint: var(--hm-color-brand);
+  --hm-mint-ink: var(--hm-color-brand-ink);
+  --hm-coral: var(--hm-color-danger);
+  --hm-warning: var(--hm-color-warning);
+  --hm-info: var(--hm-color-info);
+  --hm-focus: var(--hm-color-brand);
+
+  /* 沿用主站系统字体，不根据本机额外安装的字体改变度量。 */
+  --hm-font-sans: "Segoe UI Variable Text", "HarmonyOS Sans SC",
+    "MiSans", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --hm-font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+
+  --hm-radius-sm: 8px;
+  --hm-radius-md: 10px;
+  --hm-radius-lg: 12px;
+  --hm-radius-xl: 16px;
+  --hm-ease-out: var(--fusion-ease-out);
+  --hm-duration-fast: var(--fusion-duration-fast);
+  --hm-duration-normal: var(--fusion-duration-normal);
+
+  /* 2.4 workbench 专属令牌（agent-workspace.css 1152 行） */
+  --hm-workbench-canvas: var(--fusion-canvas);
+  --hm-workbench-surface-1: var(--fusion-card);
+  --hm-workbench-surface-2: var(--fusion-raised);
+  --hm-workbench-surface-3: var(--fusion-raised-2);
+  --hm-workbench-control: #141414;
+  --hm-workbench-hairline: var(--fusion-border);
+  --hm-workbench-hairline-strong: var(--fusion-border-strong);
+  --hm-workbench-text: var(--fusion-text);
+  --hm-workbench-muted: var(--fusion-text-muted);
+  --hm-workbench-subtle: var(--fusion-text-subtle);
+
+  /* 2.5 studio 别名（styles.css 4071 行 / soft-workspace-theme 184 行） */
+  --studio-panel: var(--fusion-card);
+  --studio-panel-soft: var(--fusion-raised);
+  --studio-mint: var(--fusion-primary);
+  --studio-coral: var(--fusion-error);
+  --studio-gold: var(--fusion-warning);
+  --studio-blue: var(--fusion-info);
+  --studio-shadow: var(--fusion-shadow-lg);
+}
+
+/* ---------------------------------------------------------------------------
+   3. 基础视觉层
+      仅使用不影响盒模型的属性：color / background / border-color / 字体族 / 选区
+      刻意不做的事：
+        · 不改 font-size / line-height（会改变文字换行 → 布局漂移）
+        · 不改 :focus-visible 的 outline（站点已有 --hm-focus-ring，随 --hm-color-brand
+          自动变为融合青蓝，无需覆盖）
+        · 不改滚动条宽度（`scrollbar-width: thin` 会改变内容可用宽度）
+        · 不全局启用 tabular-nums（会改变数字宽度）
+   --------------------------------------------------------------------------- */
+
+::selection {
+  background: color-mix(in srgb, var(--fusion-primary) 34%, transparent);
+  color: var(--fusion-text);
+}
+
+/* 滚动条：仅着色，不设 width / height，保持浏览器默认宽度 */
+::-webkit-scrollbar-thumb {
+  background-color: var(--fusion-raised-2);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #3a3a3a;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Xx.WorldBendBakeExporter.Winding.Editor.Tests",
+  "rootNamespace": "XxTools.WorldBendBakeExporter.Tests",
+  "references": ["Xx.WorldBendBakeExporter.Winding.Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "includePlatforms": ["Editor"]
+}

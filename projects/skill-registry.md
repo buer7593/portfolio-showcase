@@ -6,8 +6,10 @@
 
 ## 源码与资料
 
-本页关联按原仓目录整理的独立脱敏展示仓。
+脱敏项目文件按原仓目录收录在总目录中。
 
-[浏览脱敏规则或配置](https://github.com/buer7593/skill-plugin-registry-showcase)
+[浏览脱敏规则或配置](../source/skill-registry/)
+
+[独立展示仓](https://github.com/buer7593/skill-plugin-registry-showcase)
 
 [返回项目目录](../README.md)

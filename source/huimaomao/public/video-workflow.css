@@ -1,0 +1,928 @@
+/* Hallmark · macrostructure: production rail + stage board · tone: dark candy · anchor: coral */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 */
+#videoWorkflowView {
+  --vw-ink: #201e1b;
+  --vw-paper: #f7f3e9;
+  --vw-card: rgba(255, 253, 247, 0.92);
+  --vw-line: rgba(56, 50, 42, 0.16);
+  --vw-red: #d65e4b;
+  --vw-green: #296078;
+  --vw-amber: #bb7b2f;
+  --vw-blue: #5e5e5e;
+  color: var(--vw-ink);
+  background:
+    linear-gradient(rgba(45, 40, 32, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 40, 32, 0.035) 1px, transparent 1px),
+    var(--vw-paper);
+  background-size: 24px 24px;
+}
+
+.video-workflow-page {
+  min-height: calc(100vh - 70px);
+  padding: 30px;
+}
+
+.video-workflow-hero,
+.video-workflow-project-bar,
+.video-workflow-control > section,
+.video-workflow-board {
+  border: 1px solid var(--vw-line);
+  background: var(--vw-card);
+  box-shadow: 0 14px 40px rgba(48, 41, 31, 0.08);
+}
+
+.video-workflow-hero {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 30px 34px;
+  overflow: hidden;
+  border-radius: 24px 24px 8px 8px;
+}
+
+.video-workflow-kicker,
+.video-workflow-control header > span,
+.video-workflow-asset-dialog header span {
+  color: var(--vw-red);
+  font: 700 11px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.16em;
+}
+
+.video-workflow-hero h1 {
+  max-width: 760px;
+  margin: 8px 0 10px;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.video-workflow-hero p {
+  max-width: 760px;
+  margin: 0;
+  color: rgba(32, 30, 27, 0.68);
+  line-height: 1.7;
+}
+
+.video-workflow-service-box {
+  display: grid;
+  align-content: center;
+  min-width: 170px;
+  gap: 12px;
+}
+
+.video-workflow-service {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.video-workflow-service::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.video-workflow-service.online { color: var(--vw-green); }
+.video-workflow-service.offline { color: var(--vw-red); }
+
+.video-workflow-page button,
+.video-workflow-page input,
+.video-workflow-page select,
+.video-workflow-page textarea,
+.video-workflow-asset-dialog button {
+  font: inherit;
+}
+
+.video-workflow-page button,
+.video-workflow-asset-dialog button {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid var(--vw-line);
+  border-radius: 9px;
+  color: var(--vw-ink);
+  background: #fffdf8;
+  cursor: pointer;
+}
+
+.video-workflow-page button:hover:not(:disabled),
+.video-workflow-asset-dialog button:hover:not(:disabled) {
+  border-color: rgba(94, 94, 94, 0.5);
+  transform: translateY(-1px);
+}
+
+.video-workflow-page button:disabled,
+.video-workflow-asset-dialog button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.video-workflow-page button.primary,
+.video-workflow-asset-dialog button.primary {
+  color: white;
+  border-color: var(--vw-blue);
+  background: var(--vw-blue);
+}
+
+.video-workflow-page button.danger {
+  color: #a13c30;
+  border-color: rgba(214, 94, 75, 0.35);
+  background: rgba(214, 94, 75, 0.08);
+}
+
+.video-workflow-project-bar {
+  display: grid;
+  grid-template-columns: minmax(240px, 360px) auto minmax(240px, 1fr);
+  align-items: end;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 8px;
+}
+
+.video-workflow-project-bar > strong {
+  align-self: center;
+  color: rgba(32, 30, 27, 0.72);
+  font-size: 13px;
+  text-align: right;
+}
+
+.video-workflow-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.video-workflow-control {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.video-workflow-control > section {
+  display: grid;
+  gap: 11px;
+  padding: 18px;
+  border-radius: 8px;
+}
+
+.video-workflow-control header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--vw-line);
+}
+
+.video-workflow-control h2,
+.video-workflow-asset-dialog h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.video-workflow-page label,
+.video-workflow-control label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.video-workflow-page label > span,
+.video-workflow-control label > span {
+  color: rgba(32, 30, 27, 0.68);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.video-workflow-page input,
+.video-workflow-page select,
+.video-workflow-page textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--vw-line);
+  border-radius: 8px;
+  padding: 10px 11px;
+  color: var(--vw-ink);
+  background: rgba(255, 255, 255, 0.78);
+  outline: none;
+}
+
+.video-workflow-page input:focus,
+.video-workflow-page select:focus,
+.video-workflow-page textarea:focus {
+  border-color: var(--vw-blue);
+  box-shadow: 0 0 0 3px rgba(94, 94, 94, 0.1);
+}
+
+.video-workflow-page textarea {
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  line-height: 1.5;
+}
+
+.video-workflow-inline,
+.video-workflow-inline-actions,
+.video-workflow-import {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.video-workflow-import {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--vw-line);
+}
+
+.video-workflow-board {
+  min-height: 680px;
+  padding: 20px;
+  border-radius: 8px 8px 24px 8px;
+}
+
+.video-workflow-status {
+  margin: 0 0 16px;
+  padding: 11px 13px;
+  border-left: 4px solid var(--vw-green);
+  color: #244b5c;
+  background: rgba(41, 96, 120, 0.08);
+  font-size: 13px;
+}
+
+.video-workflow-status.error {
+  border-color: var(--vw-red);
+  color: #943d32;
+  background: rgba(214, 94, 75, 0.08);
+}
+
+.video-workflow-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.video-workflow-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 9px;
+  min-height: 68px;
+  padding: 13px;
+  border: 1px solid var(--vw-line);
+  border-top: 4px solid #a9a39a;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.66);
+  cursor: pointer;
+}
+
+.video-workflow-stage:focus-visible {
+  outline: 3px solid rgba(104, 104, 104, 0.28);
+  outline-offset: 2px;
+}
+
+.video-workflow-stage > span {
+  color: rgba(32, 30, 27, 0.38);
+  font: 800 15px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.video-workflow-stage strong,
+.video-workflow-stage small {
+  display: block;
+}
+
+.video-workflow-stage small {
+  margin-top: 5px;
+  color: rgba(32, 30, 27, 0.55);
+}
+
+.video-workflow-stage p {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  color: #943d32;
+  font-size: 12px;
+}
+
+.video-workflow-stage.state-approved,
+.video-workflow-stage.state-completed { border-top-color: var(--vw-green); }
+.video-workflow-stage.state-in_progress,
+.video-workflow-stage.state-ready { border-top-color: var(--vw-blue); }
+.video-workflow-stage.state-awaiting_human,
+.video-workflow-stage.state-awaiting_approval { border-top-color: var(--vw-amber); }
+.video-workflow-stage.state-rejected,
+.video-workflow-stage.state-failed,
+.video-workflow-stage.state-invalidated,
+.video-workflow-stage.state-blocked { border-top-color: var(--vw-red); }
+
+.video-workflow-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  color: rgba(32, 30, 27, 0.68);
+}
+
+.video-workflow-detail > section {
+  min-width: 0;
+  border: 1px solid var(--vw-line);
+  border-radius: 7px;
+  padding: 13px;
+  background: rgba(255, 255, 255, 0.54);
+}
+
+.video-workflow-detail h3 {
+  margin: 0 0 8px;
+  color: var(--vw-ink);
+  font-size: 13px;
+}
+
+.video-workflow-detail pre {
+  max-height: 220px;
+  margin: 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+
+.video-workflow-report-link {
+  align-self: start;
+  color: var(--vw-blue);
+  font-weight: 700;
+}
+
+.video-workflow-asset-dialog {
+  width: min(880px, calc(100vw - 36px));
+  max-height: 82vh;
+  box-sizing: border-box;
+  border: 1px solid var(--vw-line);
+  border-radius: 14px;
+  padding: 22px;
+  color: var(--vw-ink);
+  background: var(--vw-paper);
+}
+
+.video-workflow-asset-dialog::backdrop {
+  background: rgba(25, 23, 20, 0.58);
+  backdrop-filter: blur(3px);
+}
+
+.video-workflow-asset-dialog > p {
+  color: rgba(32, 30, 27, 0.64);
+}
+
+.video-workflow-asset-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-height: 54vh;
+  overflow: auto;
+}
+
+.video-workflow-asset-option {
+  display: grid;
+  grid-template-columns: auto 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--vw-line);
+  border-radius: 8px;
+  background: white;
+}
+
+.video-workflow-asset-option img {
+  width: 58px;
+  height: 58px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #eee8dc;
+}
+
+.video-workflow-asset-option strong,
+.video-workflow-asset-option small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.video-workflow-asset-option small {
+  margin-top: 5px;
+  color: rgba(32, 30, 27, 0.56);
+}
+
+.video-workflow-asset-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.sidebar-nav .nav-item[data-view="videoWorkflowView"]::before {
+  background-color: rgba(214, 94, 75, 0.85);
+  background-image: url("/ui-icons/story.svg");
+}
+
+@media (max-width: 1100px) {
+  .video-workflow-layout { grid-template-columns: 1fr; }
+  .video-workflow-control { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .video-workflow-board { min-height: 0; }
+}
+
+@media (max-width: 760px) {
+  .video-workflow-page { padding: 14px; }
+  .video-workflow-hero { flex-direction: column; padding: 24px; }
+  .video-workflow-service-box { min-width: 0; }
+  .video-workflow-project-bar { grid-template-columns: 1fr auto; }
+  .video-workflow-project-bar > strong { grid-column: 1 / -1; text-align: left; }
+  .video-workflow-control { grid-template-columns: 1fr; }
+  .video-workflow-stages,
+  .video-workflow-detail { grid-template-columns: 1fr; }
+  .video-workflow-asset-list { grid-template-columns: 1fr; }
+}
+
+/* V41 unified workspace: readable single-page production console in the main dark language. */
+#videoWorkflowView {
+  --vw-ink: var(--soft-text);
+  --vw-paper: var(--soft-bg);
+  --vw-card: color-mix(in srgb, var(--soft-panel) 96%, transparent);
+  --vw-line: var(--soft-line);
+  --vw-red: var(--soft-coral);
+  --vw-green: var(--soft-mint);
+  --vw-amber: var(--soft-gold);
+  --vw-blue: var(--soft-blue);
+  min-width: 0;
+  overflow-x: clip;
+  color: var(--soft-text);
+  background:
+    radial-gradient(circle at 100% 0, color-mix(in srgb, var(--soft-pink) 6%, transparent), transparent 28rem),
+    var(--soft-bg);
+  background-size: auto;
+}
+
+.video-workflow-page {
+  width: min(1780px, 100%);
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(16px, 2vw, 32px);
+  overflow-x: clip;
+}
+
+.video-workflow-hero,
+.video-workflow-project-bar,
+.video-workflow-control > section,
+.video-workflow-board {
+  border-color: var(--soft-line);
+  background: var(--vw-card);
+  box-shadow: var(--soft-shadow);
+}
+
+.video-workflow-hero {
+  align-items: center;
+  padding: clamp(24px, 3vw, 42px);
+  border-radius: 26px;
+}
+
+.video-workflow-kicker,
+.video-workflow-control header > span,
+.video-workflow-asset-dialog header span {
+  color: var(--soft-coral);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+}
+
+.video-workflow-hero h1 {
+  min-width: 0;
+  max-width: 820px;
+  margin-block: 10px 8px;
+  color: var(--soft-text);
+  font-size: clamp(30px, 3.2vw, 46px);
+  line-height: 1.14;
+  overflow-wrap: anywhere;
+}
+
+.video-workflow-hero p,
+.video-workflow-asset-dialog > p {
+  color: var(--soft-muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.video-workflow-service-box {
+  min-width: min(220px, 100%);
+}
+
+.video-workflow-service {
+  color: var(--soft-muted);
+  font-size: 14px;
+}
+
+.video-workflow-service.online {
+  color: var(--soft-mint);
+}
+
+.video-workflow-service.offline {
+  color: var(--soft-coral);
+}
+
+.video-workflow-page button,
+.video-workflow-asset-dialog button {
+  min-height: 44px;
+  padding: 9px 16px;
+  border-color: var(--soft-line-strong);
+  border-radius: 999px;
+  background: var(--soft-panel-2);
+  color: var(--soft-text);
+  font-size: 16px;
+  white-space: nowrap;
+  transition: transform 160ms ease-out, border-color 160ms ease-out, background-color 160ms ease-out;
+}
+
+.video-workflow-page button:hover:not(:disabled),
+.video-workflow-asset-dialog button:hover:not(:disabled) {
+  border-color: var(--soft-blue);
+}
+
+.video-workflow-page button:active:not(:disabled),
+.video-workflow-asset-dialog button:active:not(:disabled) {
+  transform: translateY(0);
+  background: color-mix(in srgb, var(--soft-blue) 10%, var(--soft-panel-2));
+}
+
+.video-workflow-page button.primary,
+.video-workflow-asset-dialog button.primary {
+  border-color: var(--soft-mint);
+  background: var(--soft-mint);
+  color: #242424;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--soft-mint) 18%, transparent);
+}
+
+.video-workflow-page button.danger {
+  border-color: color-mix(in srgb, var(--soft-coral) 42%, var(--soft-line));
+  background: color-mix(in srgb, var(--soft-coral) 9%, var(--soft-panel-2));
+  color: var(--soft-coral);
+}
+
+.video-workflow-page button:focus-visible,
+.video-workflow-asset-dialog button:focus-visible,
+.video-workflow-stage:focus-visible,
+.video-workflow-asset-option:focus-within {
+  outline: 3px solid color-mix(in srgb, var(--soft-blue) 62%, white);
+  outline-offset: 2px;
+}
+
+.video-workflow-project-bar {
+  grid-template-columns: minmax(260px, 420px) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: 18px;
+}
+
+.video-workflow-project-bar > strong {
+  color: var(--soft-muted);
+  font-size: 14px;
+}
+
+.video-workflow-layout {
+  grid-template-columns: minmax(380px, 440px) minmax(0, 1fr);
+  gap: 18px;
+  min-width: 0;
+  margin-top: 18px;
+}
+
+.video-workflow-control {
+  min-width: 0;
+  gap: 14px;
+}
+
+.video-workflow-control > section {
+  min-width: 0;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.video-workflow-control header {
+  align-items: baseline;
+  border-color: var(--soft-line);
+}
+
+.video-workflow-control h2,
+.video-workflow-asset-dialog h2 {
+  color: var(--soft-text);
+  font-size: 20px;
+}
+
+.video-workflow-page label,
+.video-workflow-control label {
+  min-width: 0;
+}
+
+.video-workflow-page label > span,
+.video-workflow-control label > span {
+  color: var(--soft-muted);
+  font-size: 14px;
+}
+
+.video-workflow-page input,
+.video-workflow-page select,
+.video-workflow-page textarea {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-color: var(--soft-line-strong);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--soft-bg) 64%, var(--soft-panel-2));
+  color: var(--soft-text);
+  font-size: 16px;
+}
+
+.video-workflow-page input::placeholder,
+.video-workflow-page textarea::placeholder {
+  color: var(--soft-quiet);
+}
+
+.video-workflow-page input:focus,
+.video-workflow-page select:focus,
+.video-workflow-page textarea:focus {
+  border-color: var(--soft-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--soft-blue) 18%, transparent);
+}
+
+.video-workflow-page textarea {
+  font-family: inherit;
+  line-height: 1.55;
+}
+
+.video-workflow-inline,
+.video-workflow-inline-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  gap: 10px;
+}
+
+.video-workflow-import {
+  grid-template-columns: minmax(0, 1fr);
+  border-color: var(--soft-line);
+}
+
+.video-workflow-import > * {
+  min-width: 0;
+  width: 100%;
+}
+
+.video-workflow-board {
+  min-width: 0;
+  min-height: 680px;
+  padding: clamp(18px, 2vw, 26px);
+  border-radius: 20px;
+}
+
+.video-workflow-status {
+  margin-bottom: 18px;
+  border-color: var(--soft-mint);
+  border-radius: 6px 14px 14px 6px;
+  background: color-mix(in srgb, var(--soft-mint) 8%, var(--soft-panel-2));
+  color: var(--soft-mint);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.video-workflow-status.error {
+  border-color: var(--soft-coral);
+  background: color-mix(in srgb, var(--soft-coral) 8%, var(--soft-panel-2));
+  color: var(--soft-coral);
+}
+
+.video-workflow-stages {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.video-workflow-stage {
+  grid-template-columns: 40px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 88px;
+  padding: 14px;
+  border-color: var(--soft-line);
+  border-top-width: 4px;
+  border-radius: 15px;
+  background: var(--soft-panel-2);
+  color: var(--soft-text);
+}
+
+.video-workflow-stage > span {
+  color: var(--soft-quiet);
+}
+
+.video-workflow-stage strong {
+  color: var(--soft-text);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.video-workflow-stage small,
+.video-workflow-stage p {
+  color: var(--soft-muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.video-workflow-stage p {
+  color: var(--soft-coral);
+}
+
+.video-workflow-detail {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  color: var(--soft-muted);
+}
+
+.video-workflow-detail > section {
+  min-width: 0;
+  padding: 16px;
+  border-color: var(--soft-line);
+  border-radius: 15px;
+  background: var(--soft-panel-2);
+}
+
+.video-workflow-detail h3 {
+  color: var(--soft-text);
+  font-size: 16px;
+}
+
+.video-workflow-detail pre {
+  max-width: 100%;
+  color: var(--soft-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.video-workflow-report-link {
+  color: var(--soft-blue);
+  font-size: 16px;
+}
+
+.video-workflow-asset-dialog {
+  width: min(920px, calc(100vw - 28px));
+  max-height: 86vh;
+  padding: clamp(18px, 2.5vw, 28px);
+  overflow: auto;
+  border-color: var(--soft-line-strong);
+  border-radius: 22px;
+  background: var(--soft-panel);
+  color: var(--soft-text);
+}
+
+.video-workflow-asset-dialog::backdrop {
+  background: rgba(10, 10, 10, 0.78);
+}
+
+.video-workflow-asset-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.video-workflow-asset-option {
+  grid-template-columns: auto 64px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border-color: var(--soft-line);
+  border-radius: 14px;
+  background: var(--soft-panel-2);
+  color: var(--soft-text);
+}
+
+.video-workflow-asset-option img,
+.video-workflow-asset-placeholder {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  background: var(--soft-bg);
+}
+
+.video-workflow-asset-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--soft-muted);
+  font-size: 22px;
+}
+
+.video-workflow-asset-option strong {
+  font-size: 16px;
+}
+
+.video-workflow-asset-option small {
+  color: var(--soft-muted);
+  font-size: 14px;
+}
+
+.video-workflow-asset-dialog footer {
+  flex-wrap: wrap;
+}
+
+.sidebar-nav .nav-item[data-view="videoWorkflowView"]::before {
+  background-color: rgba(223, 178, 199, 0.82);
+  background-image: url("/ui-icons/video.svg");
+}
+
+@media (max-width: 1180px) {
+  .video-workflow-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .video-workflow-control {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .video-workflow-board {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .video-workflow-page {
+    padding: 12px;
+  }
+
+  .video-workflow-hero {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .video-workflow-service-box {
+    width: 100%;
+  }
+
+  .video-workflow-project-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    border-radius: 16px;
+  }
+
+  .video-workflow-project-bar > strong {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .video-workflow-control {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .video-workflow-stages,
+  .video-workflow-detail,
+  .video-workflow-asset-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .video-workflow-project-bar {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+  }
+
+  .video-workflow-project-bar > * {
+    width: 100%;
+  }
+
+  .video-workflow-control > section,
+  .video-workflow-board {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .video-workflow-inline,
+  .video-workflow-inline-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .video-workflow-page button,
+  .video-workflow-asset-dialog button {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .video-workflow-asset-option {
+    grid-template-columns: auto 56px minmax(0, 1fr);
+  }
+
+  .video-workflow-asset-option img {
+    width: 56px;
+    height: 56px;
+  }
+}

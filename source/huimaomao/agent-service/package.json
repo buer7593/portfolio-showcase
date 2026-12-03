@@ -1,0 +1,22 @@
+{
+  "name": "grsai-agent-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "eval:prepare": "node eval/generate-cases.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "better-sqlite3": "12.11.1",
+    "web-push": "3.6.7"
+  },
+  "overrides": {
+    "fast-uri": "3.1.8"
+  }
+}

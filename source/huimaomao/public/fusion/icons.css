@@ -1,0 +1,89 @@
+/* Shared 24px line icons. Decorative masks inherit currentColor; accessible names stay on controls. */
+:root {
+  --fusion-icon-search: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2210.5%22%20r%3D%227%22%2F%3E%3Cpath%20d%3D%22m16%2016%205%205%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-home: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2010%209-7%209%207v10H15v-7H9v7H3z%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-script: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%208h6M9%2012h6M9%2016h4%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-folder: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207V5h6l2%202h10v13H3z%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%223%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%221.5%22%2F%3E%3Cpath%20d%3D%22m3%2016%205-5%204%204%203-3%206%206%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-person: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M4%2021v-2a8%208%200%200%201%2016%200v2%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-assets: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%203h12a2%202%200%200%201%202%202v12%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-checklist: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%2216%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22m7%208%201%201%202-2m-3%207%201%201%202-2M13%208h4M13%2014h4%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-cube: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%202%209%205v10l-9%205-9-5V7zm0%2010%209-5M3%207l9%205v10%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-mesh: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%225%22%20cy%3D%226%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%226%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2219%22%20r%3D%223%22%2F%3E%3Cpath%20d%3D%22M8%206h8M6.5%209l4%207M17.5%209l-4%207%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-upload: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2016V3m-5%205%205-5%205%205M4%2015v5h16v-5%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-plus: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205v14M5%2012h14%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-trash: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h18M9%206V3h6v3M5%206l1%2015h12l1-15M10%2010v7M14%2010v7%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-grid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-large: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%2015h18%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-list: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%205h12M9%2012h12M9%2019h12M3%205h1M3%2012h1M3%2019h1%22%2F%3E%3C%2Fsvg%3E");
+  --fusion-icon-layers: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%2010%205-10%205L2%208zm-9%209%209%205%209-5M3%2016l9%205%209-5%22%2F%3E%3C%2Fsvg%3E");
+}
+/* Sidebar keeps the original illustrated icons; shared line icons apply to content controls only. */
+
+/* Icon containers share a neutral surface. Larger card glyphs keep their existing hit area. */
+.app-layout .content-shell :is(.asset-library-upload-entry-icon, .studio-tool-icon) {
+  display: grid; place-items: center;
+  border: 1px solid var(--fusion-border-strong);
+  border-radius: 12px; background: rgba(255,255,255,.035);
+  color: var(--fusion-text-muted); box-shadow: none;
+}
+.app-layout .content-shell .studio-tool-icon svg { color: inherit; stroke-width: 1.7; }
+#homeView .home-direct-entries .studio-tool-icon svg { display: none; }
+#homeView .home-direct-entries .studio-tool-icon::after {
+  content: ""; display: block; position: static; width: 24px; height: 24px;
+  background: currentColor; mask: var(--fusion-tool-icon) center / contain no-repeat;
+}
+#homeView .tool-previs { --fusion-tool-icon: var(--fusion-icon-cube); }
+#homeView .tool-script { --fusion-tool-icon: var(--fusion-icon-script); }
+#homeView .tool-character { --fusion-tool-icon: var(--fusion-icon-person); }
+#homeView .tool-storyboard { --fusion-tool-icon: var(--fusion-icon-layers); }
+.app-layout .content-shell .asset-library-upload-entry-icon svg { display: none; }
+.asset-library-upload-entry-icon::after {
+  content: ""; display: block; width: 24px; height: 24px;
+  background: currentColor; mask: var(--fusion-icon-upload) center / contain no-repeat;
+}
+#homeView button[aria-label="上传参考素材"] svg { display: none; }
+#homeView button[aria-label="上传参考素材"]::before,
+#characterSourceImageButton::before,
+#assetLibraryNewProjectButton::before,
+#assetLibraryView .asset-library-view-controls button::before {
+  content: ""; display: inline-block; flex: 0 0 18px; width: 18px; height: 18px;
+  background: currentColor; mask: var(--fusion-action-icon, var(--fusion-icon-upload)) center / contain no-repeat;
+}
+#characterSourceImageButton, #assetLibraryNewProjectButton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+#assetLibraryNewProjectButton { --fusion-action-icon: var(--fusion-icon-plus); }
+#assetLibraryView .asset-library-view-controls button { display: grid; place-items: center; font-size: 0; }
+#assetLibraryView .asset-library-view-controls button[aria-label="中图标"] { --fusion-action-icon: var(--fusion-icon-grid); }
+#assetLibraryView .asset-library-view-controls button[aria-label="大图标"] { --fusion-action-icon: var(--fusion-icon-large); }
+#assetLibraryView .asset-library-view-controls button[aria-label="详细列表"] { --fusion-action-icon: var(--fusion-icon-list); }
+#assetLibraryView #assetLibraryTrashButton::before,
+#assetLibraryView .asset-library-delete-button::before {
+  content: ""; width: 18px; height: 18px; background: currentColor;
+  clip-path: none; mask: var(--fusion-icon-trash) center / contain no-repeat;
+}
+/* File type codes are information, so keep the text while sharing neutral badge treatment. */
+#requirementsView .requirements-upload-code {
+  background: var(--fusion-raised); color: var(--fusion-text-muted);
+  border: 1px solid var(--fusion-border-strong); border-radius: 10px;
+}
+#imageStudio #addReference > span {
+  width: 24px; height: 24px; font-size: 0;
+  background: currentColor; mask: var(--fusion-icon-image) center / contain no-repeat;
+}
+#mandramaView .mandrama-entry-search > span {
+  display: block; width: 18px; height: 18px; font-size: 0;
+  background: currentColor; mask: var(--fusion-icon-search) center / contain no-repeat;
+}
+#mandramaView .mandrama-entry-create-icon {
+  font-size: 0; background: var(--fusion-raised); color: var(--fusion-text-muted);
+}
+#mandramaView .mandrama-entry-create-icon::before {
+  content: ""; width: 24px; height: 24px;
+  background: currentColor; mask: var(--fusion-icon-plus) center / contain no-repeat;
+}
+/* Existing canvas/editor line glyphs share stroke weight; node art and diagrams are excluded. */
+.app-layout .content-shell :is(.mw-interface-icon, .project-conversation-icon, .chat-action-icon),
+#scriptWorkbenchView button svg[stroke="currentColor"],
+.app-layout .content-shell .topbar-auth svg {
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}

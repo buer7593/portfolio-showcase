@@ -1,0 +1,68 @@
+{
+  "name": "grsai-image-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "start:cache": "node cache-worker.js",
+    "test": "node --test --test-concurrency=4 \"test/*.test.js\"",
+    "monitor": "node scripts/monitor-site.js",
+    "audit": "node scripts/audit-site-data.js",
+    "backup": "node scripts/backup-site-data.js",
+    "dr:validate": "node scripts/disaster-recovery.js validate",
+    "dr:export-control-plane": "node scripts/export-control-plane.js",
+    "dr:import-evidence": "node scripts/import-disaster-recovery-evidence.js",
+    "taskctl:server": "node scripts/admin-taskctl.js",
+    "taskctl:submit": "node scripts/codex-task-submit.js",
+    "taskctl:build-client": "node scripts/build-taskctl-portable-client.js",
+    "taskctl:build-rules": "node scripts/build-managed-rules-release.js",
+    "taskctl:embed-rules": "node scripts/embed-managed-rules-release.js",
+    "release:collaborator": "node scripts/collaborator-release.js",
+    "release:manifest": "node scripts/create-release-manifest.js",
+    "release:qualify": "node scripts/qualify-release-candidate.js",
+    "release:qualify-runner": "node scripts/qualify-release-runner.js",
+    "release:executor": "node scripts/release-executor.js",
+    "release:build-runner": "node scripts/build-release-runner.js",
+    "release:build-registry": "node scripts/build-production-registry.js",
+    "release:migrate-preflight": "node migrations/20260804-release-preflight-evidence.js",
+    "release:agent-candidate": "node scripts/create-agent-candidate.js",
+    "release:verify-agent-candidate": "node scripts/verify-agent-candidate.js",
+    "xingzai:manifest": "node scripts/create-xingzai-v078-manifest.mjs",
+    "xingzai:verify": "node scripts/verify-xingzai-v078-parity.mjs",
+    "xingzai:test:contract": "node --test test/xingzai-runtime-contract.test.js",
+    "xingzai:test:frontend": "npm --prefix xingzai-runtime/frontend test",
+    "xingzai:build:frontend": "npm --prefix xingzai-runtime/frontend run build",
+    "migrate:mandrama": "node scripts/migrate-mandrama.js",
+    "repair": "node scripts/repair-site-data.js",
+    "build:mandrama-canvas": "esbuild src/mandrama-canvas/workbench.jsx --bundle --format=esm --platform=browser --target=es2022 --outfile=public/mandrama-canvas/workbench.js --jsx=automatic --minify",
+    "build:creative-canvas": "esbuild src/creative-canvas/workbench.jsx --bundle --format=esm --platform=browser --target=es2022 --outfile=public/creative-canvas/workbench.js --jsx=automatic --minify",
+    "build:free-canvas": "esbuild node_modules/konva/lib/index.js --bundle --format=esm --platform=browser --target=es2022 --legal-comments=eof --minify --outfile=public/vendor/konva.js",
+    "preview:creative": "node scripts/creative-preview.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "better-sqlite3": "12.11.1",
+    "busboy": "1.6.0",
+    "cos-nodejs-sdk-v5": "3.0.0",
+    "fflate": "0.8.3",
+    "three": "0.180.0",
+    "undici": "8.10.2"
+  },
+  "overrides": {
+    "fast-uri": "3.1.8",
+    "qs": "6.16.0"
+  },
+  "devDependencies": {
+    "@xyflow/react": "12.8.6",
+    "esbuild": "0.25.9",
+    "konva": "10.0.12",
+    "playwright-core": "^1.62.1",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  }
+}

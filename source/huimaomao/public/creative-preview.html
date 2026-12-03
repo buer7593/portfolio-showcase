@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <title>绘猫猫 · 统一创作与自由画布预览</title>
+  <link rel="icon" href="/favicon.svg" />
+  <style>html,body{margin:0;background:#0f0f0f;color:#f5f5f5;font-family:Inter,"Microsoft YaHei",system-ui,sans-serif}#homeView{min-height:100vh}.preview-notice{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:120;font-size:11px;color:#999;pointer-events:none;white-space:nowrap}</style>
+</head>
+<body>
+  <main id="homeView" class="active"></main>
+  <script type="module">
+    import { mountCreativeWorkspace } from "/creative-workspace.js";
+    mountCreativeWorkspace(document.getElementById("homeView"), {
+      uploadFiles: async (files) => {
+        const assets = [];
+        for (const file of files) {
+          const data = await new Promise((resolve,reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(file); });
+          const response = await fetch("/api/preview/upload", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:file.name,data})});
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error);
+          assets.push(result.asset);
+        }
+        return assets;
+      },
+      onNavigate: (view) => { window.alert("此预览仅包含统一创作入口和自由画布。原有工具在正式应用中继续可用。"); },
+    });
+  </script>
+</body>
+</html>

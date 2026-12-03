@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c1b31" />
+    <script>try { if (new URLSearchParams(location.search).get('view') === 'scriptWorkbenchView') document.documentElement.classList.add('script-view-pending'); } catch {}</script>
+    <style>.script-view-pending #homeView{display:none!important}
+      .api-connection-status:not([hidden]){position:fixed;z-index:10000;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;width:min(640px,calc(100% - 32px));padding:14px 18px;background:var(--surface,#222222);color:var(--text,#eaeaea);border:1px solid #787878;border-radius:12px;box-shadow:0 8px 32px #0005}
+.api-connection-status button{flex-shrink:0;padding:8px 14px;border:1px solid #58b0d74d;border-radius:8px;background:#58b0d71a;color:#76bfe0;font:inherit;cursor:pointer;transition:background .15s,border-color .15s}
+.api-connection-status button:hover{background:#58b0d72e;border-color:#58b0d78c}
+.api-connection-status button:focus-visible{outline:2px solid #76bfe0;outline-offset:3px}
+.api-connection-status button:disabled{opacity:.55;cursor:wait}
+@media(max-width:600px){.api-connection-status:not([hidden]){flex-wrap:wrap}}
+    </style>
+    <link rel="stylesheet" href="/script-workbench/workbench.css?v=20261029-script-mobile-v1" />
+    <title>绘猫猫 - 量子系统Beta</title>
+    <link rel="manifest" href="/manifest.webmanifest?v=20260731-hm-agent-v1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/view-bootstrap.js?v=20261130-home-draft-review-v1"></script>
+    <link rel="stylesheet" href="/styles.css?v=20261126-seedream55-tools-card" />
+    <link rel="stylesheet" href="/soft-workspace-theme.css?v=20260728-character-layout-compact-v1" />
+    <link rel="stylesheet" href="/image-studio-flat-theme.css?v=20260811-image-gallery-mask-consolidated-v1" />
+    <link id="requirementsStyles" data-href="/requirements.css?v=20260728-character-layout-compact-v1" rel="stylesheet" />
+    <link id="assetLibraryStyles" data-href="/asset-library.css?v=20261029-asset-versions-v1" rel="stylesheet" />
+    <link id="assetLibraryPickerStyles" data-href="/asset-library-picker.css?v=20260728-character-layout-compact-v1" rel="stylesheet" />
+    <link rel="stylesheet" href="/image-viewer-v3.css?v=20260811-image-gallery-mask-consolidated-v1" />
+    <link rel="stylesheet" href="/video-workflow.css?v=20260728-character-layout-compact-v1" />
+    <link rel="stylesheet" href="/video-generation.css?v=20260728-character-layout-compact-v1" />
+    <link rel="stylesheet" href="/mandrama.css?v=20261105-compliance-publication-v1" />
+    <link rel="stylesheet" href="/unified-workbench.css?v=20260728-character-layout-compact-v1" />
+    <link id="agentWorkspaceStyles" rel="stylesheet" href="/agent-workspace.css?v=20261202-jimeng-visual-v3" />
+    <link rel="stylesheet" href="/creative-workspace.css?v=20261130-home-draft-review-v1" />
+    <!-- 融合设计系统（2026-10-13）：仅视觉皮肤，不含布局与逻辑改动。
+         必须位于 agent-workspace.css / creative-workspace.css 之后才能覆盖其令牌。 -->
+    <link rel="stylesheet" href="/fusion/theme.css?v=20261014-fusion-updream-r5" />
+    <link rel="stylesheet" href="/fusion/nav-skin.css?v=20261014-sidebar-restore-r6" />
+    <link rel="stylesheet" href="/fusion/components.css?v=20261014-fusion-updream-r5" />
+    <link rel="stylesheet" href="/fusion/icons.css?v=20261014-sidebar-restore-r6" />
+    <link rel="stylesheet" href="/main-site-features.css?v=20261109-local-features">
+      <style>
+      .sidebar-nav .nav-item[data-view="freeCanvasView"] {
+        --hm-nav-icon: url("/ui-icons/ai-image.svg");
+        --hm-nav-icon-tile: #91c4eb;
+      }
+      #inspirationArchiveLink[hidden], .asset-library-canvas-actions:not(:has(button:not([hidden]))) { display: none; }
+      .asset-library-canvas-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+      .asset-library-canvas-actions > button { flex: 0 0 auto; }
+      .free-canvas-archive-link { color: var(--hm-text-muted); white-space: nowrap; font-size: 13px; }
+      .free-canvas-hub {
+        --canvas-rule: #ffffff12; --canvas-soft: #aab7c1; --canvas-ink: #eef6fa;
+        position: relative; max-width: 1280px; margin: 0 auto; color: var(--canvas-ink);
+        padding: clamp(54px, 7vw, 92px) clamp(16px, 4vw, 54px) 48px;
+      }
+      .free-canvas-hub [hidden] { display: none !important; }
+      .free-canvas-hub-head {
+        position: relative; isolation: isolate; margin-bottom: clamp(28px, 4vw, 52px);
+      }
+      .free-canvas-hub-head::before {
+        content: ""; position: absolute; z-index: -1; inset: -100px -2% -26px; pointer-events: none;
+        background: radial-gradient(ellipse at 38% 35%, #15747b5c, transparent 53%),
+          radial-gradient(ellipse at 67% 37%, #315ba461, transparent 58%);
+      }
+      .free-canvas-hub-actions { position: absolute; right: 0; top: 0; }
+      .free-canvas-hub-actions :is(a, button) {
+        color: var(--canvas-soft); font-size: 12px; background: #181d24bf;
+        border: 1px solid var(--canvas-rule); border-radius: 999px; padding: 6px 12px; text-decoration: none;
+      }
+      .free-canvas-hub-hero { display: grid; justify-items: center; gap: 16px; padding-top: 34px; }
+      .free-canvas-hub-hero h1 {
+        margin: 0 0 9px; text-align: center; letter-spacing: -.045em; color: #f3fcff;
+        font-size: clamp(30px, 5.2vw, 66px); line-height: 1.12; font-weight: 720;
+      }
+      .free-canvas-hub button { cursor: pointer; }
+      .free-canvas-hub button:disabled { cursor: wait; opacity: .6; }
+      .free-canvas-hub-primary {
+        position: relative; isolation: isolate; display: grid; place-content: center; justify-items: center; gap: 6px;
+        width: min(100%, 780px); min-height: clamp(122px, 14vw, 182px); overflow: hidden; color: var(--canvas-ink);
+        border: 1px solid #b5ebff27; border-radius: 23px; font-size: 17px; font-weight: 650;
+        background: radial-gradient(ellipse at center, #365a6966, transparent 66%), linear-gradient(112deg,#18242d,#192936,#171f2b);
+        box-shadow: inset 0 1px #ffffff0c, 0 14px 40px #070b1133;
+      }
+      .free-canvas-hub-primary::after {
+        content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 230ms ease;
+        background: radial-gradient(ellipse at center, #7ccee338, transparent 70%);
+      }
+      .free-canvas-hub-primary:hover:not(:disabled)::after { opacity: 1; }
+      .free-canvas-hub-plus { font-size: 40px; font-weight: 300; line-height: 1; transition: transform 260ms cubic-bezier(.34,1.56,.64,1); }
+      .free-canvas-hub-primary:hover:not(:disabled) .free-canvas-hub-plus { transform: scale(1.18); }
+      .free-canvas-hub-composer {
+        width: min(100%, 694px); display: flex; align-items: center; gap: 9px; padding: 6px;
+        background: #151b22ea; border: 1px solid #b5ebff26; border-radius: 999px; box-shadow: 0 10px 28px #080c145c;
+      }
+      .free-canvas-hub-composer input[type="text"] {
+        flex: 1; min-width: 0; padding: 6px 4px; border: 0; background: transparent; color: var(--canvas-ink); font: inherit;
+      }
+      .free-canvas-hub-file { color: var(--canvas-soft); white-space: nowrap; font-size: 11px; }
+      .free-canvas-hub-composer button { flex: none; width: 35px; height: 35px; border: 0; border-radius: 50%; font-size: 19px; }
+      .free-canvas-hub-send { color: #11202a; background: #d3f4ff; }
+      .free-canvas-hub-attach { color: var(--canvas-ink); background: #ffffff12; }
+      .free-canvas-hub-features { margin-bottom: clamp(25px, 4vw, 44px); }
+      .free-canvas-hub h2 { margin: 0; color: var(--canvas-ink); font-size: 17px; font-weight: 650; }
+      .free-canvas-hub-feature-list {
+        display: grid; grid-auto-flow: column; grid-auto-columns: minmax(176px, 1fr); gap: 12px; padding: 12px 2px 7px;
+        overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #4a565f transparent;
+      }
+      .free-canvas-hub-feature {
+        position: relative; isolation: isolate; min-height: 104px; padding: 12px; border: 1px solid #ffffff1e;
+        color: #f4fbff; border-radius: 16px; text-align: left; display: flex; align-items: end;
+        justify-content: space-between; overflow: hidden; background: #1b242f; scroll-snap-align: start;
+        transition: transform 180ms ease, border-color 180ms ease;
+      }
+      .free-canvas-hub-feature:hover:not(:disabled) { transform: translateY(-2px); border-color: #d3f4ff65; }
+      .free-canvas-hub-arrow { line-height: 1; opacity: .72; }
+      .free-canvas-hub-art { position: absolute; z-index: -1; inset: 0; background: linear-gradient(130deg,#1b273a,#34617e); }
+      .free-canvas-hub-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#0d151ce8,transparent 76%); }
+      .free-canvas-hub-art i { position: absolute; display: block; }
+      .free-canvas-hub-art.is-image i:first-child { inset: 10% 8% 0 24%; border-radius: 52% 58% 0 0; background: radial-gradient(ellipse at top,#8cdef1,#285a82 61%, transparent 63%); transform: rotate(-19deg); }
+      .free-canvas-hub-art.is-fusion { background: linear-gradient(130deg,#244743,#51817c); }
+      .free-canvas-hub-art.is-fusion i { width: 52%; height: 61%; right: 15%; top: 12%; border: 1px solid #a4ffec7b; border-radius: 12px; background: #8eead23b; transform: rotate(-23deg); }
+      .free-canvas-hub-art.is-fusion i:nth-child(2) { right: 9%; transform: rotate(16deg); }
+      .free-canvas-hub-art.is-retouch { background: linear-gradient(135deg,#302b41,#695583); }
+      .free-canvas-hub-art.is-retouch i { inset: 13% 20% 28% 30%; border: 1px dashed #ebd5ffac; border-radius: 15px; transform: rotate(-12deg); }
+      .free-canvas-hub-art.is-retouch i:nth-child(2) { inset: 28% 23% 25% 58%; border: 0; border-radius: 50%; background: #d8b7ff68; filter: blur(10px); }
+      .free-canvas-hub-art.is-character { background: linear-gradient(135deg,#49362f,#816957); }
+      .free-canvas-hub-art.is-character i { width: 61px; height: 61px; top: 12%; right: 20%; border-radius: 49% 49% 44% 44%; background: linear-gradient(145deg,#f6cba1,#9e655c); }
+      .free-canvas-hub-art.is-character i:nth-child(2) { width: 91px; height: 48px; top: 60%; right: 12%; border-radius: 60% 60% 10% 10%; }
+      .free-canvas-hub-art.is-storyboard { background: linear-gradient(135deg,#213b44,#456679); }
+      .free-canvas-hub-art.is-storyboard i { width: 33%; height: 36%; top: 19%; right: 32%; border: 1px solid #b5deef90; border-radius: 4px; background: #b4deef40; transform: rotate(-12deg); }
+      .free-canvas-hub-art.is-storyboard i:nth-child(2) { right: 9%; top: 6%; }
+      .free-canvas-hub-art.is-storyboard i:nth-child(3) { right: 17%; top: 48%; }
+      .free-canvas-hub-recent-head, .free-canvas-hub-filters, .free-canvas-hub-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+      .free-canvas-hub-recent-head { justify-content: space-between; margin-bottom: 14px; }
+      .free-canvas-hub-filters :is(select, input) {
+        max-width: 100%; min-height: 32px; padding: 4px 10px; border: 1px solid var(--canvas-rule);
+        border-radius: 999px; background: #181d24; color: var(--canvas-soft); font-size: 12px;
+      }
+      .free-canvas-hub-filters input { width: 148px; }
+      .free-canvas-hub-status { color: var(--canvas-soft); margin: 0 0 12px; }
+      .free-canvas-hub-status:empty, .free-canvas-hub-list:empty { display: none; }
+      .free-canvas-hub-status.is-error { color: var(--hm-coral); }
+      .free-canvas-hub-list {
+        margin: 0; padding: 0; list-style: none; display: grid; gap: 13px;
+        grid-template-columns: repeat(auto-fill, minmax(min(188px, 100%), 1fr));
+      }
+      .free-canvas-hub-list li {
+        position: relative; min-width: 0; display: flex; flex-direction: column;
+        border: 1px solid var(--canvas-rule); border-radius: 15px; background: #171b22; overflow: hidden;
+        transition: border-color 180ms ease, transform 180ms ease;
+      }
+      .free-canvas-hub-list li:hover { border-color: #c1e9fa53; transform: translateY(-2px); }
+      .free-canvas-hub-open { flex: 1; display: flex; flex-direction: column; gap: 6px; padding-bottom: 12px; color: inherit; text-decoration: none; }
+      .free-canvas-hub-cover { width: 100%; aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; }
+      .free-canvas-hub-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .free-canvas-hub-open.is-empty { min-height: 154px; align-items: center; justify-content: center; padding: 13px 8px 18px; }
+      .free-canvas-hub-open.is-empty .free-canvas-hub-cover { width: auto; aspect-ratio: auto; margin-bottom: 4px; }
+      .free-canvas-hub-empty-mark {
+        width: 24px; height: 24px; border-radius: 7px; border: 1px solid #abc9d335;
+        background: radial-gradient(circle,#a4c8d6 1px,transparent 1.6px) center / 7px 7px;
+        background-clip: content-box; padding: 4px; opacity: .85;
+      }
+      .free-canvas-hub-open strong, .free-canvas-hub-meta { padding: 0 12px; }
+      .free-canvas-hub-open strong { overflow-wrap: anywhere; font-size: 13px; }
+      .free-canvas-hub-meta { color: var(--canvas-soft); font-size: 11px; }
+      .free-canvas-hub-assign {
+        align-self: flex-end; margin: 0 7px 6px; white-space: nowrap; border: 0; border-radius: 999px;
+        color: var(--canvas-soft); background: transparent; padding: 3px 7px; font-size: 11px;
+      }
+      .free-canvas-hub-assign:hover { background: #ffffff12; color: var(--canvas-ink); }
+      .free-canvas-tool-dialog {
+        width: min(480px, calc(100vw - 32px)); padding: 22px; border: 1px solid var(--hm-rule);
+        border-radius: 14px; background: var(--hm-surface); color: var(--hm-text);
+      }
+      .free-canvas-tool-dialog::backdrop { background: #0009; }
+      .free-canvas-tool-dialog h2 { margin-top: 0; }
+      .free-canvas-tool-dialog p { color: var(--hm-text-muted); }
+      .free-canvas-tool-dialog label select { margin-left: 8px; }
+      .free-canvas-tool-dialog div { display: flex; flex-wrap: wrap; gap: 8px; }
+      .free-canvas-tool-dialog button, .free-canvas-tool-dialog select {
+        padding: 6px 10px; color: inherit; background: var(--hm-control);
+        border: 1px solid var(--hm-rule); border-radius: 7px;
+      }
+      .free-canvas-hub :is(a, button, input, select):focus-visible { outline: 2px solid var(--hm-focus); outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) {
+        .free-canvas-hub *, .free-canvas-hub *::after { transition: none !important; }
+      }
+    </style>
+</head>
+  <body>
+    <section id="authConnectionStatus" class="api-connection-status" role="status" hidden><span></span><button id="retryAuthSession" type="button">重试连接</button></section>
+    <section id="privacyLock" class="privacy-lock" aria-live="polite" hidden>
+      <div class="privacy-lock-card">
+        <div class="privacy-lock-mark">G</div>
+        <h2>内容已隐藏</h2>
+        <p id="privacyLockHint">页面切到后台时会自动隐藏，切回来自动恢复。</p>
+        <p id="privacyLockStatus" class="privacy-lock-status"></p>
+      </div>
+    </section>
+    <main class="app-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <svg class="brand-icon" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="sidebarLogoStroke" x1="18" y1="12" x2="80" y2="84" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#9be7ff" />
+                <stop offset="0.48" stop-color="#5eead4" />
+                <stop offset="1" stop-color="#7aa7ff" />
+              </linearGradient>
+            </defs>
+            <rect width="96" height="96" rx="26" fill="#17345a" />
+            <path d="M26.8 43.1 29.9 21l16.2 14.5c2.8-.4 5.6-.4 8.4 0L70.7 21l3.1 22.1c4.7 4.8 7.4 10.7 7.4 17.1 0 15.8-13.9 22.5-31 22.5s-31-6.7-31-22.5c0-6.4 2.7-12.3 7.6-17.1Z" fill="none" stroke="url(#sidebarLogoStroke)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M31.2 61.2c11-10.8 28.2-14.2 45.8-8.4" fill="none" stroke="url(#sidebarLogoStroke)" stroke-width="4.3" stroke-linecap="round" opacity=".88" />
+            <circle cx="77.2" cy="53.8" r="5.5" fill="#ffc95a" />
+          </svg>
+          <strong>绘猫猫</strong>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-item active" type="button" data-view="homeView">灵感</button>
+          <button class="nav-item agent-nav-item" type="button" data-view="freeCanvasView">
+            画布
+            <span id="agentActivityBadge" class="agent-nav-badge" hidden>0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="scriptWorkbenchView" data-nav-icon="story">编剧工作台</button>
+
+          <div class="nav-group">
+            <div class="nav-title">图像处理</div>
+            <button class="nav-item" type="button" data-view="imageStudio">AI 生图</button>
+            <button class="nav-item" type="button" data-view="characterDesignView">角色设计</button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-title">资产管理</div>
+            <button class="nav-item" type="button" data-view="assetLibraryView">资产库</button>
+            <button id="assetLibraryTrashNavTrigger" class="nav-item" type="button" data-view="assetLibraryTrashView" hidden aria-hidden="true" tabindex="-1">回收站</button>
+          </div>
+
+          <div class="nav-group admin-only" data-requirement-admin hidden>
+            <div class="nav-title">生产管理</div>
+            <button class="nav-item" type="button" data-view="requirementsView">需求管理工具</button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-title">3D模型</div>
+            <button class="nav-item" type="button" data-view="tripoView">Tripo 3D</button>
+            <button class="nav-item muted" type="button" data-view="threeDSoon" data-nav-icon="meshy">Meshy 3D</button>
+            <button class="nav-item muted" type="button" data-view="threeDSoon" data-nav-icon="hunyuan">混元3D</button>
+          </div>
+
+        </nav>
+        <div class="sidebar-icp">
+          <a class="sidebar-icp-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2026030258号</a>
+          <a class="sidebar-icp-link" href="https://beian.mps.gov.cn/#/query/webSearch?code=51019002009828" target="_blank" rel="noopener noreferrer">
+            <img class="sidebar-icp-icon" src="/beian-police.png" alt="" aria-hidden="true" />
+            <span>川公网安备51019002009828号</span>
+          </a>
+        </div>
+      </aside>
+
+      <div class="content-shell">
+        <section class="topbar">
+          <div>
+            <strong id="viewTitle">灵感</strong>
+            <span id="viewSubtitle">创作入口 / 能力导航</span>
+          </div>
+          <div class="topbar-auth">
+            <a id="inspirationArchiveLink" class="free-canvas-archive-link" href="/inspiration-archive.html" hidden>灵感库</a>
+            <button id="chatNotify" class="chat-buoy" type="button" aria-label="打开飞鸽消息" aria-haspopup="dialog" aria-controls="chatDialog">
+              <span class="chat-buoy-orbit" aria-hidden="true">
+                <span class="chat-buoy-core">
+                  <svg class="chat-message-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M5.5 6.25h13a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H11l-4.75 3v-3H5.5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/><path d="M9 12h.01M12 12h.01M15 12h.01"/></svg>
+                </span>
+              </span>
+              <span id="chatNotifyBadge" class="chat-buoy-badge" aria-label="有新消息" hidden>1</span>
+            </button>
+            <details class="account-menu">
+              <summary class="account-menu-trigger" aria-label="打开账号菜单">
+                <span class="account-avatar account-avatar-trigger" aria-hidden="true">
+                  <svg class="account-avatar-icon" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20c.75-4.05 3-6 6.5-6s5.75 1.95 6.5 6"/></svg>
+                </span>
+                <span class="account-summary-copy">
+                  <strong id="currentUser">账号</strong>
+                  <small>绘猫猫账号</small>
+                </span>
+                <span class="account-chevron" aria-hidden="true">⌄</span>
+              </summary>
+              <section class="account-menu-popover" aria-label="账号菜单">
+                <header class="account-profile-card">
+                  <span class="account-avatar account-avatar-large" aria-hidden="true">绘</span>
+                  <span class="account-profile-copy">
+                    <strong>当前账号</strong>
+                    <small>安全创作空间</small>
+                  </span>
+                  <span class="account-status">已登录</span>
+                </header>
+                <div class="account-fact-list">
+                  <span><small>当前身份</small><strong>绘猫猫用户</strong></span>
+                  <span><small>工作区</small><strong>量子系统 Beta</strong></span>
+                </div>
+                <label class="account-locale"><span id="interfaceLanguageLabel">界面语言</span><select id="interfaceLanguage" aria-labelledby="interfaceLanguageLabel" disabled><option value="zh-CN">简体中文</option><option value="en-US">English</option><option value="ja-JP">日本語</option></select><small id="interfaceLanguageStatus" role="status" aria-live="polite"></small></label>
+                <button id="teamsWorkspaceButton" class="account-logout" type="button">团队与配额</button>
+                <button id="developerConsoleButton" class="account-logout" type="button">开发者控制台</button>
+                <button id="logoutButton" class="account-logout" type="button">
+                  <span aria-hidden="true">↪</span>
+                  退出登录
+                </button>
+              </section>
+            </details>
+          </div>
+        </section>
+
+        <section id="homeView" class="tool-view active"><section id="mainSiteFeatureHome" class="msf-home" hidden aria-label="自定义主站功能"><h2>我的主站功能</h2><div id="mainSiteFeatureCards" class="msf-grid"></div></section><div class="home-studio cw-director-home"><div class="home-content-column"><header class="home-studio-hero"><div class="home-studio-copy"><span class="home-studio-kicker"><i></i>绘猫猫创作入口</span><h1>晚上好，导演</h1><p>写下目标，或者拖入一张图片。绘猫猫会把 Agent、技能、风格、资产与制作工具组织到同一次创作里。</p></div><form id="homeCreationForm" class="cw-composer home-creation-form"><label for="homeCreationPrompt">今天想创造什么？</label><textarea id="homeCreationPrompt" aria-label="描述你的创作想法" placeholder="描述一个画面、故事、角色或制作任务……" maxLength="8000"></textarea><div class="cw-composer-bottom"><div class="cw-composer-tools"><button type="button" class="cw-icon-button" title="上传参考素材" aria-label="上传参考素材"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><input type="file" multiple="" accept="image/*,video/*" hidden=""/><button type="button" class="home-creation-tool" title="从资产库引用" aria-label="从资产库引用"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="2"></rect><path d="M7 3h12a2 2 0 0 1 2 2v12"></path></svg>资产库</button><button type="button" class="home-creation-tool"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3z"></path><path d="m20 2 .5 1.5L22 4l-1.5.5L20 6l-.5-1.5L18 4l1.5-.5z"></path></svg>技能</button><span class="cw-tool-divider"></span><div class="cw-mode-select"><select aria-label="创作模式"><option value="auto" selected="">Agent 自动</option><option value="image">生图</option><option value="video">生视频</option></select><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg></div><button type="button" class="cw-model-trigger " aria-expanded="false" aria-haspopup="dialog" aria-controls="cw-creation-settings" aria-label="生成参数"><span>智能匹配</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg></button><button type="button" class="home-creation-tool" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>新建空白画布</button></div><button type="submit" class="home-creation-submit" disabled="" aria-label="开始创作"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"></path></svg></button></div><span class="home-creation-status">可拖入或粘贴图片；生成前确认任务与设置</span></form></header><section id="homeCapabilities" class="home-studio-section home-capabilities" aria-labelledby="homeCapabilitiesTitle"><header class="home-studio-section-head"><div><span>创作能力</span><h2 id="homeCapabilitiesTitle">从哪里开始都可以</h2></div><p>剧本先在工作台筹备，定稿后交给画布制作</p></header><div id="homeRecentTools" class="home-capability-grid home-direct-entries"><button type="button" class="studio-tool-card home-direct-new"><span class="home-direct-art" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r="1.5"></circle><path d="m4 17 5-5 4 4 3-3 4 4"></path></svg><span>＋</span><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M12 5v15M8 20h8"></path></svg></span><strong>新建画布</strong></button><button type="button" data-entry-intent="previs" class="studio-tool-card tool-previs" title="布置场景、调整机位，预演镜头关系"><span class="studio-tool-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></span><span class="studio-tool-copy"><strong>3D预演台</strong></span></button><button type="button" data-entry-intent="script" class="studio-tool-card tool-script" title="从故事想法开始，整理人物与剧情"><span class="studio-tool-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M12 5v15M8 20h8"></path></svg></span><span class="studio-tool-copy"><strong>创作剧本</strong></span></button><button type="button" data-entry-intent="character" class="studio-tool-card tool-character" title="建立人物设定、造型与视觉身份"><span class="studio-tool-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3z"></path><path d="m20 2 .5 1.5L22 4l-1.5.5L20 6l-.5-1.5L18 4l1.5-.5z"></path></svg></span><span class="studio-tool-copy"><strong>设计角色</strong></span></button><button type="button" data-entry-intent="storyboard" class="studio-tool-card tool-storyboard" title="把剧本展开为镜头与分镜工作流"><span class="studio-tool-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9 5 3-5 3z"></path></svg></span><span class="studio-tool-copy"><strong>拆分分镜</strong></span></button></div></section><section class="home-recent-projects" aria-labelledby="homeRecentProjectsTitle"><header class="home-studio-section-head home-recent-projects-head"><div><span>继续创作</span><h2 id="homeRecentProjectsTitle">最近画布</h2></div><button type="button">全部画布</button></header><div id="homeRecentProjects" class="home-recent-projects-track"></div></section></div></div></section>
+        <section id="assetLibraryView" class="tool-view asset-library-tool-view">
+          <div class="asset-library-page">
+            <header class="asset-library-resource-bar">
+              <div class="asset-library-breadcrumb">全站资源 / <strong id="assetLibraryModuleTitle">资产库</strong></div>
+              <nav id="assetLibraryModuleNav" class="asset-library-module-nav" aria-label="全站资源模块">
+                <button type="button" data-resource-module="assets" class="active" aria-pressed="true">资产库</button>
+                <button type="button" data-resource-module="production" aria-pressed="false">生产资源库</button>
+                <button type="button" data-resource-module="tools" aria-pressed="false">生产工具</button>
+              </nav>
+              <div class="asset-library-resource-actions">
+                <button id="assetLibraryNewProjectButton" class="asset-library-primary-button" type="button">新建项目</button>
+                <div class="asset-library-hero-actions" hidden></div>
+                <button id="assetLibraryUploadButton" type="button" hidden>上传素材</button>
+                <button id="assetLibraryNewCategoryButton" type="button" hidden>新建文件夹</button>
+                <input id="assetLibraryUploadInput" type="file" accept="image/*,video/*,audio/*" multiple hidden />
+              </div>
+            </header>
+
+            <div class="asset-library-workspace">
+              <aside class="asset-library-tree" aria-label="资产分类">
+                <div class="asset-library-tree-heading">
+                  <span>资源分类</span>
+                  <h2 id="assetLibraryTreeTitle">项目分类</h2>
+                </div>
+                <div id="assetLibraryProductionTypes" class="asset-library-production-types" hidden></div>
+                <section class="asset-library-projects">
+                  <div class="asset-library-project-list"></div>
+                </section>
+                <div class="asset-library-category-heading" hidden>
+                  <span>文件夹</span>
+                  <button id="assetLibraryFolderCloseButton" class="asset-library-folder-close" type="button" aria-label="关闭项目和文件夹目录">关闭目录</button>
+                  <button id="assetLibraryFolderRootButton" type="button">项目全部素材</button>
+                  <button id="assetLibraryNewFolderButton" type="button">新建文件夹</button>
+                </div>
+                <div id="assetLibraryCategories" class="asset-library-category-list" hidden></div>
+                <div class="asset-library-trash-entry">
+                  <button id="assetLibraryTrashButton" type="button">回收站</button>
+                </div>
+              </aside>
+
+              <section class="asset-library-collection" aria-label="资产列表">
+                <header class="asset-library-collection-heading">
+                  <div id="assetLibraryTrashExit" class="asset-library-trash-exit" hidden>
+                    <button id="assetLibraryBackButton" type="button">返回资产库</button>
+                    <span><kbd>ESC</kbd>退出回收站</span>
+                  </div>
+                  <div class="asset-library-collection-primary">
+                    <div class="asset-library-collection-title">
+                      <span>ACTIVE COLLECTION</span>
+                      <h2 id="assetLibraryTitle">资产库</h2>
+                      <small id="assetLibraryCount">0 项</small>
+                    </div>
+                    <div id="assetLibraryKinds" class="asset-library-purpose-filters" role="group" aria-label="用途筛选"></div>
+                    <span class="asset-library-toolbar-spacer" aria-hidden="true"></span>
+                    <div class="asset-library-media-filters" role="group" aria-label="媒体筛选" hidden></div>
+                    <div class="asset-library-batch-actions">
+                      <button type="button" data-action="sync" hidden>一键同步</button>
+                      <button type="button" data-action="select-all" aria-label="全选当前页" aria-pressed="false" hidden>全选</button>
+                      <button type="button" data-action="batch-organize">批量整理</button>
+                      <button type="button" data-action="select">选择</button>
+                    </div>
+                    <div class="asset-library-view-controls" role="group" aria-label="视图切换"></div>
+                  </div>
+                  <div class="asset-library-search">
+                    <input id="assetLibrarySearch" type="search" maxlength="120" placeholder="搜索资产名称或标签" aria-label="搜索资产" />
+                    <button id="assetLibrarySearchButton" type="button">搜索</button>
+                    <button id="assetLibraryResetButton" type="button">重置</button>
+                  </div>
+                  <div class="asset-library-canvas-actions">
+                    <button type="button" class="asset-library-secondary-button" data-action="free-canvas-project" hidden>项目画布</button>
+                    <button type="button" class="asset-library-secondary-button" data-action="free-canvas" hidden>在自由画布使用</button>
+                    <button type="button" class="asset-library-secondary-button" data-action="free-canvas-existing" hidden>加入已有画布</button>
+                  </div>
+                </header>
+                <p id="assetLibraryStatus" class="asset-library-status" role="status" aria-live="polite">资产库已准备好。</p>
+                <button id="assetLibraryRetry" type="button" hidden>重新读取资产库</button>
+                <div id="assetLibraryGrid" class="asset-library-grid"></div>
+                <div id="assetLibraryTools" class="asset-library-tools-grid" hidden></div>
+                <div id="assetLibraryEmpty" class="asset-library-empty">
+                  <span aria-hidden="true">LIB</span>
+                  <h3>这里还没有资产</h3>
+                  <p>在创作工具中生成内容，或将生产资源添加到项目。</p>
+                </div>
+                <footer class="asset-library-pagination">
+                  <button id="assetLibraryPrevButton" type="button" disabled>上一页</button>
+                  <span id="assetLibraryPage">1 / 1</span>
+                  <button id="assetLibraryNextButton" type="button" disabled>下一页</button>
+                </footer>
+              </section>
+            </div>
+          </div>
+
+          <dialog id="assetLibraryEditor" class="asset-library-editor">
+            <div class="asset-library-editor-card">
+              <header>
+                <span>ASSET RECORD</span>
+                <h2 id="assetLibraryEditorTitle">整理资产</h2>
+                <p>修改名称、所属项目、用途分类和检索标签，不会改变生成历史。</p>
+              </header>
+              <label>
+                <span>资产名称</span>
+                <input id="assetLibraryEditorName" type="text" maxlength="120" />
+              </label>
+              <div class="asset-library-editor-grid">
+                <label>
+                  <span>资产类型</span>
+                  <select id="assetLibraryEditorKind">
+                    <option value="character">角色</option>
+                    <option value="scene">场景</option>
+                    <option value="prop">道具</option>
+                    <option value="storyboard">分镜</option>
+                    <option value="other">其他</option>
+                  </select>
+                </label>
+                <label>
+                  <span>所属项目</span>
+                  <select id="assetLibraryEditorProject"><option value="">请选择项目</option></select>
+                </label>
+              </div>
+              <label>
+                <span>检索标签</span>
+                <input id="assetLibraryEditorTags" type="text" maxlength="240" placeholder="例如：女主、冬装、正面" />
+              </label>
+              <label>
+                <span>制作备注</span>
+                <textarea id="assetLibraryEditorNotes" maxlength="2000" rows="4" placeholder="记录不可变特征、适用镜头或待修正问题"></textarea>
+              </label>
+              <footer>
+                <button id="assetLibraryEditorCancel" type="button">取消</button>
+                <button id="assetLibraryEditorSave" class="asset-library-primary-button" type="button">保存整理</button>
+              </footer>
+            </div>
+          </dialog>
+
+          <dialog id="assetLibraryBatchEditor" class="asset-library-editor">
+            <div class="asset-library-editor-card">
+              <header>
+                <span>BATCH ORGANIZE</span>
+                <h2>批量整理资产</h2>
+                <p id="assetLibraryBatchSummary">统一设置所属项目，可选修改资产类型并追加标签。</p>
+              </header>
+              <div class="asset-library-editor-grid">
+                <label>
+                  <span>所属项目</span>
+                  <select id="assetLibraryBatchProject"><option value="">请选择项目</option></select>
+                </label>
+                <label>
+                  <span>资产类型</span>
+                  <select id="assetLibraryBatchKind">
+                    <option value="">不修改资产类型</option>
+                    <option value="character">角色</option>
+                    <option value="scene">场景</option>
+                    <option value="prop">道具</option>
+                    <option value="storyboard">分镜</option>
+                    <option value="other">其他</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                <span>追加标签</span>
+                <input id="assetLibraryBatchTags" type="text" maxlength="240" placeholder="追加标签，例如：女主、冬装、定稿" />
+              </label>
+              <footer>
+                <button id="assetLibraryBatchCancel" type="button">取消</button>
+                <button id="assetLibraryBatchSave" class="asset-library-primary-button" type="button">应用到所选资产</button>
+              </footer>
+            </div>
+          </dialog>
+        </section>
+
+        <section id="requirementsView" class="tool-view" data-requirement-admin hidden>
+          <div class="requirements-page">
+            <header class="requirements-hero">
+              <div>
+                <span class="requirements-kicker">ART REQUIREMENT DESK</span>
+                <h1>先把原文读懂，再开始画</h1>
+                <p>每条结论都带着原文证据。工作项按来源顺序排列，推测和风险不会混进确定需求。</p>
+              </div>
+            </header>
+
+            <div class="requirements-workspace">
+              <aside class="requirements-projects tool-record-rail" aria-label="需求管理记录">
+                <div class="requirements-panel-heading">
+                  <div><span>HISTORY</span><h2>对话记录</h2></div>
+                  <button id="requirementsNewButton" type="button">新建</button>
+                </div>
+                <div id="requirementsProjectList" class="requirements-project-list">
+                  <p class="requirements-empty-note">还没有需求项目。</p>
+                </div>
+              </aside>
+
+              <div class="requirements-content">
+                <section class="requirements-source" aria-label="原文与附件">
+                <div class="requirements-panel-heading requirements-source-heading">
+                  <div><span>SOURCE</span><h2>原文与附件</h2></div>
+                  <button id="requirementsDeleteButton" class="requirements-danger-button" type="button" disabled>删除项目</button>
+                </div>
+
+                <label class="requirements-title-field">
+                  <span>项目名称</span>
+                  <input id="requirementsTitle" type="text" maxlength="120" placeholder="上传文档后自动命名" />
+                </label>
+
+                <div class="requirements-upload-grid">
+                  <label class="requirements-upload-card">
+                    <input id="requirementsSourceFile" type="file" accept=".docx,.md,.txt" />
+                    <span class="requirements-upload-code">DOC</span>
+                    <strong>上传需求原文</strong>
+                    <small>DOCX / MD / TXT，单文件不超过 40MB</small>
+                  </label>
+                  <label class="requirements-upload-card">
+                    <input id="requirementsReferenceFiles" type="file" accept=".jpg,.jpeg,.png,.webp" multiple />
+                    <span class="requirements-upload-code">IMG</span>
+                    <strong>添加参考预览</strong>
+                    <small>最多 12 张，单张不超过 30MB</small>
+                  </label>
+                  <label class="requirements-upload-card requirements-upload-card-meta">
+                    <input id="requirementsPsdFiles" type="file" accept=".psd,.psb" multiple />
+                    <span class="requirements-upload-code">PSD</span>
+                    <strong>登记源文件</strong>
+                    <small>只记录名称与大小，不上传源文件</small>
+                  </label>
+                </div>
+
+                <div id="requirementsAssetList" class="requirements-asset-list"></div>
+                <div id="requirementsRiskList" class="requirements-risk-list"></div>
+
+                <div class="requirements-source-toolbar">
+                  <strong>原文证据</strong>
+                  <span id="requirementsSourceCount">0 个段落</span>
+                </div>
+                <div id="requirementsSourceParagraphs" class="requirements-source-paragraphs">
+                  <p class="requirements-empty-note">上传需求文档后，这里会显示带编号的原文。</p>
+                </div>
+                </section>
+
+                <section class="requirements-analysis" aria-label="结构化需求">
+                <div class="requirements-panel-heading requirements-analysis-heading">
+                  <div><span>BRIEF</span><h2>结构化需求</h2></div>
+                  <div class="requirements-analysis-actions">
+                    <button id="requirementsSaveButton" type="button" disabled>保存修改</button>
+                    <button id="requirementsAnalyzeButton" class="requirements-primary-button" type="button" disabled>AI 深度拆解</button>
+                  </div>
+                </div>
+
+                <p id="requirementsStatus" class="requirements-status" aria-live="polite">请先上传一份需求文档。</p>
+                <nav id="requirementsTabs" class="requirements-tabs" aria-label="需求分类"></nav>
+                <div id="requirementsAnalysisContent" class="requirements-analysis-content">
+                  <div class="requirements-analysis-empty">
+                    <span>READ</span>
+                    <strong>从一份真实需求开始</strong>
+                    <p>AI 会区分通用要求、工作项、风险和待确认内容，并保留每条结论的原文位置。</p>
+                  </div>
+                </div>
+
+                <footer id="requirementsConceptBar" class="requirements-concept-bar" hidden>
+                  <label><span>工作项</span><select id="requirementsConceptWorkItem"></select></label>
+                  <label><span>生成用途</span><select id="requirementsConceptGoal"><option value="concept">概念图</option><option value="reference">参考图</option></select></label>
+                  <button id="requirementsConceptAssetsButton" type="button">资产库参考 0 / 12</button>
+                  <button id="requirementsConceptButton" class="requirements-primary-button" type="button">送到 AI 生图</button>
+                </footer>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="characterDesignView" class="tool-view">
+          <div class="character-design-page">
+            <div class="character-design-workspace">
+              <aside class="character-record-rail tool-record-rail" aria-label="角色设计对话记录">
+                <div class="workflow-task-header">
+                  <strong>对话记录</strong>
+                  <button id="characterNewTaskButton" class="character-secondary-action" type="button">新建</button>
+                </div>
+                <div id="characterTaskList" class="workflow-task-list" aria-label="角色设计任务记录"></div>
+                <label class="character-record-select" hidden>
+                  <span>拆解版本</span>
+                  <select id="characterRecordSelect" aria-label="拆解记录" disabled>
+                    <option value="">正在加载拆解记录…</option>
+                  </select>
+                </label>
+                <button id="characterRenameButton" class="character-secondary-action" type="button" disabled>重新命名</button>
+              </aside>
+
+              <section class="character-source-panel" aria-labelledby="characterSourceTitle">
+                <div class="character-panel-heading">
+                  <span>输入</span>
+                  <div>
+                    <h2 id="characterSourceTitle">原始资料</h2>
+                    <p>保持原文即可，系统会自行判断资料性质并归纳重点。</p>
+                  </div>
+                </div>
+
+                <label class="character-source-copy">
+                  <span>任务资料</span>
+                  <textarea id="characterSourceText" maxlength="12000" placeholder="例如：岚，19 岁的边境机关师。左臂在事故中受伤，随身携带祖父留下的折叠工具箱……"></textarea>
+                </label>
+
+                <div id="characterSourceImageDropzone" class="character-source-images" tabindex="0" role="button" aria-keyshortcuts="Control+V Meta+V" aria-labelledby="characterSourceImageTitle" aria-describedby="characterSourceImageHint">
+                  <input id="characterSourceImageInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden />
+                  <div class="character-source-image-heading">
+                    <div>
+                      <span id="characterSourceImageTitle">视觉资料</span>
+                      <small id="characterSourceImageHint">可选择、拖拽或直接粘贴角色图、服装、道具与草图</small>
+                    </div>
+                    <div class="character-source-image-actions">
+                      <button id="characterSourceAssetButton" class="character-secondary-action" type="button">从资产库选择</button>
+                      <button id="characterSourceImageButton" class="character-secondary-action" type="button">上传图片</button>
+                    </div>
+                  </div>
+                  <div id="characterSourceImagePreview" class="character-source-image-preview" aria-live="polite"></div>
+                  <p><span id="characterSourceImageCount">0 / 4 张</span> · 支持 JPG、PNG、WebP，可直接 Ctrl+V 粘贴</p>
+                </div>
+
+                <div class="character-source-footer">
+                  <span id="characterSourceCount">0 / 12000</span>
+                  <button id="characterExampleButton" class="character-secondary-action" type="button">填入示例</button>
+                  <button id="characterAnalyzeButton" class="character-primary-action" type="button">拆解角色</button>
+                </div>
+                <p id="characterDesignStatus" class="character-design-status" aria-live="polite">输入完成后开始拆解。</p>
+              </section>
+
+              <section class="character-result-panel" aria-label="角色设计拆解结果">
+                <div id="characterDesignEmpty" class="character-design-empty">
+                  <span class="character-design-empty-mark">8</span>
+                  <h2 id="characterResultTitle">角色 DNA 等待提取</h2>
+                  <p>拆解结果会在这里标出已确认、合理推断和仍需确认的视觉要素。</p>
+                </div>
+
+                <div id="characterDesignLoading" class="character-design-loading" hidden>
+                  <span class="character-design-loader" aria-hidden="true"></span>
+                  <strong>正在阅读人物资料</strong>
+                  <p>Sol High 正在提取核心事实并组织四个设计方向……</p>
+                </div>
+
+                <div id="characterDesignResult" class="character-design-result" hidden>
+                  <header class="character-result-heading">
+                    <div>
+                      <span id="characterCompleteness" class="character-completeness">完整度 0%</span>
+                      <h2 id="characterName">未命名角色</h2>
+                      <p id="characterOneLine"></p>
+                    </div>
+                    <span id="characterModel" class="character-model"></span>
+                  </header>
+
+                  <div id="characterDna" class="character-dna" aria-label="角色 DNA"></div>
+
+                  <div class="character-result-section">
+                    <div class="character-section-title">
+                      <span>LOCKED</span>
+                      <h3>不可变核心</h3>
+                    </div>
+                    <div id="characterImmutableCore" class="character-chip-list"></div>
+                  </div>
+
+                  <div id="characterQuestionsSection" class="character-result-section">
+                    <div class="character-section-title">
+                      <span>CHECK</span>
+                      <h3>需要你确认</h3>
+                    </div>
+                    <p class="character-question-hint">在问题下直接填写确认或修正内容，提交后 Sol 会带着你的反馈重新拆解。</p>
+                    <ol id="characterQuestions" class="character-question-list"></ol>
+                    <div class="character-feedback-actions">
+                      <span id="characterFeedbackStatus" aria-live="polite">请至少回答一项。</span>
+                      <button id="characterFeedbackButton" class="character-primary-action" type="button" disabled>提交反馈并重新拆解</button>
+                    </div>
+                  </div>
+
+                  <div class="character-result-section">
+                    <div class="character-section-title">
+                      <span>SEARCH MAP</span>
+                      <h3>参考图检索计划</h3>
+                    </div>
+                    <div id="characterSearchPlan" class="character-search-plan"></div>
+                  </div>
+
+                  <div id="characterReferencesSection" class="character-result-section character-references-section">
+                    <div class="character-reference-heading">
+                      <div class="character-section-title">
+                        <span>CPA WEB SEARCH</span>
+                        <h3>网上参考图汇总</h3>
+                      </div>
+                      <button id="characterReferenceSearchButton" class="character-secondary-action" type="button">重新检索</button>
+                    </div>
+                    <div class="character-reference-meta">
+                      <p id="characterReferenceStatus" aria-live="polite">角色拆解完成后将自动检索。</p>
+                      <span id="characterReferenceCount">0 张已选</span>
+                    </div>
+                    <div id="characterReferenceLoading" class="character-reference-loading" hidden>
+                      <span class="character-design-loader" aria-hidden="true"></span>
+                      <div>
+                        <strong>GPT-5.6 Terra Medium 正在检索角色设计参考图</strong>
+                        <p>优先查找花瓣、Pinterest、ArtStation 的游戏、动漫与影视角色设计作品。</p>
+                      </div>
+                    </div>
+                    <div id="characterReferenceGallery" class="character-reference-gallery"></div>
+                    <div id="characterCustomReferenceDropzone" class="character-custom-references" tabindex="0" role="button" aria-keyshortcuts="Control+V Meta+V">
+                      <input id="characterCustomReferenceInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden />
+                      <div>
+                        <strong>补充自己的生图参考</strong>
+                        <span>可选择、拖拽或直接 Ctrl+V 粘贴，和上方勾选的图库参考合计最多 4 张</span>
+                      </div>
+                      <div>
+                        <button id="characterGenerationAssetButton" class="character-secondary-action" type="button">从资产库选择</button>
+                        <button id="characterCustomReferenceButton" class="character-secondary-action" type="button">添加参考</button>
+                      </div>
+                    </div>
+                    <div id="characterCustomReferencePreview" class="character-source-image-preview" aria-live="polite"></div>
+                  </div>
+
+                  <div class="character-result-section">
+                    <div class="character-section-title">
+                      <span>4 DIRECTIONS</span>
+                      <h3>四个角色设计方向</h3>
+                    </div>
+                    <div id="characterDirections" class="character-directions"></div>
+                  </div>
+
+                  <div class="character-result-section character-generation-section">
+                    <div class="character-section-title">
+                      <span>GENERATE × 4</span>
+                      <h3>按四个方向分别生成设定图</h3>
+                    </div>
+                    <div id="characterGenerationModels" class="character-generation-models" role="radiogroup" aria-label="生成模型">
+                      <span>生成模型</span>
+                      <button type="button" data-character-generation-model="gpt-image-2.6-sunburst" aria-pressed="true">GPT Image 2.6 Sunburst</button>
+                      <button type="button" data-character-generation-model="gpt-image-2.6-flare" aria-pressed="false">GPT Image 2.6 Flare</button>
+                      <button type="button" data-character-generation-model="nano-banana-pro-4k-vip" aria-pressed="false">Nano Banana Pro</button>
+                      <button type="button" data-character-generation-model="nano-banana-2-4k-cl" aria-pressed="false">Nano Banana 2</button>
+                    </div>
+                    <p id="characterGenerationStatus">完成四个设计方向后即可直接文生图；参考图为可选项。</p>
+                    <button id="characterGenerateButton" class="character-primary-action" type="button" disabled>生成 4 张人物设定图</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section id="imageStudio" class="tool-view">
+          <div class="shell">
+            <aside class="history-rail">
+              <div class="history-search">
+                <input id="historySearch" type="search" placeholder="关键词检索历史任务" autocomplete="off" />
+                <input id="historyDateSearch" type="date" title="按日期检索历史任务" />
+              </div>
+              <div id="historyRail" class="history-rail-grid" aria-label="历史任务缩略图"></div>
+            </aside>
+
+            <section class="history-panel">
+              <div class="history-head">
+                <div class="brand">
+                  <div class="mark">G</div>
+                  <div>
+                    <h1>绘猫猫</h1>
+                    <p id="historyCount">0 条记录</p>
+                  </div>
+                </div>
+              </div>
+              <div id="historyList" class="history-list">
+                <div class="history-empty">正在加载生成记录...</div>
+              </div>
+            </section>
+
+            <section class="composer">
+              <div class="composer-main">
+                <div class="reference-row" id="referenceDropzone">
+                  <div id="referencePreview" class="reference-preview"></div>
+                  <button id="addReference" class="add-reference" type="button" title="打开参考图库">
+                    <span aria-hidden="true">+</span>
+                    <small>添加参考</small>
+                  </button>
+                  <input id="referenceFile" type="file" accept="image/*" multiple hidden />
+                </div>
+
+                <section id="maskEditPanel" class="mask-edit-panel" hidden>
+                  <div class="mask-edit-copy">
+                    <strong>遮罩局部重绘</strong>
+                    <span>直接在原图上绘制；透明区域会被重绘，不透明区域会被保护。</span>
+                  </div>
+                  <div id="maskCanvasWorkspace" class="mask-canvas-workspace">
+                    <div id="maskCanvasStage" class="mask-canvas-stage" aria-label="遮罩画布">
+                      <img id="maskSourceImage" alt="遮罩编辑原图" />
+                      <canvas id="maskCanvas"></canvas>
+                      <span id="maskCanvasEmpty">请先保留一张原图</span>
+                    </div>
+                    <div class="mask-canvas-toolbar" aria-label="遮罩工具">
+                      <button id="maskDrawTool" type="button" aria-pressed="true">重绘笔刷</button>
+                      <button id="maskProtectTool" type="button" aria-pressed="false">保护笔刷</button>
+                      <label>笔刷 <input id="maskBrushSize" type="range" min="4" max="240" value="48" /></label>
+                      <button id="maskUndo" type="button" disabled>撤销</button>
+                      <button id="maskRedo" type="button" disabled>重做</button>
+                      <button id="maskClear" type="button">清空</button>
+                      <label>缩放 <input id="maskZoom" type="range" min="25" max="400" value="100" /></label>
+                      <button id="maskImport" type="button">导入 PNG</button>
+                      <button id="maskExport" type="button">导出 PNG</button>
+                    </div>
+                  </div>
+                  <input id="maskFile" type="file" accept="image/png,.png" hidden />
+                </section>
+
+                <textarea id="prompt" rows="4" placeholder="描述你想生成的图片..."></textarea>
+              </div>
+
+              <div class="composer-toolbar">
+                <div class="toolbar-left">
+                  <button id="generationModelTrigger" class="generation-model-trigger" type="button" aria-haspopup="dialog" aria-controls="generationModelDialog" aria-expanded="false"><img class="generation-model-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAbGSURBVHgBzZo/bBtVHMd/ZzuJA0gYCYlsOFO7xRFDy1R3olucqd0SJtiSjiCknBckpjZjBxRn7BR3owOqs5Wp7tZKoDgSQysh4UqUOCG2eZ/3/Oznv/fObqJ+pfPZd+/ufn++vz/vnQN5FwjbGZFGQSRYUb+yIu2c2tSxIOOMqpktqKpzz9X3ioSLNZkRgUwLhA4aW9KWvPqVl6mgldmVGZSJr0BX8Pb2gIVnRUltxbiKxFOgeLJzAYL3I5BQdhaL/sN9EJ5k1dADw+1LQU1tN328kYgaIMWzDSX4s0sUHmSVwZ5JeFqIGjhZgeKpokyzdKGUGQuyWOtA03YCxlNIC98K5X3AhLgYrYB2ndLeE5l0IFvXklK4mpRsxvyuvmqrrSX71aZUjlsyM4LkpuzM7w8dHhqoAxbO+9Fm63pSwhspLTSo1dt6n830bl1SStx9fK6/Z9LmWL3B1hZ/BHUl1+pgYI9S4Eh0EEVjJ5/SwiPI7m9Nuf+02SfUZi4pO+o8ynDcKmlRqRkPlZ43xQ+q8IXpVfdIsu88vJd2ZOSD/OcJKRXmtMW//PlMyi9a0jjvH5NZCDStEDydCjSlfvm9pa/hd24poc+zf/zH8PUjsCT57wOp/FjpqtQ9pakjR+KJo60Fbdnl3dMubSw4vrc2J/msSXLlF4ZCg+M4zzjGEzM39888aAWVFpYlZN+fRnfEE1iMh8JtVygsDWWefTOvhYMiCLX+8L8h4QHnVx+cas/klgLZvpb0eDrp9d/trjr609P6brbhgesPDXXA5kpS7t0ywYwVi4fERD8noJ1WfIDzBDYeRRw8GscL1gP5iCv0g7FsqAIX4UH9pHeegEb44uG5EuKsT3iuPbg9J08252VPxQ3CoowFGYlgRhEMEY2eFzp3CbbEQ3j28BnXjwI0CSvnXQu6lMJrnOd67qOV6fAf2HuuLPn2l4kbRgGT9yf2OU825o11lXDw+bgenb8LV5JdjwE8s/rAxMPXj0xMkGbxBkpWX8epCRp5WvuERNAHl9qADQ+j8xz0QuGDOz3rIizXW8/wHa7bzISSKAveNCQGGoVElPU3coaTcDQKhmoL3QxEkLMna2FplzKAOCFLGf6b4x+nJQbauURnHjsWWJQg8+1nsChCsZGh2LuUwTvb11J94zfVeVtPGOOej4CuNNlJI2xa9BUeQQaD3FKG83iAdItHClcSQ4rzLJvRohGsRCowqoexyCxKbNiUqVPrnf5MhBL0VKRTv6IWZCJnZJR4bujm7eprY+GD2/M6g/hZyypgKENGspThHha2fqxdjZ4sUg8iRz16aYLXBrN5SLPLa5tBMrGCT3T7wD0GgYcM1XwU0IWsXZ80wPY7WMpVguM2g0ABvMDmZhkXZox4w3dswvQV44FFSIe4vqT46rrbzSAEru1pXF6j1L2vTND6Us10p15Zr5Ywq2OTQRwUO0UMyiCM27PYDDKYLomRoy2VNq+n9HGfbGbvyzM9FWgd+4zMfWY4iaV1v6+assHCZNOl7XcKnUC0bUQ9osrq3qnTevgUTtZYUz4ecGEDDwtjaTYER8jsx0YAO5Gxc2EfyyP83lqq27b4Fc6gqhRolEXSe1FDrRBUZioslrYpkD3WthzHSyg0WNCIkVFeoNWw3S7UsQsAHqiobvQTgrgSNbL80gizdmU4EyEswsNzPMQxV3hqiO1oR3kDoyD87tOm57QStKusUNiUcigRXSlZQRchZW2qpc0Sdg5AbQDuw3XboDIQcwGAUm7uh3LWEPvPx88zRiNgWd5OaBr3o+oBrmeaCJhdDeZ7BB83kbETdjZ3bmzryii6eaDCR8c0PzUk/wOdTX7SFU//bEmg5EYoUiOCvv5H5NXbnuDffpHUGYoxLJN892uvarsgXXIPa/14SJTU+pBepXOWVf5W88yFI58VOWqBW9DAYNM3KQMRE0x4gO2JYmLZrtD1ItLTC3ooK2rKasdvzAIVwNp2PfTqpwmdWZY+CswMKzDeYZp579acNgDjodSLv+IK31JvcT4o218jlhYbM78LcJcUR8EG8xSWrynLL7sHZl7cnQQUoYKvLJn0eVwnHTenCVgxSSbwWNwF4cmm+owsbpeLxLqEC+WhoyPHhosl4Y3hewN4Pyw8mNzfhiehxFgzvRgg/IfhuLPRDXr4ljfwe5f/nkxz/m6HDWMR4zWrPBHPFx+zQ7/BX/d5zRrvRfeFU0pbfVcJHvpeMcVfDfAGby8TG/LO0BFc0vftiwtfzPBnD02rvFnZnrrwVUR3wvEFt5heARddZVDE/uXGjRdt4bru4UWODcfT5WmFdvE/Jeqz44iuBr4AAAAASUVORK5CYII=" alt="OpenAI 官方标志" width="24" height="24" /><span>GPT Image 2.6 Sunburst</span><span aria-hidden="true">▾</span></button>
+                  <select id="model" hidden aria-hidden="true" tabindex="-1">
+                    <option value="gpt-image-2.6-sunburst">GPT Image 2.6 Sunburst</option>
+                    <option value="gpt-image-2.6-flare">GPT Image 2.6 Flare</option>
+                    <option value="nano-banana-pro-4k-vip">nano-banana-pro</option>
+                    <option value="nano-banana-2-4k-cl">nano-banana-2</option>
+                    <option value="gemini-nano-banana-2.1">nano-banana-2.1</option>
+                    <option value="doubao-seedream-5-5-261028">即梦 5.5</option>
+                    <option value="doubao-seedream-5-0-pro-260628">Seedream 5 Pro</option>
+                    <option value="doubao-seedream-5-0-260128">Seedream 5 Lite</option>
+                    <option value="doubao-seedream-4-5-251128">Seedream 4.5</option>
+                  </select>
+
+                  <div class="size-menu">
+                    <button id="sizeTrigger" class="size-trigger" type="button" aria-expanded="false" aria-controls="sizePopover">1:1 · 1张 · 4K</button>
+                    <div id="sizePopover" class="size-popover" hidden>
+                      <div id="seedreamOperation" class="segmented seedream-card-choices" role="tablist" aria-label="即梦 5.5 功能" hidden>
+                        <button id="seedreamGenerateTab" class="selected" type="button" role="tab" data-value="generate" aria-selected="true" aria-controls="imageGenerationOptions">生图</button>
+                        <button id="seedreamDecomposeTab" type="button" role="tab" data-value="decompose" aria-selected="false" aria-controls="seedreamLayerOptions" tabindex="-1">拆分</button>
+                      </div>
+                      <div id="imageGenerationOptions" class="image-generation-options">
+                        <div id="generationQuality" class="generation-quality"><span>生成质量</span><strong>最高 · high</strong></div>
+                        <label id="imageResolutionGroup">
+                          <span>分辨率</span>
+                          <select id="resolution">
+                            <option value="1K">1K</option>
+                            <option value="1.5K" hidden disabled>1.5K</option>
+                            <option value="2K">2K</option>
+                            <option value="3K">3K</option>
+                            <option value="4K" selected>4K</option>
+                          </select>
+                        </label>
+
+                        <div id="imageRatioGroup" class="option-group">
+                          <span>尺寸比例</span>
+                          <div id="ratioOptions" class="segmented">
+                            <button type="button" data-value="1:1">1:1</button>
+                            <button type="button" data-value="3:2">3:2</button>
+                            <button type="button" data-value="2:3">2:3</button>
+                            <button type="button" data-value="3:4">3:4</button>
+                            <button type="button" data-value="4:3">4:3</button>
+                            <button type="button" data-value="4:5">4:5</button>
+                            <button type="button" data-value="5:4">5:4</button>
+                            <button type="button" data-value="9:16">9:16</button>
+                            <button type="button" data-value="16:9">16:9</button>
+                            <button type="button" data-value="21:9">21:9</button>
+                            <button class="original-size-option" type="button" data-value="original" title="保持第一张参考图的长宽比例">保持原图</button>
+                          </div>
+                        </div>
+
+                        <div id="seedreamSizeGroup" class="option-group" hidden>
+                          <div id="seedreamSizeModes" class="segmented seedream-card-choices" role="group" aria-label="即梦 5.5 尺寸模式">
+                            <button type="button" data-value="original" aria-pressed="false" aria-describedby="seedreamSizeHint">保持原图尺寸</button>
+                            <button type="button" data-value="adaptive" aria-pressed="false" aria-describedby="seedreamSizeHint">自适应尺寸</button>
+                          </div>
+                          <small id="seedreamSizeHint" class="seedream-setting-hint" aria-live="polite" hidden></small>
+                        </div>
+                        <div id="imageCountGroup" class="option-group">
+                          <span>生成数量</span>
+                          <div id="countOptions" class="segmented count-grid">
+                            <button type="button" data-value="1">1张</button>
+                            <button type="button" data-value="2">2张</button>
+                            <button type="button" data-value="3">3张</button>
+                            <button type="button" data-value="4">4张</button>
+                          </div>
+                        </div>
+                        <div id="seedreamBackgroundGroup" class="option-group" hidden>
+                          <span id="seedreamBackgroundLabel">背景</span>
+                          <div id="seedreamBackground" class="segmented seedream-card-choices seedream-background-choices" role="group" aria-labelledby="seedreamBackgroundLabel">
+                            <button type="button" data-value="auto" aria-pressed="true">自动</button>
+                            <button type="button" data-value="transparent" aria-pressed="false">透明</button>
+                            <button type="button" data-value="opaque" aria-pressed="false">不透明</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div id="seedreamLayerOptions" class="seedream-layer-options" role="tabpanel" aria-labelledby="seedreamDecomposeTab" hidden>
+                        <label>
+                          <span>拆分分辨率</span>
+                          <select id="seedreamLayerResolution">
+                            <option value="auto">自动</option>
+                            <option value="1K">1K</option>
+                            <option value="1.5K">1.5K</option>
+                            <option value="2K">2K</option>
+                          </select>
+                        </label>
+                        <label>
+                          <span>最大输出数（含底图）</span>
+                          <input id="seedreamLayerLimit" type="number" min="2" max="15" step="1" value="8" aria-describedby="seedreamLayerLimitHint" />
+                        </label>
+                        <small id="seedreamLayerLimitHint" class="seedream-setting-hint" aria-live="polite"></small>
+                        <label class="seedream-ocr-switch">
+                          <input id="seedreamTextRecognition" type="checkbox" />
+                          <span>富文本 OCR</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <label id="imageOptimizePromptGroup" class="switch-control">
+                    <input id="optimizePrompt" type="checkbox" checked />
+                    <span class="switch-track"></span>
+                    <span>优化提示词</span>
+                  </label>
+                  <label id="maskEditControl" class="switch-control">
+                    <input id="maskEdit" type="checkbox" />
+                    <span class="switch-track"></span>
+                    <span>遮罩重绘</span>
+                  </label>
+                  <label id="seedreamWebSearchControl" class="switch-control" hidden>
+                    <input id="seedreamWebSearch" type="checkbox" />
+                    <span class="switch-track"></span>
+                    <span>联网参考</span>
+                  </label>
+                  <input id="replyType" type="hidden" value="async" />
+                </div>
+
+                <button id="generate" type="button">生成图片</button>
+              </div>
+
+              <div class="status" id="status">可点击 + 选择本地图片，也可以复制图片后直接 Ctrl+V 粘贴。</div>
+            </section>
+          </div>
+        </section>
+
+        <section id="tripoView" class="tool-view">
+          <div class="placeholder-page">
+            <h2>Tripo 3D</h2>
+            <p>这里已经预留给 Tripo API。后续可以接入文生 3D、图生 3D、任务轮询、模型下载和预览。</p>
+            <div class="placeholder-grid">
+              <div>输入 prompt / 参考图</div>
+              <div>创建 Tripo 任务</div>
+              <div>轮询进度</div>
+              <div>下载 glb / obj</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="threeDSoon" class="tool-view">
+          <div class="placeholder-page">
+            <h2>3D 工具</h2>
+            <p>这个入口已预留，后续可以接入 Meshy、混元3D 或其他 3D 生成服务。</p>
+          </div>
+        </section>
+
+        <section id="freeCanvasView" class="tool-view" aria-label="自由画布"><div id="freeCanvasHost"></div></section>
+        <section id="scriptWorkbenchView" class="tool-view" aria-label="编剧工作台"><div id="scriptWorkbenchHost"></div></section>
+        <section id="mandramaView" class="tool-view project-tool-view">
+          <div id="projectProductionHost"></div>
+          <button id="projectConversationOpen" class="project-conversation-launcher" type="button" aria-controls="projectConversationDock" aria-expanded="false" hidden>
+            <span aria-hidden="true">✦</span>
+            项目对话
+          </button>
+          <aside id="projectConversationDock" class="project-conversation-dock" aria-label="项目对话" hidden>
+            <header class="project-conversation-dock-head">
+              <button id="projectConversationMenuButton" class="project-conversation-brand" type="button" aria-label="打开项目菜单" aria-controls="projectConversationMenu" aria-expanded="false">
+                <svg class="project-conversation-icon project-conversation-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m6.1 10.2.8-5.3 3.8 3.2c.9-.2 1.8-.2 2.7 0l3.8-3.2.8 5.3c1.2 1.2 1.9 2.7 1.9 4.3 0 4-3.5 5.7-7.9 5.7s-7.9-1.7-7.9-5.7c0-1.6.7-3.1 2-4.3Z" />
+                  <path d="M7.1 15.2c2.8-2.7 7.2-3.6 11.6-2.1" />
+                </svg>
+              </button>
+              <strong id="projectConversationTitle" style="grid-column: 2">最近对话</strong>
+              <div class="project-conversation-head-actions" style="grid-column: 3">
+                <button id="projectConversationHistoryButton" type="button" aria-label="查看对话记录" title="对话记录">
+                  <svg class="project-conversation-icon project-conversation-history-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7h11M8 12h11M8 17h11"/><circle cx="4.5" cy="7" r=".8"/><circle cx="4.5" cy="12" r=".8"/><circle cx="4.5" cy="17" r=".8"/></svg>
+                  <svg class="project-conversation-icon project-conversation-back-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7"/><path d="M8 12h10"/></svg>
+                </button>
+                <button id="projectConversationClose" type="button" aria-label="收起项目对话" title="收起">
+                  <svg class="project-conversation-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg>
+                </button>
+              </div>
+              <nav id="projectConversationMenu" class="project-conversation-menu" aria-label="项目对话菜单" hidden>
+                <button type="button" data-project-conversation-action="home"><span aria-hidden="true"><svg class="project-conversation-icon" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v8.5H14v-5h-4v5H4Z"/></svg></span>首页</button>
+                <button type="button" data-project-conversation-action="history"><span aria-hidden="true"><svg class="project-conversation-icon" viewBox="0 0 24 24"><path d="M8 7h11M8 12h11M8 17h11"/><circle cx="4.5" cy="7" r=".8"/><circle cx="4.5" cy="12" r=".8"/><circle cx="4.5" cy="17" r=".8"/></svg></span>最近对话</button>
+                <button type="button" data-project-conversation-action="projects"><span aria-hidden="true"><svg class="project-conversation-icon" viewBox="0 0 24 24"><path d="M4 6.5h6l1.7 2H20v9.5H4Z"/></svg></span>画布</button>
+                <button type="button" data-project-conversation-action="assets"><span aria-hidden="true"><svg class="project-conversation-icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="m7 16 3.5-4 2.5 3 2-2 2 3"/></svg></span>资产库</button>
+              </nav>
+            </header>
+            <div id="projectConversationHost" class="agent-workspace-view-host"></div>
+          </aside>
+        </section>
+
+        <section id="videoGenerationView" class="tool-view" hidden aria-hidden="true"></section>
+
+        <section id="storyWorkflowView" class="tool-view" hidden aria-hidden="true">
+          <div class="story-workflow-page">
+            <header class="story-workflow-hero">
+              <div>
+                <span class="story-workflow-kicker">AI COMIC DIRECTOR</span>
+                <h1>先把故事讲清楚，再让画面动起来</h1>
+                <p>六个确认关卡从剧情证据推进到视觉设定、静态粗剪和正式动态化。粗剪由关键帧、时间轴、临时声音与字幕合成，不会自动触发付费视频生成。</p>
+              </div>
+            </header>
+
+            <nav id="storyWorkflowStages" class="story-workflow-stages" aria-label="漫剧工作流阶段">
+              <button class="active" type="button" data-story-stage="story"><span>01</span><strong>故事诊断</strong><small>3 个导演方案</small></button>
+              <button type="button" data-story-stage="storyboard" disabled><span>02</span><strong>分镜与状态</strong><small>6—8 个镜头</small></button>
+              <button type="button" data-story-stage="visuals" disabled><span>03</span><strong>视觉设定</strong><small>角色与关键帧</small></button>
+              <button type="button" data-story-stage="roughcut" disabled><span>04</span><strong>静态粗剪</strong><small>可播放 MP4</small></button>
+              <button type="button" data-story-stage="prompts" disabled><span>05</span><strong>平台提示词</strong><small>正式动态化</small></button>
+              <button type="button" data-story-stage="acceptance" disabled><span>06</span><strong>验收交付</strong><small>失败规则库</small></button>
+            </nav>
+
+            <div class="story-workflow-layout">
+              <aside class="story-workflow-input-panel">
+                <div class="story-workflow-record-tools">
+                  <label for="storyWorkflowRecordSelect">任务记录</label>
+                  <div>
+                    <select id="storyWorkflowRecordSelect" aria-label="选择漫剧工作流记录"><option value="">暂无记录</option></select>
+                    <button id="storyWorkflowNewButton" type="button">新建任务</button>
+                  </div>
+                  <div id="storyWorkflowTaskList" class="workflow-task-list" aria-label="漫剧工作流任务记录"></div>
+                </div>
+                <div class="story-workflow-panel-heading">
+                  <span id="storyWorkflowStageEyebrow">阶段 01</span>
+                  <h2 id="storyWorkflowStageTitle">故事诊断</h2>
+                  <p id="storyWorkflowStageHint">输入故事，提取人物、空间、道具和状态变化，并给出三种导演处理方案。</p>
+                </div>
+
+                <label class="story-workflow-field" for="storyWorkflowSource">
+                  <span>故事或剧情梗概 <em id="storyWorkflowSourceCount">0 / 12000</em></span>
+                  <textarea id="storyWorkflowSource" maxlength="12000" rows="12" placeholder="例如：凌晨，独居女人回到家，把唯一一串钥匙放进玄关托盘……"></textarea>
+                </label>
+
+                <label class="story-workflow-field" for="storyWorkflowPlatform">
+                  <span>目标视频平台</span>
+                  <select id="storyWorkflowPlatform">
+                    <option value="generic">通用视频模型</option>
+                    <option value="kling">可灵</option>
+                    <option value="jimeng">即梦</option>
+                    <option value="runway">Runway</option>
+                    <option value="veo-flow">Veo / Flow</option>
+                  </select>
+                </label>
+
+                <label class="story-workflow-field" for="storyWorkflowFeedback">
+                  <span>本轮调整意见 <em>可选</em></span>
+                  <textarea id="storyWorkflowFeedback" maxlength="4000" rows="4" placeholder="只写需要修正的内容，例如：结尾必须看到锁芯从外侧转动。"></textarea>
+                </label>
+
+                <div id="storyWorkflowVisualAssetControls" class="story-workflow-asset-controls" hidden>
+                  <button id="storyWorkflowVisualAssetButton" type="button">从资产库选择视觉参考</button>
+                  <span id="storyWorkflowVisualAssetStatus">0 / 4 张</span>
+                </div>
+
+                <section id="storyWorkflowRoughcutControls" class="story-roughcut-controls" hidden>
+                  <div class="story-roughcut-control-heading">
+                    <strong>粗剪素材</strong>
+                    <small>不会自动生图，请上传每个镜头的关键帧</small>
+                  </div>
+                  <label class="story-workflow-field" for="storyWorkflowRoughcutImages">
+                    <span>逐镜关键帧 <em id="storyWorkflowRoughcutImageStatus">尚未选择</em></span>
+                    <input id="storyWorkflowRoughcutImages" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+                  </label>
+                  <button id="storyWorkflowRoughcutAssetButton" type="button">从资产库补充逐镜关键帧</button>
+                  <ol id="storyWorkflowRoughcutSlotList" class="story-roughcut-slot-list" aria-label="粗剪镜头素材顺序"></ol>
+                  <label class="story-workflow-field" for="storyWorkflowRoughcutAudio">
+                    <span>临时声音 <em>可选，留空即静音</em></span>
+                    <input id="storyWorkflowRoughcutAudio" type="file" accept="audio/mpeg,audio/wav,audio/mp4,audio/ogg,audio/aac" />
+                  </label>
+                  <label class="story-roughcut-checkbox" for="storyWorkflowRoughcutSubtitles">
+                    <input id="storyWorkflowRoughcutSubtitles" type="checkbox" checked />
+                    <span>把时间轴字幕烧录进视频</span>
+                  </label>
+                  <button id="storyWorkflowRoughcutRenderButton" class="story-roughcut-render" type="button" disabled>合成可播放粗剪</button>
+                  <p id="storyWorkflowRoughcutRenderStatus" class="story-roughcut-render-status">先生成粗剪时间轴，再上传全部关键帧。</p>
+                </section>
+
+                <button id="storyWorkflowRunButton" class="story-workflow-primary-action" type="button">生成故事诊断</button>
+                <p id="storyWorkflowStatus" class="story-workflow-status" aria-live="polite">输入完成后，从故事诊断开始。</p>
+              </aside>
+
+              <main class="story-workflow-output-panel">
+                <div id="storyWorkflowEmpty" class="story-workflow-empty">
+                  <span aria-hidden="true">00:00</span>
+                  <h2>场记板还没有落下</h2>
+                  <p>先输入一个 30—45 秒能讲清的故事。系统会把抽象情绪改写成可见证据。</p>
+                </div>
+                <div id="storyWorkflowLoading" class="story-workflow-loading" hidden>
+                  <span class="story-workflow-loader" aria-hidden="true"></span>
+                  <strong>Sol High 正在整理当前阶段</strong>
+                  <p>失败时只在同一模型上重试一次，不会触发任何视频生成费用。</p>
+                </div>
+                <div id="storyWorkflowResult" class="story-workflow-result" hidden>
+                  <div id="storyWorkflowResultContent"></div>
+                  <div class="story-workflow-review">
+                    <label class="story-workflow-direction-field" for="storyWorkflowDirectionSelect" hidden>
+                      <span>选择要锁定的导演方案</span>
+                      <select id="storyWorkflowDirectionSelect"></select>
+                    </label>
+                    <button id="storyWorkflowApproveButton" type="button">确认故事与导演方案</button>
+                    <button id="storyWorkflowCopyButton" type="button" hidden>复制完整工作流文档</button>
+                  </div>
+                </div>
+              </main>
+            </div>
+          </div>
+        </section>
+
+        <section id="videoWorkflowView" class="tool-view" hidden aria-hidden="true">
+          <div class="video-workflow-page">
+            <header class="video-workflow-hero">
+              <div>
+                <span class="video-workflow-kicker">LOCAL PRODUCTION CONTROL</span>
+                <h1>生产中枢</h1>
+                <p>主站只负责账号、页面和素材选择；本地中枢保存检查点、审批、工具调用、零费用记录、质检和制作报告。</p>
+              </div>
+              <div class="video-workflow-service-box">
+                <span id="videoWorkflowService" class="video-workflow-service offline">中枢离线</span>
+                <button id="videoWorkflowRefresh" type="button">刷新并继续</button>
+              </div>
+            </header>
+
+            <section class="video-workflow-project-bar">
+              <label>
+                <span>当前项目</span>
+                <select id="videoWorkflowProjectSelect"><option value="">暂无视频项目</option></select>
+              </label>
+              <button id="videoWorkflowDelete" class="danger" type="button" disabled>删除项目</button>
+              <strong id="videoWorkflowSummary">尚未选择视频项目</strong>
+            </section>
+
+            <div class="video-workflow-layout">
+              <aside class="video-workflow-control">
+                <section>
+                  <header><span>01</span><h2>新建或导入</h2></header>
+                  <label><span>项目名称</span><input id="videoWorkflowTitle" maxlength="120" placeholder="例如：至纯之血第一集" /></label>
+                  <label><span>视频需求</span><textarea id="videoWorkflowRequirement" rows="5" maxlength="8000" placeholder="说明受众、风格、比例、时长和必须保留的内容"></textarea></label>
+                  <div class="video-workflow-inline">
+                    <label><span>比例</span><select id="videoWorkflowRatio"><option>9:16</option><option>16:9</option></select></label>
+                    <label><span>时长（秒）</span><input id="videoWorkflowDuration" type="number" min="1" max="3600" value="30" /></label>
+                  </div>
+                  <button id="videoWorkflowCreate" class="primary" type="button">创建视频项目</button>
+                  <div class="video-workflow-import">
+                    <select id="videoWorkflowStorySelect"><option value="">选择已审批的漫剧记录</option></select>
+                    <button id="videoWorkflowImportStory" type="button">复制到视频制作</button>
+                  </div>
+                </section>
+
+                <section>
+                  <header><span>02</span><h2>提交阶段产物</h2></header>
+                  <label><span>阶段</span>
+                    <select id="videoWorkflowStageSelect">
+                      <option value="requirements">需求确认</option>
+                      <option value="script">剧本审批</option>
+                      <option value="shots">镜头表审批</option>
+                      <option value="assets">本地素材登记</option>
+                      <option value="edit_plan">剪辑计划审批</option>
+                    </select>
+                  </label>
+                  <label><span>产物 JSON</span><textarea id="videoWorkflowStagePayload" rows="8">{}</textarea></label>
+                  <button id="videoWorkflowSubmitStage" class="primary" type="button" disabled>提交阶段产物</button>
+                </section>
+
+                <section>
+                  <header><span>03</span><h2>人工审批</h2></header>
+                  <label><span>审批阶段</span>
+                    <select id="videoWorkflowApprovalStage">
+                      <option value="requirements">需求确认</option>
+                      <option value="script">剧本审批</option>
+                      <option value="shots">镜头表审批</option>
+                      <option value="edit_plan">剪辑计划审批</option>
+                      <option value="final_acceptance">最终验收</option>
+                    </select>
+                  </label>
+                  <label><span>意见</span><textarea id="videoWorkflowApprovalComment" rows="3" maxlength="2000" placeholder="批准说明或驳回修改意见"></textarea></label>
+                  <div class="video-workflow-inline-actions">
+                    <button id="videoWorkflowReject" class="danger" type="button" disabled>驳回</button>
+                    <button id="videoWorkflowApprove" class="primary" type="button" disabled>批准</button>
+                  </div>
+                </section>
+
+                <section>
+                  <header><span>04</span><h2>执行本地工具</h2></header>
+                  <label><span>零费用工具</span>
+                    <select id="videoWorkflowToolSelect">
+                      <option value="ffmpeg_render">FFmpeg 本地视频合成</option>
+                      <option value="video_quality_check">本地视频质量检查</option>
+                      <option value="report_generate">制作报告生成</option>
+                    </select>
+                  </label>
+                  <button id="videoWorkflowRunTool" class="primary" type="button" disabled>执行本地工具</button>
+                </section>
+              </aside>
+
+              <main class="video-workflow-board">
+                <p id="videoWorkflowStatus" class="video-workflow-status" aria-live="polite">正在检查本地中枢…</p>
+                <div id="videoWorkflowStages" class="video-workflow-stages"></div>
+                <div id="videoWorkflowDetail" class="video-workflow-detail">
+                  创建项目或从漫剧工作流导入后，这里会展示检查点、审批、错误、成本、质检和报告。
+                </div>
+              </main>
+            </div>
+          </div>
+
+          <dialog id="videoWorkflowAssetPicker" class="video-workflow-asset-dialog">
+            <header><div><span>LOCAL ASSET COPY</span><h2>从资产库登记本地素材</h2></div></header>
+            <p>后端会重新验证账号和受控原图，并复制到项目交换区；不会修改资产库源记录。</p>
+            <div id="videoWorkflowAssetList" class="video-workflow-asset-list"></div>
+            <footer>
+              <button id="videoWorkflowAssetCancel" type="button">取消</button>
+              <button id="videoWorkflowAssetSubmit" class="primary" type="button">登记所选素材</button>
+            </footer>
+          </dialog>
+        </section>
+        <section id="assetLibraryTrashView" class="tool-view asset-library-tool-view" aria-label="资产库回收站"></section>
+
+        <div class="hidden-runtime">
+          <p id="taskId">还没有任务</p>
+          <a id="download" href="#" target="_blank" rel="noreferrer">打开原图</a>
+          <div id="canvas"></div>
+          <pre id="raw">{}</pre>
+        </div>
+      </div>
+
+      <dialog id="chatDialog" class="chat-dialog" aria-labelledby="chatDialogTitle">
+        <div class="chat-dialog-shell">
+          <header class="chat-dialog-topbar">
+            <div class="chat-dialog-brand">
+              <span class="chat-dialog-mark" aria-hidden="true">飞</span>
+              <div><strong id="chatDialogTitle">飞鸽消息</strong><small>绘猫猫创作空间的实时聊天室</small></div>
+            </div>
+            <div class="chat-dialog-window-actions">
+              <button id="chatRefresh" type="button" title="刷新消息" aria-label="刷新飞鸽消息">↻</button>
+              <button id="chatDialogClose" type="button" title="关闭" aria-label="关闭飞鸽消息">×</button>
+            </div>
+          </header>
+          <div class="chat-dialog-layout">
+            <aside class="chat-room-rail" aria-label="飞鸽聊天室">
+              <label class="chat-room-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="搜索消息" disabled aria-label="搜索消息即将开放" /></label>
+              <div class="chat-room-section-label">聊天室</div>
+              <button class="chat-room-card is-active" type="button" aria-current="true">
+                <span class="chat-room-avatar" aria-hidden="true">飞</span>
+                <span><strong>飞鸽大厅</strong><small>单一实时聊天室</small></span>
+                <i aria-hidden="true"></i>
+              </button>
+              <div class="chat-room-note"><span aria-hidden="true">●</span><p><strong>实时连接</strong><small>新消息会显示在右上角浮标</small></p></div>
+            </aside>
+            <section class="chat-page">
+              <div class="chat-header">
+                <div><h2>飞鸽大厅</h2><p id="chatStatus">正在连接...</p></div>
+              </div>
+              <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+              <div id="chatImagePreview" class="chat-image-preview" hidden></div>
+              <form id="chatForm" class="chat-form">
+                <input id="chatName" type="text" maxlength="24" placeholder="昵称" aria-label="聊天昵称" />
+                <div class="chat-composer-field"><input id="chatInput" type="text" maxlength="1000" placeholder="输入消息…" autocomplete="off" /></div>
+                <button id="chatImageButton" class="chat-icon-button chat-attach-button" type="button" aria-label="添加图片" title="添加图片">
+                  <svg class="chat-action-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="13" height="15" rx="2.5"/><path d="m6.5 15 3-3 2.5 2.5 2-2 2.5 2.5M19.5 8v6M16.5 11h6"/></svg>
+                </button>
+                <button id="chatSendButton" class="chat-icon-button chat-send-button" type="submit" aria-label="发送消息">
+                  <svg class="chat-action-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 15-7-4.6 14-3.1-5.4L4 12Z"/><path d="m11.3 13.6 7.7-8.6"/></svg>
+                </button>
+                <input id="chatImageFile" type="file" accept="image/*" hidden />
+              </form>
+            </section>
+          </div>
+        </div>
+      </dialog>
+
+      <div id="imageViewer" class="image-viewer image-viewer-v3" hidden>
+        <div class="viewer-toolbar">
+          <span>图片预览</span>
+          <div class="viewer-controls" role="toolbar" aria-label="图片缩放控制">
+            <button type="button" data-viewer-action="zoom-out" aria-label="缩小">−</button>
+            <output id="viewerScale" aria-live="polite">100%</output>
+            <button type="button" data-viewer-action="zoom-in" aria-label="放大">＋</button>
+            <button type="button" data-viewer-action="actual">100%</button>
+            <button type="button" data-viewer-action="fit">适应窗口</button>
+            <button id="viewerClose" type="button">关闭</button>
+          </div>
+        </div>
+        <button id="viewerBackdrop" class="viewer-backdrop" type="button" aria-label="关闭预览"></button>
+        <div id="viewerStage" class="viewer-stage" aria-label="原图预览区域">
+          <div id="viewerStatus" class="viewer-status" role="status">正在准备清晰预览…</div>
+          <img id="viewerImage" alt="原图预览" draggable="false" />
+        </div>
+      </div>
+
+      <div id="referencePicker" class="reference-picker" hidden>
+        <button id="referencePickerBackdrop" class="reference-picker-backdrop" type="button" aria-label="关闭参考图库"></button>
+        <section class="reference-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="referencePickerTitle">
+          <header class="reference-picker-header">
+            <div>
+              <span>REFERENCE LIBRARY</span>
+              <h2 id="referencePickerTitle">选择参考图</h2>
+              <p>从历史参考图、资产库或本地图片中组合本次参考。</p>
+            </div>
+            <button id="referencePickerClose" class="reference-picker-close" type="button" aria-label="关闭">×</button>
+          </header>
+          <div class="reference-picker-tabs" role="tablist" aria-label="参考图来源">
+            <button id="referencePickerHistoryTab" type="button" role="tab" aria-selected="true">历史参考图</button>
+            <button id="referencePickerAssetTab" type="button" role="tab" aria-selected="false">资产库</button>
+            <button id="referencePickerManageAssets" type="button">管理资产库</button>
+            <span id="referencePickerCount">已选 0/14</span>
+          </div>
+          <section id="referencePickerHistoryPanel" class="reference-picker-panel" role="tabpanel">
+            <div class="reference-picker-bar">
+              <strong>全局参考图历史</strong>
+              <small>点击图片选择或取消，左上角按钮查看大图</small>
+            </div>
+            <div id="referencePickerGallery" class="reference-picker-gallery"></div>
+          </section>
+          <section id="referencePickerAssetPanel" class="reference-picker-panel" role="tabpanel" hidden>
+            <div class="reference-picker-asset-toolbar">
+              <select id="referencePickerAssetCategory" aria-label="资产分类">
+                <option value="">全部分类</option>
+              </select>
+              <input id="referencePickerAssetSearch" type="search" maxlength="120" placeholder="搜索资产名称或标签" />
+              <button id="referencePickerAssetSearchButton" type="button">搜索</button>
+            </div>
+            <div id="referencePickerAssetGallery" class="reference-picker-gallery reference-picker-asset-gallery"></div>
+          </section>
+          <footer class="reference-picker-footer">
+            <p id="referencePickerStatus">正在读取当前模式的参考图限制…</p>
+            <div>
+              <button id="referencePickerCancel" type="button">取消</button>
+              <button id="referencePickerConfirm" type="button" disabled>应用选择</button>
+            </div>
+          </footer>
+        </section>
+      </div>
+    </main>
+
+    <script src="/app-image-v3.js?v=20261202-jimeng-visual-v3" type="module"></script>
+
+    <dialog id="generationModelDialog" class="generation-model-dialog" aria-labelledby="generationModelTitle">
+      <header class="generation-model-header"><div><h2 id="generationModelTitle">选择模型</h2><span id="generationModelCount"></span></div><button type="button" data-model-dismiss aria-label="关闭模型选择">×</button></header>
+      <div class="generation-model-grid" role="radiogroup" aria-label="生图模型"></div>
+      <footer class="generation-model-footer"><button type="button" data-model-dismiss>取消</button></footer>
+    </dialog>
+  </body>
+</html>
