@@ -1,0 +1,54 @@
+{
+  "name": "unity-texture-remap-tool",
+  "id": "xx-tools.unity-texture-remap-tool",
+  "display_name": "Unity贴图重映射工具",
+  "description": "Unity texture remap and static prop atlas editor tool. It bakes a source BaseColor texture to a same-shape target model UV, and can generate BaseColor/Mask/Normal atlases for selected scene MeshRenderer props.",
+  "language": "zh-CN",
+  "type": "unity-editor-tool",
+  "repository_name": "unity-texture-remap-tool",
+  "unity_menu": "Tools/Xx工具箱/Unity贴图重映射工具/贴图重映射",
+  "unity_menus": [
+    "Tools/Xx工具箱/Unity贴图重映射工具/贴图重映射",
+    "Tools/Xx工具箱/Unity贴图重映射工具/批量合图"
+  ],
+  "main_assets_path": "Assets/TextureRemapTool",
+  "features": [
+    {
+      "id": "texture_remap",
+      "display_name": "贴图重映射",
+      "summary": "通过 Blender 后台把源模型 BaseColor 烘焙到目标模型已有 UV。"
+    },
+    {
+      "id": "scene_prop_batch_atlas",
+      "display_name": "场景小物件批量合图",
+      "summary": "纯 Unity 侧收集当前场景选中的 MeshRenderer 小物件，生成 BaseColor、Mask、Normal 图集、Mesh UV 副本和共享材质；默认输出到当前场景资源目录，也支持手动选择 Project 内目录。",
+      "requires_blender": false
+    }
+  ],
+  "dependencies": {
+    "blender_backend": {
+      "name": "blender-backend-base",
+      "display_name": "Blender 后台处理插件底座",
+      "repository": "https://api.example.invalid/",
+      "clone_url": "https://api.example.invalid/",
+      "default_local_path": "public-example/BlenderBackend",
+      "required_files": [
+        ".git",
+        "scripts/run_task.ps1"
+      ],
+      "ensure_script": "scripts/ensure_blender_backend.ps1",
+      "policy": {
+        "reuse_existing_backend": true,
+        "clone_if_missing": true,
+        "overwrite_existing_path": false,
+        "allow_embedded_backend_as_formal_deploy": false
+      }
+    }
+  },
+  "runtime": {
+    "requires_blender": true,
+    "default_blender_path": "T:\\Program Files\\Blender Foundation\\Blender 4.0\\blender.exe",
+    "backend_task": "texture_auto_mapping",
+    "fallback_script": "Assets/TextureRemapTool/Editor/Blender/texture_remap_bake.py"
+  }
+}

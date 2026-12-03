@@ -1,0 +1,14 @@
+.venv/
+.runtime/
+__pycache__/
+*.pyc
+data/raw/*.csv
+data/processed/*.csv
+reports/*.csv
+reports/*.json
+build/
+dist/
+*.spec
+data/metals_monitor/*.sqlite3
+*.png
+design_options.html

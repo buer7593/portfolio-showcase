@@ -1,0 +1,28 @@
+{
+  "name": "smart-mesh-generation",
+  "id": "xx-tools.smart-mesh-generation",
+  "display_name": "\u667a\u80fd\u7f51\u683c\u8d44\u4ea7\u751f\u6210\u6d41\u7a0b",
+  "description": "Unity smart mesh, hybrid 3D, Blender decimate and safe-process editor toolset.",
+  "language": "zh-CN",
+  "type": "unity-editor-tool",
+  "dependencies": {
+    "blender_backend": {
+      "name": "blender-backend-base",
+      "display_name": "Blender \u540e\u53f0\u5904\u7406\u63d2\u4ef6\u5e95\u5ea7",
+      "repository": "https://api.example.invalid/",
+      "clone_url": "https://api.example.invalid/",
+      "default_local_path": "public-example/BlenderBackend",
+      "required_files": [
+        ".git",
+        "scripts/run_task.ps1"
+      ],
+      "ensure_script": "scripts/ensure_blender_backend.ps1",
+      "policy": {
+        "reuse_existing_backend": true,
+        "clone_if_missing": true,
+        "overwrite_existing_path": false,
+        "allow_embedded_backend_as_formal_deploy": false
+      }
+    }
+  }
+}

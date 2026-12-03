@@ -1,0 +1,8 @@
+﻿{
+    "apply_transform":  true,
+    "recalc_normals":  true,
+    "cleanup_loose":  true,
+    "export_model":  true,
+    "input_model":  "examples/sample_model.fbx",
+    "output_model":  "examples/sample_model_check_reset.fbx"
+}

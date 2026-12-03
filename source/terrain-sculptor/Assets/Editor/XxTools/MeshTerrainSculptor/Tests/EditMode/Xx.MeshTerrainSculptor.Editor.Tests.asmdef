@@ -1,0 +1,13 @@
+{
+  "name": "Xx.MeshTerrainSculptor.Editor.Tests",
+  "rootNamespace": "XxTools.MeshTerrainSculptor.Tests",
+  "references": [
+    "Xx.MeshTerrainSculptor.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

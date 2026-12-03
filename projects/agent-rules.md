@@ -6,8 +6,8 @@
 
 ## 源码与资料
 
-本页关联独立脱敏副本，文件范围和验证信息见副本说明。
+本页关联按原仓目录整理的独立脱敏展示仓。
 
-[浏览脱敏规则或配置](../source/agent-rules/README.md)
+[浏览脱敏规则或配置](https://github.com/buer7593/codex-global-rules-showcase)
 
 [返回项目目录](../README.md)

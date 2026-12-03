@@ -1,0 +1,7 @@
+{
+  "name": "Xx.MeshTerrainSculptor.Editor",
+  "rootNamespace": "XxTools.MeshTerrainSculptor",
+  "includePlatforms": [
+    "Editor"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/Rulesobeyer/Optimized-Tris-to-Quads-Converter",
+  "revision": "1e1cdb1aaf55bb3e222cd8ecf7233f9065af392c",
+  "retrieved_at": "2026-10-13",
+  "sha256": {
+    "__init__.py": "376610cab8224e86e965c6cf9b648729cd7ed392cff52c33c8b9df6813b592fc",
+    "LICENSE": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+    "README.md": "9286fac2e3bd7f4ae6363cc8dd015fa6a939e660e1ec95a601f4c22e50431dd3"
+  }
+}

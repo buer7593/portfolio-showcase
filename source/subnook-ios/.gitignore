@@ -1,0 +1,19 @@
+# 上游 Android 仓库是独立来源，保持为只读克隆
+/upstream/
+
+# 本地构建和交付压缩包
+/ios/build/
+*.xcarchive
+*.ipa
+*.mobileprovision
+/SubnookIOS-iOS-MVP.zip
+/artifacts/
+/build-debug-*/
+
+# 本地回答页面和临时目录
+/ios/*.html
+/.tmp/
+.DS_Store
+
+/artifacts/
+

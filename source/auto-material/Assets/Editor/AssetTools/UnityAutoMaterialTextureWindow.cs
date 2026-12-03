@@ -429,10 +429,10 @@ public sealed class UnityAutoMaterialTextureWindow : EditorWindow
             return;
         }
 
-        var shader = Shader.Find("Example/Env_Lit");
+        var shader = Shader.Find("SampleProject/Env_Lit");
         if (shader == null)
         {
-            EditorUtility.DisplayDialog(WindowTitle, "没有找到 Shader: Example/Env_Lit", "OK");
+            EditorUtility.DisplayDialog(WindowTitle, "没有找到 Shader: SampleProject/Env_Lit", "OK");
             return;
         }
 

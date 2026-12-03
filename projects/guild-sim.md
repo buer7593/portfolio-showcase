@@ -6,8 +6,8 @@ Unity 俯视角据点经营原型。
 
 ## 源码与资料
 
-本页关联独立脱敏副本，文件范围和验证信息见副本说明。
+本页关联按原仓目录整理的独立脱敏展示仓。
 
-[浏览脱敏源码与说明](../source/guild-sim/README.md)
+[浏览脱敏源码与说明](https://github.com/buer7593/guild-sim-showcase)
 
 [返回项目目录](../README.md)

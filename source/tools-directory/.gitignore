@@ -1,0 +1,51 @@
+# Local management state
+.agents/
+.codex/
+.playwright-cli/
+.superpowers/
+.tools_runtime/
+
+# Local scratch/worktree folders
+.worktrees/
+worktrees/
+提效工具目录同步器/logs/
+提效工具目录同步器/build/
+提效工具目录同步器/dist/
+提效工具目录同步器/__pycache__/
+提效工具目录同步器/*.spec
+周报整理规则技能/.learnings/
+__pycache__/
+*.pyc
+*/__pycache__/
+*/*.pyc
+
+# OS/editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+~$*
+
+# Defense-in-depth for accidental root-level Unity/cache output.
+# Tool source directories are managed as submodules, so these rules should only
+# catch stray generated folders created directly under the root repository.
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+MemoryCaptures/
+*.csproj
+*.sln
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb

@@ -1,0 +1,7 @@
+{
+  "name": "Xx.MeshLatticeSculptor.Editor.Tests",
+  "rootNamespace": "XxTools.MeshLatticeSculptor.Tests",
+  "references": ["Xx.MeshLatticeSculptor.Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "includePlatforms": ["Editor"]
+}

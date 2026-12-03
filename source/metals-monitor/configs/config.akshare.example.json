@@ -1,0 +1,52 @@
+{
+  "data": {
+    "source": "akshare",
+    "start_date": "2018-01-01",
+    "end_date": "today",
+    "symbols": [
+      "000001",
+      "000002",
+      "000063",
+      "000333",
+      "000651",
+      "000858",
+      "002415",
+      "002594",
+      "300059",
+      "300750",
+      "600000",
+      "600030",
+      "600036",
+      "600276",
+      "600309",
+      "600519",
+      "600887",
+      "601318",
+      "601398",
+      "601888"
+    ],
+    "adjust": "qfq",
+    "seed": 42,
+    "n_stocks": 80
+  },
+  "features": {
+    "min_history_days": 60
+  },
+  "label": {
+    "horizon_days": 5
+  },
+  "model": {
+    "train_end": "2023-12-31",
+    "valid_end": "2024-12-31",
+    "random_state": 42
+  },
+  "backtest": {
+    "start_date": "2025-01-01",
+    "end_date": "today",
+    "initial_cash": 1000000,
+    "rebalance_days": 5,
+    "top_n": 10,
+    "commission_rate": 0.0003,
+    "slippage_rate": 0.0005
+  }
+}

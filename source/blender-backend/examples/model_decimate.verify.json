@@ -1,0 +1,8 @@
+﻿{
+    "target_triangles":  12,
+    "input_model":  "examples/sample_model.fbx",
+    "preserve_uvs":  false,
+    "decimate_script":  "examples/verify_decimate_script.py",
+    "ratio":  0.5,
+    "output_model":  "examples/sample_model_Decimated.fbx"
+}

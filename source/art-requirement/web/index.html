@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目需求拆解与研发协同平台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./platform.css">
+  <link rel="stylesheet" href="./tapd.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="appSidebar" class="app-sidebar" aria-label="应用导航">
+      <div class="app-brand">
+        <span class="app-mark" aria-hidden="true">NX</span>
+        <span class="brand-copy">
+          <strong>研发协同平台</strong>
+          <small>v0.8.3</small>
+        </span>
+        <button id="sidebarClose" class="tapd-drawer-close" type="button" aria-label="关闭项目菜单">×</button>
+      </div>
+
+      <section class="sidebar-projects" aria-labelledby="sidebarProjectsTitle">
+        <div class="sidebar-section-heading">
+          <strong id="sidebarProjectsTitle">项目</strong>
+          <span id="sidebarProjectCount">0</span>
+        </div>
+        <div id="sidebarProjectList" class="sidebar-project-list" aria-label="项目列表"></div>
+      </section>
+
+      <nav class="sidebar-settings" aria-label="设置">
+        <a id="sidebarSettingsLink" class="sidebar-settings-link" href="#project/0/settings" data-project-view="settings">
+          <span class="sidebar-settings-icon" aria-hidden="true">⚙</span>
+          <span><strong>项目设置</strong><small>项目、成员与权限</small></span>
+        </a>
+      </nav>
+    </aside>
+
+    <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="关闭导航" hidden></button>
+
+    <div class="app-stage">
+      <header class="mobile-app-bar">
+        <button id="mobileNavToggle" class="icon-button" type="button" aria-controls="appSidebar" aria-expanded="false" aria-label="打开导航">☰</button>
+        <strong>研发协同平台</strong>
+        <span>v0.8.3</span>
+      </header>
+
+      <header id="platformTopbar" class="platform-topbar">
+        <div class="tapd-topbar-main">
+          <button id="tapdNavToggle" class="tapd-menu-button" type="button" aria-controls="appSidebar" aria-expanded="false" aria-label="打开项目菜单">☰</button>
+          <a class="tapd-product-name" href="#workspace"><strong id="tapdTopProjectName">研发协同平台</strong></a>
+          <button class="tapd-add-button" type="button" data-project-view="requirements" aria-label="新建项目需求">＋</button>
+          <nav class="tapd-top-navigation" aria-label="项目全局模块">
+            <span class="tapd-nav-scope-label">项目</span>
+            <a href="#project/0/overview" data-project-view="overview">项目概览</a>
+            <a href="#project/0/reports" data-project-view="reports">项目驾驶舱</a>
+            <a href="#project/0/requirements" data-project-view="requirements">项目需求</a>
+            <a href="#project/0/schedule" data-project-view="schedule">迭代管理</a>
+            <a href="#project/0/work-items" data-project-view="work-items">项目工作项</a>
+            <a href="#project/0/quality" data-project-view="quality">测试管理</a>
+            <a href="#project/0/memory" data-project-view="memory">项目文档</a>
+            <button type="button">搜索</button>
+            <button type="button">通知</button>
+            <a href="#project/0/quality" data-project-view="quality">审批</a>
+            <button type="button">更多⌄</button>
+          </nav>
+        </div>
+        <div class="topbar-tools">
+          <span class="tapd-version-badge">本地平台&nbsp; v0.8.3</span>
+          <button class="topbar-icon" type="button" aria-label="通知">♧<span class="notification-dot"></span></button>
+          <label class="sr-only" for="platformUserSelect">当前协作者</label>
+          <select id="platformUserSelect" class="user-select" aria-label="当前协作者"></select>
+          <span id="platformRoleBadge" class="status-chip">加载中</span>
+          <button class="tapd-ai-button" type="button" data-project-view="requirements">▣ AI 助手</button>
+        </div>
+      </header>
+
+      <div id="uiMessage" class="ui-message global-message" role="status" aria-live="polite" hidden></div>
+
+      <main class="app-main">
+        <section id="workspaceView" class="view-shell workspace-view" aria-labelledby="workspaceTitle">
+          <header class="workspace-header">
+            <div><p class="eyebrow">MY WORKSPACE</p><h1 id="workspaceTitle">我的工作台</h1><p class="view-description">先查看全局待办和项目进度，再进入具体项目开展工作。</p></div>
+            <details class="workspace-create-popover"><summary class="button primary">＋ 新建项目</summary><form id="workspaceProjectCreateForm" class="compact-form"><label>项目名称<input name="name" required placeholder="例如：新版本主城升级"></label><label>项目说明<textarea name="description" rows="3" placeholder="说明目标和协作范围"></textarea></label><button class="button primary" type="submit">创建并进入项目</button></form></details>
+          </header>
+          <section id="workspaceSummary" class="workspace-summary" aria-label="项目组合统计"></section>
+          <div class="workspace-section-heading"><div><p class="eyebrow">PROJECTS</p><h2>我的项目</h2></div><span id="workspaceProjectCount" class="status-chip">0 个项目</span></div>
+          <section id="workspaceProjectGrid" class="workspace-project-grid" aria-label="项目列表"></section>
+          <div class="workspace-bottom-grid">
+            <section class="platform-card"><div class="panel-heading"><div><p class="eyebrow">MY WORK</p><h2>我的待办</h2></div></div><div id="workspaceMyWork" class="entity-list"></div></section>
+            <section class="platform-card"><div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>项目动态</h2></div></div><div id="workspaceActivity" class="audit-list"></div></section>
+          </div>
+        </section>
+
+        <section id="dashboardView" class="view-shell dashboard-view" data-navigation-scope="project" aria-labelledby="dashboardTitle">
+          <aside id="projectIterationRail" class="tapd-project-rail" aria-label="项目迭代导航">
+            <div class="tapd-rail-actions"><button type="button" data-project-view="requirements">＋ 新建</button><button type="button">◉ 视图：所有的⌄</button></div>
+            <label class="tapd-rail-search"><span>⌕</span><input type="search" placeholder="筛选迭代" aria-label="筛选迭代"></label>
+            <button class="tapd-planning-entry" type="button" data-project-view="schedule">☷ <span>待规划</span></button>
+            <div id="tapdIterationList" class="tapd-iteration-list"></div>
+          </aside>
+
+          <header class="platform-page-heading">
+            <div class="tapd-project-heading">
+              <p id="platformEyebrow" class="eyebrow">PROJECT WORKSPACE</p>
+              <div class="tapd-project-title-row"><h1 id="tapdProjectHeaderName">正在加载项目</h1><span id="tapdProjectStatus" class="status-chip active">进行中</span><small id="tapdProjectRange">—</small></div>
+              <div class="tapd-project-progress-row"><strong id="tapdProjectProgressText">0%</strong><span class="tapd-project-progress-track"><span id="tapdProjectProgress" style="width:0%"></span></span><span id="tapdProjectCount">数量 0/0</span></div>
+              <h2 id="dashboardTitle" class="tapd-current-view" tabindex="-1">项目工作台</h2>
+              <p id="platformDescription" class="sr-only">从需求进入到人工验收的跨专业协作闭环</p>
+            </div>
+            <div class="dashboard-actions">
+              <a class="button ghost" href="#workspace">返回项目工作台</a>
+              <button id="dashboardRefreshBtn" class="button secondary" type="button">刷新数据</button>
+              <button id="dashboardImportBtn" class="button primary" type="button" data-platform-view="requirements">新建需求</button>
+            </div>
+          </header>
+
+          <div id="tapdProjectTabs" class="tapd-project-tabs-wrap">
+            <div class="tapd-iteration-scope-heading"><span>当前迭代</span><strong id="tapdIterationTabsName">尚未选择迭代</strong><small>以下内容仅统计本迭代</small></div>
+            <nav id="deliveryFlow" class="delivery-flow tapd-project-tabs" aria-label="当前迭代模块页签">
+              <a href="#project/0/iteration/0/overview" data-iteration-view="overview"><strong>迭代概览</strong></a>
+              <a href="#project/0/iteration/0/requirements" data-iteration-view="requirements"><strong>需求</strong><b id="tapdRequirementCount">0</b><span class="sr-only">需求进入 AI 智能拆分</span></a>
+              <a href="#project/0/iteration/0/work-items" data-iteration-view="work-items"><strong>任务</strong><b id="tapdTaskCount">0</b><span class="sr-only">执行协作</span></a>
+              <a href="#project/0/iteration/0/quality" data-iteration-view="quality"><strong>缺陷</strong><b id="tapdDefectCount">0</b><span class="sr-only">测试缺陷 人工验收</span></a>
+              <a href="#project/0/iteration/0/board" data-iteration-view="board"><strong>看板</strong></a>
+              <a href="#project/0/iteration/0/gantt" data-iteration-view="gantt"><strong>甘特图</strong><span class="sr-only">进入迭代</span></a>
+            </nav>
+          </div>
+
+          <div id="platformOverview" class="platform-panel" data-platform-panel="overview">
+            <section class="project-hero" aria-label="当前项目概览">
+              <div class="project-hero-copy">
+                <span id="projectHeroKicker" class="hero-kicker">PROJECT OVERVIEW</span>
+                <h2 id="platformProjectName">正在加载当前项目</h2>
+                <p id="platformProjectDescription">正在读取项目、成员、迭代和工作项数据。</p>
+                <div class="hero-actions">
+                  <button class="button primary" type="button" data-platform-view="requirements">进入需求池</button>
+                  <a class="button secondary" href="#batches">导入表格需求</a>
+                </div>
+              </div>
+              <div class="project-hero-status">
+                <div><small>当前迭代</small><strong id="platformIterationName">加载中</strong></div>
+                <div><small>迭代周期</small><strong id="platformIterationRange">--</strong></div>
+                <div><small>参与专业</small><strong id="platformDisciplines">--</strong></div>
+                <time id="platformClock">--:--</time>
+              </div>
+            </section>
+
+            <div class="platform-ops-grid overview-ops-grid">
+              <section class="platform-card"><div class="panel-heading"><div><p class="eyebrow">PLATFORM SUMMARY</p><h2>协同闭环概览</h2></div></div><div id="platformOperationalSummary" class="ops-summary"></div></section>
+              <section class="platform-card my-work-card"><div class="panel-heading"><div><p class="eyebrow">MY WORK</p><h2>待我处理</h2></div><span id="myWorkCount" class="status-chip">0 项</span></div><div id="myWorkList" class="entity-list"></div></section>
+            </div>
+
+            <details id="legacyDemandInsights" class="platform-card legacy-demand-insights">
+              <summary><span>历史需求整理统计</span><small>原批次导入、整理与导出数据</small></summary>
+              <div class="legacy-insights-content">
+            <section id="dashboardError" class="dashboard-state dashboard-error" aria-labelledby="dashboardErrorTitle" hidden>
+              <span class="state-icon error" aria-hidden="true">!</span>
+              <div>
+                <h2 id="dashboardErrorTitle">真实需求数据暂时无法加载</h2>
+                <p id="dashboardErrorMessage">请检查本地服务后重试。</p>
+                <div class="state-actions">
+                  <button class="button primary" type="button" data-dashboard-action="retry">重试</button>
+                  <button class="button secondary" type="button" data-dashboard-action="open-batches">进入需求收集</button>
+                </div>
+              </div>
+            </section>
+
+            <section id="dashboardEmpty" class="dashboard-state dashboard-empty" aria-labelledby="dashboardEmptyTitle" hidden>
+              <span class="state-icon" aria-hidden="true">＋</span>
+              <div>
+                <h2 id="dashboardEmptyTitle">还没有真实需求数据</h2>
+                <p>导入第一份需求表后，驾驶舱会自动生成真实统计。</p>
+                <button class="button primary" type="button" data-dashboard-action="import">导入第一份需求表</button>
+              </div>
+            </section>
+
+            <div class="section-label-row"><span>真实数据概览</span><small>来自当前 SQLite 数据库，不使用演示数字</small></div>
+            <section id="dashboardMetrics" class="dashboard-metrics" aria-label="全局需求统计">
+              <article class="dashboard-metric" data-dashboard-metric="batchCount"><span class="metric-icon" aria-hidden="true">▦</span><span>需求批次</span><strong data-dashboard-value>—</strong><small>全部导入批次</small></article>
+              <article class="dashboard-metric" data-dashboard-metric="itemCount"><span class="metric-icon" aria-hidden="true">☷</span><span>结构化需求</span><strong data-dashboard-value>—</strong><small>现有需求项总数</small></article>
+              <article class="dashboard-metric" data-dashboard-metric="pendingCount"><span class="metric-icon" aria-hidden="true">◷</span><span>待处理</span><strong data-dashboard-value>—</strong><small>草稿与待确认</small></article>
+              <article class="dashboard-metric" data-dashboard-metric="confirmedCount"><span class="metric-icon" aria-hidden="true">✓</span><span>已确认</span><strong data-dashboard-value>—</strong><small>当前确认状态</small></article>
+              <article class="dashboard-metric" data-dashboard-metric="attachmentCount"><span class="metric-icon" aria-hidden="true">◇</span><span>参考附件</span><strong data-dashboard-value>—</strong><small>已保存附件</small></article>
+              <article class="dashboard-metric" data-dashboard-metric="exportCount"><span class="metric-icon" aria-hidden="true">↗</span><span>导出记录</span><strong data-dashboard-value>—</strong><small>确认稿导出次数</small></article>
+              <article class="dashboard-metric" data-dashboard-metric="weekCreatedCount"><span class="metric-icon" aria-hidden="true">＋</span><span>本周新增</span><strong data-dashboard-value>—</strong><small>周一以来创建</small></article>
+              <article class="dashboard-metric" data-dashboard-metric="weekUpdatedCount"><span class="metric-icon" aria-hidden="true">↻</span><span>本周更新</span><strong data-dashboard-value>—</strong><small>周一以来变更</small></article>
+            </section>
+
+            <div class="platform-preview-grid">
+              <section class="platform-card discipline-preview" aria-labelledby="disciplinePreviewTitle">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">CLOSED LOOP</p><h2 id="disciplinePreviewTitle">跨专业交付闭环</h2></div>
+                  <span class="status-chip active">真实流程</span>
+                </div>
+                <article class="preview-demand">
+                  <span class="work-id">AI × HUMAN</span>
+                  <strong>需求进入 → 智能拆解 → 执行协作 → 测试缺陷 → 人工验收 → 经验回流</strong>
+                  <small>所有关键动作写入 SQLite 并保留操作者与审计记录</small>
+                </article>
+                <div class="discipline-lanes">
+                  <article class="discipline-lane art" data-discipline="art"><span>美术</span><strong>场景氛围与资源</strong><small>模型 · 贴图 · 灯光</small></article>
+                  <article class="discipline-lane program" data-discipline="program"><span>程序</span><strong>系统逻辑与数据</strong><small>客户端 · 配置 · 状态</small></article>
+                  <article class="discipline-lane ta" data-discipline="ta"><span>TA</span><strong>渲染规范与性能</strong><small>Shader · 预算 · 验证</small></article>
+                </div>
+                <button class="text-link" type="button" data-platform-view="decompose">查看完整拆解工作区 →</button>
+              </section>
+
+              <section class="platform-card iteration-card" aria-labelledby="iterationCardTitle">
+                <div class="panel-heading"><div><p class="eyebrow">ITERATION</p><h2 id="iterationCardTitle">当前迭代</h2></div><span id="overviewIterationStatus" class="status-chip active">—</span></div>
+                <div class="iteration-progress"><span id="overviewIterationProgress" style="width: 0%"></span></div>
+                <div class="iteration-meta"><div><strong id="overviewIterationName">—</strong><small id="overviewIterationRange">—</small></div><span id="overviewIterationCompletion">0%</span></div>
+                <ul class="iteration-list">
+                  <li><span>工作项</span><strong id="overviewIterationWorkCount">0</strong></li>
+                  <li><span>已完成</span><strong id="overviewIterationDoneCount">0</strong></li>
+                  <li><span>开放缺陷</span><strong id="overviewIterationDefectCount">0</strong></li>
+                </ul>
+                <button class="text-link" type="button" data-platform-view="schedule">打开排期管理 →</button>
+              </section>
+            </div>
+
+            <div class="dashboard-chart-grid">
+              <section class="dashboard-panel" aria-labelledby="typeDistributionTitle">
+                <div class="panel-heading"><div><p class="eyebrow">真实需求构成</p><h2 id="typeDistributionTitle">需求类型分布</h2></div></div>
+                <div id="typeDistributionChart" class="type-chart" aria-live="polite"></div>
+                <p id="typeDistributionSummary" class="sr-summary"></p>
+              </section>
+              <section class="dashboard-panel" aria-labelledby="dashboardTrendTitle">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">真实处理动态</p><h2 id="dashboardTrendTitle">新增、更新与导出趋势</h2></div>
+                  <div class="range-toggle" aria-label="趋势时间范围"><button type="button" data-dashboard-days="7" aria-pressed="true">7 日</button><button type="button" data-dashboard-days="30" aria-pressed="false">30 日</button></div>
+                </div>
+                <div id="dashboardTrendChart" class="trend-chart" aria-live="polite"></div>
+                <p id="dashboardTrendSummary" class="sr-summary"></p>
+              </section>
+            </div>
+
+            <div class="dashboard-bottom-grid">
+              <section class="dashboard-panel" aria-labelledby="recentActivityTitle">
+                <div class="panel-heading"><div><p class="eyebrow">REAL ACTIVITY</p><h2 id="recentActivityTitle">最近活动</h2></div><time id="dashboardGeneratedAt"></time></div>
+                <div id="recentActivityList" class="activity-list" aria-live="polite"></div>
+              </section>
+              <section class="dashboard-panel" aria-labelledby="dashboardQuickTitle">
+                <div class="panel-heading"><div><p class="eyebrow">QUICK ACTIONS</p><h2 id="dashboardQuickTitle">快捷操作</h2></div></div>
+                <div id="dashboardQuickActions" class="quick-actions">
+                  <button class="quick-action" type="button" data-platform-view="requirements"><span aria-hidden="true">✦</span><strong>AI 拆分需求</strong><small>进入需求池继续处理</small></button>
+                  <button id="dashboardPendingAction" class="quick-action" type="button" data-dashboard-action="open-pending"><span aria-hidden="true">◷</span><strong>查看待处理</strong><small>打开草稿与待确认需求</small></button>
+                  <button id="dashboardRecentAction" class="quick-action" type="button" data-dashboard-action="open-recent"><span aria-hidden="true">↗</span><strong>打开最近批次</strong><small>继续上一次工作</small></button>
+                </div>
+              </section>
+            </div>
+              </div>
+            </details>
+          </div>
+
+          <div id="platformRequirements" class="platform-panel" data-platform-panel="requirements" hidden>
+            <section class="requirements-toolbar platform-card">
+              <div><p class="eyebrow">REQUIREMENT POOL</p><h2>统一需求入口</h2><p>在这里录入需求、从表格导入，再由 AI 拆分为跨专业工作项。</p></div>
+              <a class="button secondary" href="#batches">导入表格需求</a>
+            </section>
+            <section class="platform-card requirement-list-card" aria-labelledby="requirementsListTitle">
+              <div class="panel-heading"><div><p class="eyebrow">CURRENT REQUIREMENTS</p><h2 id="requirementsListTitle">当前项目需求</h2></div><span id="requirementsCount" class="status-chip">0 条</span></div>
+              <div id="requirementsList" class="requirements-list"></div>
+            </section>
+            <details class="platform-card create-panel requirement-create-panel" open><summary>＋ 新建需求</summary>
+              <form id="requirementCreateForm" class="compact-form form-grid">
+                <input type="hidden" name="kind" value="需求"><input type="hidden" name="status" value="待确认"><input type="hidden" name="source" value="项目内新建">
+                <label class="span-2">需求标题<input name="title" required placeholder="说明要解决的问题"></label>
+                <label>专业<select name="discipline"><option value="协同">跨专业</option><option value="美术">美术</option><option value="程序">程序</option><option value="TA">TA</option><option value="策划">策划</option></select></label>
+                <label>优先级<select name="priority"><option>中</option><option>高</option><option>紧急</option><option>低</option></select></label>
+                <label class="span-2">需求描述<textarea name="description" rows="3" required placeholder="背景、范围、目标和限制"></textarea></label>
+                <label>截止日期<input name="dueDate" type="date"></label>
+                <label>验收标准<input name="acceptanceCriteria" placeholder="可量化的完成标准"></label>
+                <button class="button primary" type="submit">创建需求</button>
+              </form>
+            </details>
+            <section class="prototype-note live"><span>AI 智能拆分</span><p>AI 先生成美术、程序、TA 的任务建议、验收标准和依赖；结果写入当前项目，再由人工确认和分配。</p></section>
+            <div class="decompose-layout">
+              <form id="decomposeForm" class="platform-card source-panel" aria-labelledby="sourceRequirementTitle">
+                <div class="panel-heading"><div><p class="eyebrow">AI BREAKDOWN</p><h2 id="sourceRequirementTitle">录入并智能拆分</h2></div><span class="status-chip active">真实入库</span></div>
+                <label class="field-label" for="decomposeTitle">需求标题</label>
+                <input id="decomposeTitle" required value="主城昼夜氛围与建筑交互升级">
+                <label class="field-label" for="previewRequirement">需求内容</label>
+                <textarea id="previewRequirement" rows="10" required>主城增加昼夜氛围切换，夜晚建筑需要发光标识，交互入口在低端机上也要保持清晰和流畅。请补齐美术资源、程序逻辑和性能验收要求。</textarea>
+                <button id="demoDecomposeBtn" class="button primary full-width" type="submit">AI 智能拆分并加入需求池</button>
+                <p id="breakdownPreviewStatus" class="field-help" role="status">等待提交真实需求。</p>
+              </form>
+              <section class="platform-card task-tree-panel" aria-labelledby="taskTreeTitle">
+                <div class="panel-heading"><div><p class="eyebrow">BREAKDOWN TREE</p><h2 id="taskTreeTitle">父需求与子任务</h2></div><div class="discipline-filter" aria-label="专业筛选"><button type="button" data-discipline-filter="all" aria-pressed="true">全部</button><button type="button" data-discipline-filter="美术" aria-pressed="false">美术</button><button type="button" data-discipline-filter="程序" aria-pressed="false">程序</button><button type="button" data-discipline-filter="TA" aria-pressed="false">TA</button></div></div>
+                <div id="breakdownRoot" class="tree-root empty-node"><strong>尚未生成父需求</strong><small>提交左侧需求后显示真实工作项编号</small></div>
+                <div id="breakdownTaskTree" class="task-tree"><div class="planned-empty compact"><span>✦</span><p>等待智能拆解结果</p></div></div>
+              </section>
+              <aside class="platform-card review-panel" aria-labelledby="reviewTitle">
+                <div class="panel-heading"><div><p class="eyebrow">REVIEW</p><h2 id="reviewTitle">确认与风险</h2></div></div>
+                <div id="breakdownSummary" class="review-summary"><strong>0</strong><span>个子任务</span><strong>0</strong><span>个依赖</span></div>
+                <div class="review-block"><h3>需要追问</h3><ul id="breakdownQuestions"><li>尚未生成</li></ul></div>
+                <div class="review-block"><h3>关键依赖</h3><ul id="breakdownDependencies"><li>尚未生成</li></ul></div>
+                <button class="button secondary full-width" type="button" data-platform-view="work-items">进入工作项管理</button>
+              </aside>
+            </div>
+          </div>
+
+          <div id="platformWorkItems" class="platform-panel" data-platform-panel="work-items" hidden>
+            <section class="platform-toolbar filter-toolbar">
+              <label>类型<select id="workKindFilter"><option value="">全部</option><option>需求</option><option>任务</option><option>子任务</option><option>缺陷</option></select></label>
+              <label>专业<select id="workDisciplineFilter"><option value="">全部</option><option value="美术">美术</option><option value="程序">程序</option><option value="TA">TA</option><option value="协同">协同</option><option value="测试">测试</option></select></label>
+              <label>状态<select id="workStatusFilter"><option value="">全部</option><option>待确认</option><option>未开始</option><option>进行中</option><option>待测试</option><option>待验收</option><option>已完成</option><option>已驳回</option></select></label>
+              <button id="refreshWorkItems" class="button secondary" type="button">刷新</button>
+            </section>
+            <details class="platform-card create-panel"><summary>＋ 新建工作项</summary>
+              <form id="workItemCreateForm" class="compact-form form-grid">
+                <label>类型<select name="kind"><option>任务</option><option>需求</option><option>子任务</option><option>缺陷</option></select></label>
+                <label>专业<select name="discipline"><option value="美术">美术</option><option value="程序">程序</option><option value="TA">TA</option><option value="协同">协同</option><option value="测试">测试</option></select></label>
+                <label>优先级<select name="priority"><option>中</option><option>高</option><option>紧急</option><option>低</option></select></label>
+                <label>负责人<select name="assigneeUserId" data-member-options><option value="">待分配</option></select></label>
+                <label class="span-2">标题<input name="title" required></label>
+                <label class="span-2">描述<textarea name="description" rows="3"></textarea></label>
+                <button class="button primary" type="submit">创建工作项</button>
+              </form>
+            </details>
+            <div class="work-items-layout">
+              <section class="platform-card work-items-card" aria-labelledby="workItemsTitle">
+                <div class="panel-heading"><div><p class="eyebrow">WORK ITEMS</p><h2 id="workItemsTitle">需求 / 任务 / 缺陷</h2></div><span id="workItemCount" class="status-chip">0 项</span></div>
+                <div class="table-wrap platform-table-wrap"><table class="platform-table"><caption>当前项目真实工作项</caption><thead><tr><th>编号</th><th>标题</th><th>专业</th><th>类型</th><th>状态</th><th>优先级</th><th>负责人</th><th>依赖</th></tr></thead><tbody id="workItemsBody"></tbody></table></div>
+              </section>
+              <aside id="workItemDetail" class="platform-card detail-panel" aria-label="工作项详情">
+                <div class="planned-empty compact"><span>☷</span><p>选择工作项查看详情、流转状态和评论</p></div>
+              </aside>
+            </div>
+          </div>
+
+          <div id="platformSchedule" class="platform-panel" data-platform-panel="schedule" hidden>
+            <div class="schedule-layout">
+              <section class="platform-card"><div class="panel-heading"><div><p class="eyebrow">ITERATIONS</p><h2>版本与迭代</h2></div></div><div id="iterationList" class="iteration-stack"></div></section>
+              <details class="platform-card create-panel" open><summary>＋ 新建迭代</summary><form id="iterationCreateForm" class="compact-form"><label>迭代名称<input name="name" required></label><label>目标<textarea name="goal" rows="2"></textarea></label><div class="form-grid"><label>开始日期<input name="startDate" type="date" required></label><label>结束日期<input name="endDate" type="date" required></label></div><button class="button primary" type="submit">创建迭代</button></form></details>
+            </div>
+            <section class="platform-card schedule-card" aria-labelledby="scheduleTitle"><div class="panel-heading"><div><p class="eyebrow">SCHEDULE</p><h2 id="scheduleTitle">当前迭代排期</h2></div><span class="status-chip active">真实工作项</span></div><div id="scheduleList" class="schedule-list"></div></section>
+          </div>
+
+          <div id="platformQuality" class="platform-panel" data-platform-panel="quality" hidden>
+            <div class="quality-grid">
+              <section class="platform-card"><div class="panel-heading"><div><p class="eyebrow">TEST CASES</p><h2>测试用例</h2></div></div><form id="testCaseCreateForm" class="compact-form"><label>关联工作项<select name="workItemId" data-work-item-options required></select></label><label>用例标题<input name="title" required></label><label>执行步骤<textarea name="steps" rows="2" required></textarea></label><label>预期结果<textarea name="expected" rows="2" required></textarea></label><button class="button primary" type="submit">创建用例</button></form><div id="testCaseList" class="entity-list"></div></section>
+              <section class="platform-card"><div class="panel-heading"><div><p class="eyebrow">DEFECTS</p><h2>缺陷管理</h2></div></div><form id="defectCreateForm" class="compact-form"><label>关联工作项<select name="parentId" data-work-item-options required></select></label><label>缺陷标题<input name="title" required></label><label>所属专业<select name="discipline"><option value="程序">程序</option><option value="美术">美术</option><option value="TA">TA</option><option value="测试">测试</option></select></label><label>严重程度<select name="priority"><option>高</option><option>紧急</option><option>中</option><option>低</option></select></label><label>复现与影响<textarea name="description" rows="3" required></textarea></label><button class="button primary" type="submit">登记缺陷</button></form><div id="defectList" class="entity-list"></div></section>
+            </div>
+            <div id="platformApproval" class="approval-layout quality-approval"><section class="platform-card approval-card" aria-labelledby="approvalTitle"><div class="panel-heading"><div><p class="eyebrow">HUMAN × AI</p><h2 id="approvalTitle">人工验收</h2></div><span class="status-chip warning">人工最终裁决</span></div><div id="approvalQueue" class="approval-queue"></div></section><section class="platform-card"><div class="panel-heading"><div><p class="eyebrow">HISTORY</p><h2>验收记录</h2></div></div><div id="approvalHistory" class="entity-list"></div></section></div>
+          </div>
+
+          <div id="platformMemory" class="platform-panel" data-platform-panel="memory" hidden>
+            <div class="memory-audit-layout"><section class="platform-card"><div class="panel-heading"><div><p class="eyebrow">KNOWLEDGE BASE</p><h2>知识库</h2></div><span id="memoryCount" class="status-chip">0 条</span></div><div id="memoryList" class="memory-grid"></div></section><section class="platform-card"><div class="panel-heading"><div><p class="eyebrow">AUDIT LOG</p><h2>操作审计</h2></div></div><div id="auditList" class="audit-list"></div></section></div>
+          </div>
+
+          <div id="platformReports" class="platform-panel" data-platform-panel="reports" hidden>
+            <div class="report-toolbar"><div><p class="eyebrow">PROJECT REPORTS</p><h2>项目进度与数据报表</h2><p>所有数字来自当前项目真实工作项、迭代和质量数据。</p></div><div class="range-toggle" aria-label="报表时间范围"><button type="button" data-report-days="7">7 日</button><button type="button" data-report-days="30" aria-pressed="true">30 日</button></div></div>
+            <section id="reportSummary" class="report-summary" aria-label="项目报表摘要"></section>
+            <div class="report-grid">
+              <section class="platform-card"><div class="panel-heading"><div><p class="eyebrow">STATUS</p><h2>状态分布</h2></div></div><div id="reportStatusChart" class="report-bars"></div></section>
+              <section class="platform-card"><div class="panel-heading"><div><p class="eyebrow">DISCIPLINE</p><h2>专业负载</h2></div></div><div id="reportDisciplineChart" class="report-bars"></div></section>
+            </div>
+            <section class="platform-card report-trend-card"><div class="panel-heading"><div><p class="eyebrow">TREND</p><h2>新增、更新与完成趋势</h2></div><time id="reportGeneratedAt"></time></div><div id="reportTrendChart" class="report-trend"></div></section>
+            <section class="platform-card"><div class="panel-heading"><div><p class="eyebrow">ITERATIONS</p><h2>迭代进度</h2></div></div><div id="reportIterationList" class="report-iteration-list"></div></section>
+          </div>
+
+          <div id="platformSettings" class="platform-panel" data-platform-panel="settings" hidden>
+            <div class="settings-layout">
+              <section class="platform-card"><div class="panel-heading"><div><p class="eyebrow">MEMBERS</p><h2>项目成员与权限</h2></div><span id="platformMemberCount" class="status-chip">0 人</span></div><div id="platformMemberList" class="member-list"></div></section>
+              <section class="platform-card"><div class="panel-heading"><div><p class="eyebrow">PROJECT SETTINGS</p><h2>项目维护</h2></div></div><div class="management-forms">
+                <form id="projectCreateForm" class="compact-form"><strong>新建项目</strong><label>项目名称<input name="name" required></label><label>项目说明<textarea name="description" rows="2"></textarea></label><button class="button secondary" type="submit">创建项目</button></form>
+                <form id="userCreateForm" class="compact-form"><strong>新建协作者</strong><label>姓名<input name="name" required></label><label>部门<input name="department" required></label><label>专业<select name="discipline"><option value="美术">美术</option><option value="程序">程序</option><option value="TA">TA</option><option value="测试">测试</option><option value="协同">协同</option></select></label><button class="button secondary" type="submit">创建协作者</button></form>
+                <form id="memberAddForm" class="compact-form"><strong>加入当前项目</strong><label>协作者<select name="userId" id="memberUserSelect"></select></label><label>项目角色<select name="role"><option>成员</option><option>项目经理</option><option>只读</option></select></label><button class="button secondary" type="submit">添加成员</button></form>
+              </div></section>
+            </div>
+          </div>
+        </section>
+
+        <section id="batchesView" class="view-shell batches-view" aria-labelledby="batchesTitle" hidden>
+          <header class="batch-view-header">
+            <div><p class="eyebrow">EXISTING CAPABILITY</p><h1 id="batchesTitle">需求收集与整理</h1><p class="view-description">保留现有真实数据闭环，后续升级为新平台的需求入口</p></div>
+            <span id="activeBatchTop" class="top-batch">未选择批次</span>
+          </header>
+
+          <nav id="workflowSteps" class="workflow-steps" aria-label="需求处理流程">
+            <div class="workflow-step current" data-step="import" aria-current="step"><span class="step-number">1</span><span class="step-copy"><strong>导入需求</strong><small>表格与附件</small></span><span class="step-state">当前</span></div>
+            <div class="workflow-step" data-step="review"><span class="step-number">2</span><span class="step-copy"><strong>整理确认</strong><small>补齐信息与负责人</small></span><span class="step-state">待开始</span></div>
+            <div class="workflow-step" data-step="export"><span class="step-number">3</span><span class="step-copy"><strong>导出交付</strong><small>Markdown 与 JSON</small></span><span class="step-state">待开始</span></div>
+          </nav>
+
+          <div class="workspace-layout">
+            <aside class="batch-sidebar" aria-label="需求批次导航">
+              <div class="sidebar-heading"><div><p class="eyebrow">WORKSPACE</p><h2>批次列表</h2></div><button id="refreshBtn" class="icon-button" type="button" aria-label="刷新批次" title="刷新批次">↻</button></div>
+              <label class="field-label" for="batchSearch">搜索批次</label>
+              <div class="search-field"><span aria-hidden="true">⌕</span><input id="batchSearch" type="search" placeholder="项目名或批次编号" autocomplete="off"></div>
+              <div id="batchList" class="batch-list" aria-live="polite"></div>
+              <p id="batchListEmpty" class="sidebar-empty" hidden>没有匹配的批次。</p>
+            </aside>
+
+            <div class="workspace-main">
+              <section id="importSection" class="workspace-card import-card" aria-labelledby="importTitle">
+                <div class="card-heading"><div><p class="eyebrow">STEP 1 · INPUT</p><h2 id="importTitle">导入需求与附件</h2><p class="card-description">使用服务器可访问的 CSV、TSV 或 XLSX 路径创建需求批次。</p></div></div>
+                <div class="import-grid">
+                  <div class="field-group">
+                    <label class="field-label" for="tablePath">需求表路径 <span class="required-mark">必填</span></label>
+                    <div class="input-action"><input id="tablePath" aria-describedby="tablePathHelp tablePathError" placeholder="samples/示例需求表.csv"><button id="importBtn" class="button primary" type="button">导入表格</button></div>
+                    <p id="tablePathHelp" class="field-help">支持 CSV、TSV、XLSX；导入后自动创建新批次。</p><p id="tablePathError" class="field-error" hidden></p>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="attachmentPath">参考附件 <span class="optional-mark">可选</span></label>
+                    <div class="input-action"><input id="attachmentPath" aria-describedby="attachmentPathHelp attachmentPathError" placeholder="TXT、Markdown、图片、Office 或 PDF 路径"><button id="attachBtn" class="button secondary" type="button" disabled>添加附件</button></div>
+                    <p id="attachmentPathHelp" class="field-help">请先选择批次；附件会保存到该批次工作区。</p><p id="attachmentPathError" class="field-error" hidden></p>
+                  </div>
+                </div>
+              </section>
+
+              <section id="batchWorkspace" class="workspace-card requirements-card" aria-labelledby="activeBatch">
+                <div class="workspace-heading">
+                  <div><p class="eyebrow">CURRENT BATCH</p><h2 id="activeBatch">未选择批次</h2><p id="batchSource" class="card-description">导入需求表或从左侧选择已有批次。</p></div>
+                  <div class="workspace-actions" aria-label="当前批次操作"><button id="analyzeBtn" class="button secondary" type="button" disabled>整理待确认点</button><button id="exportBtn" class="button secondary" type="button" disabled>导出确认稿</button></div>
+                </div>
+                <div id="summaryGrid" class="summary-grid" aria-label="当前批次状态统计">
+                  <article class="summary-card neutral"><span>需求总数</span><strong id="summaryTotal">0</strong></article>
+                  <article class="summary-card warning"><span>待确认</span><strong id="summaryPending">0</strong></article>
+                  <article class="summary-card success"><span>已确认</span><strong id="summaryConfirmed">0</strong></article>
+                  <article class="summary-card info"><span>已导出</span><strong id="summaryExported">0</strong></article>
+                </div>
+                <div id="emptyState" class="empty-state"><span class="empty-icon" aria-hidden="true">✦</span><h3>选择一个批次开始整理</h3><p>导入新需求表，或从批次导航中打开已有项目。</p></div>
+                <div id="requirementsTableWrap" class="table-wrap" hidden>
+                  <table><caption>当前批次需求项编辑表</caption><thead><tr><th scope="col">ID</th><th scope="col">状态</th><th scope="col">类型</th><th scope="col">标题</th><th scope="col">目标效果</th><th scope="col">负责人</th><th scope="col">待确认</th><th scope="col">操作</th></tr></thead><tbody id="itemsBody"></tbody></table>
+                </div>
+              </section>
+
+              <section id="exportResult" class="export-result" aria-labelledby="exportResultTitle" hidden>
+                <div class="export-result-icon" aria-hidden="true">✓</div><div><p class="eyebrow">EXPORT COMPLETE</p><h2 id="exportResultTitle">确认稿导出成功</h2><p id="exportSummary">文件已保存到项目导出目录。</p><div class="export-paths"><code id="markdownPath"></code><code id="jsonPath"></code></div></div>
+              </section>
+
+              <details id="diagnosticsPanel" class="diagnostics-panel">
+                <summary><span><strong>诊断信息</strong><small>原始接口响应与路径</small></span><span class="details-hint">展开查看</span></summary>
+                <div class="diagnostics-toolbar"><button id="copyDiagnostics" class="button ghost" type="button">复制日志</button><button id="clearDiagnostics" class="button ghost" type="button">清空日志</button></div>
+                <pre id="log">等待操作。</pre>
+              </details>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script defer src="./dashboard.js"></script>
+  <script defer src="./platform.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>

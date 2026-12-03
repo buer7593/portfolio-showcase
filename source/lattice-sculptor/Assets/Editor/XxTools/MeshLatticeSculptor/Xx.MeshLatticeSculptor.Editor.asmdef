@@ -1,0 +1,6 @@
+{
+  "name": "Xx.MeshLatticeSculptor.Editor",
+  "rootNamespace": "XxTools.MeshLatticeSculptor",
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

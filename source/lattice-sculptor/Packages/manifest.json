@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "com.unity.formats.fbx": "4.2.1",
+    "com.unity.test-framework": "1.1.33"
+  }
+}

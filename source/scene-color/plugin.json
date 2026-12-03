@@ -1,0 +1,17 @@
+{
+  "name": "unity-global-color-grading-tool",
+  "display_name": "Unity全局调色工具",
+  "description": "Unity Editor scene BaseColor grading tool with source-PNG high-quality GPU preview, color-space consistency diagnostics, asynchronous save tasks, protected textures, transactional backups, cancellation, and undo recovery.",
+  "version": "0.9.5",
+  "unity_menu": "Tools/Xx工具箱/Unity全局调色工具",
+  "menu_items": [
+    "Tools/Xx工具箱/Unity全局调色工具"
+  ],
+  "modules": [
+    {
+      "name": "global_color_grading",
+      "display_name": "全局调色",
+      "summary": "收集当前选择中的场景 MeshRenderer 颜色贴图，通过临时克隆材质在 Game/Scene 中近实时预览，确认后按原图尺寸保存回 PNG。"
+    }
+  ]
+}
